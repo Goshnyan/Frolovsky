@@ -6,9 +6,16 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from aiogram import Bot, Dispatcher, F
+from aiogram import Bot, Dispatcher
 from aiogram.filters import Command
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
+from aiogram.types import (
+    FSInputFile,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    MenuButtonWebApp,
+    Message,
+    WebAppInfo,
+)
 from dotenv import load_dotenv
 
 try:
@@ -17,15 +24,29 @@ try:
 except Exception:
     MSK = timezone(timedelta(hours=3))
 
+DEFAULT_WEBAPP_URL = "https://goshnyan.github.io/Frolovsky/"
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_JS_PATH = BASE_DIR.parent / "data.js"
+BANNER_PATH = BASE_DIR.parent / "tg-banner.png"
 SUBSCRIBERS_PATH = BASE_DIR / "subscribers.json"
 
 load_dotenv(BASE_DIR / ".env")
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
-WEBAPP_URL = os.getenv("WEBAPP_URL", "").strip()
+WEBAPP_URL = os.getenv("WEBAPP_URL", DEFAULT_WEBAPP_URL).strip() or DEFAULT_WEBAPP_URL
 REMINDER_HOUR = int(os.getenv("REMINDER_HOUR", "20"))
 REMINDER_MINUTE = int(os.getenv("REMINDER_MINUTE", "0"))
+
+WELCOME_CAPTION = (
+    "<b>Frolovsky — справочник 102 группы</b>\n"
+    "СКФ РГУП · 1 курс ЗФО\n\n"
+    "Всё нужное для сессии в одном месте:\n"
+    "• расчёт твоих вариантов по 14 дисциплинам\n"
+    "• календарь сессии (90 пар и консультации)\n"
+    "• генератор готового титульника по ГОСТ (.docx)\n"
+    "• тренажёр по экзаменам (538 вопросов)\n\n"
+    "Открывай мини-приложение прямо в Telegram или переходи на сайт в браузере:"
+)
 
 
 def load_schedule() -> list[dict]:
@@ -71,14 +92,23 @@ def format_day_schedule(items: list[dict], title: str) -> str:
     return "\n".join(lines)
 
 
-def webapp_keyboard() -> InlineKeyboardMarkup | None:
-    if WEBAPP_URL.startswith("https://"):
-        return InlineKeyboardMarkup(
-            inline_keyboard=[
-                [InlineKeyboardButton(text="Открыть справочник 102 группы", web_app=WebAppInfo(url=WEBAPP_URL))]
-            ]
-        )
-    return None
+def webapp_keyboard(is_private: bool = True) -> InlineKeyboardMarkup | None:
+    if not WEBAPP_URL.startswith("https://"):
+        return None
+
+    def app_btn(text: str, suffix: str = "") -> InlineKeyboardButton:
+        target = f"{WEBAPP_URL}{suffix}"
+        if is_private:
+            return InlineKeyboardButton(text=text, web_app=WebAppInfo(url=target))
+        return InlineKeyboardButton(text=text, url=target)
+
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [app_btn("Открыть справочник 102 группы")],
+            [app_btn("Календарь сессии", "?tab=calendar"), app_btn("Экзамены", "?tab=exams")],
+            [app_btn("Титульник .docx", "?tab=useful"), InlineKeyboardButton(text="Открыть в браузере", url=WEBAPP_URL)],
+        ]
+    )
 
 
 dp = Dispatcher()
@@ -87,19 +117,25 @@ SCHEDULE = load_schedule()
 
 @dp.message(Command("start"))
 async def cmd_start(message: Message) -> None:
-    kb = webapp_keyboard()
-    extra = "" if kb else "\n<i>(Укажите HTTPS-адрес в WEBAPP_URL в .env для кнопки Mini App.)</i>"
-    text = (
-        "<b>Frolovsky — справочник 102 группы (СКФ РГУП)</b>\n\n"
-        "Доступные команды:\n"
-        "/today — пары на сегодня\n"
-        "/tomorrow — пары на завтра\n"
-        "/next — ближайшая пара или консультация\n"
-        "/notify_on — включить вечерние напоминания\n"
-        "/notify_off — отключить напоминания"
-        + extra
+    is_private = message.chat.type == "private"
+    kb = webapp_keyboard(is_private=is_private)
+    if BANNER_PATH.exists():
+        try:
+            await message.answer_photo(
+                photo=FSInputFile(BANNER_PATH),
+                caption=WELCOME_CAPTION,
+                parse_mode="HTML",
+                reply_markup=kb,
+            )
+            return
+        except Exception as exc:
+            logging.warning("Failed to send welcome photo, falling back to text: %s", exc)
+    await message.answer(
+        WELCOME_CAPTION,
+        parse_mode="HTML",
+        reply_markup=kb,
+        disable_web_page_preview=True,
     )
-    await message.answer(text, parse_mode="HTML", reply_markup=kb)
 
 
 @dp.message(Command("today"))
@@ -171,6 +207,16 @@ async def main() -> None:
         raise SystemExit("Задайте BOT_TOKEN в файле bot/.env (см. bot/.env.example)")
     logging.basicConfig(level=logging.INFO)
     bot = Bot(token=BOT_TOKEN)
+    if WEBAPP_URL.startswith("https://"):
+        try:
+            await bot.set_chat_menu_button(
+                menu_button=MenuButtonWebApp(
+                    text="Справочник",
+                    web_app=WebAppInfo(url=WEBAPP_URL),
+                )
+            )
+        except Exception as exc:
+            logging.warning("Failed to set chat menu button: %s", exc)
     asyncio.create_task(reminder_loop(bot))
     await dp.start_polling(bot)
 
