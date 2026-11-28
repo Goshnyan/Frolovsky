@@ -895,20 +895,20 @@
           <div class="profile-grid">
             <label class="field">
               Фамилия *
-              <input type="text" id="inputLastName" list="surnamesList" placeholder="Например: Фролов" autocomplete="family-name" required />
+              <input type="text" id="inputLastName" list="surnamesList" placeholder="Например: Иванов" autocomplete="family-name" required />
               <datalist id="surnamesList"></datalist>
             </label>
             <label class="field">
               Имя *
-              <input type="text" id="inputFirstName" placeholder="Например: Георгий" autocomplete="given-name" required />
+              <input type="text" id="inputFirstName" placeholder="Например: Иван" autocomplete="given-name" required />
             </label>
             <label class="field">
               Номер зачётной книжки *
-              <input type="text" id="inputRecordBook" inputmode="numeric" placeholder="Например: 129" required />
+              <input type="text" id="inputRecordBook" inputmode="numeric" placeholder="Например: 105" required />
             </label>
             <label class="field">
               № по списку группы *
-              <input type="number" id="inputGroupNum" min="1" max="99" inputmode="numeric" placeholder="Например: 29" required />
+              <input type="number" id="inputGroupNum" min="1" max="99" inputmode="numeric" placeholder="Например: 15" required />
             </label>
           </div>
 
@@ -1121,7 +1121,7 @@
           </label>
           <label class="field">
             Номер зачётной книжки
-            <input type="text" id="titleRecordInput" placeholder="Например: 129" />
+            <input type="text" id="titleRecordInput" placeholder="Например: 105" />
           </label>
         </div>
         <label class="field" style="margin-top:10px;">
@@ -2983,7 +2983,7 @@
           return;
         }
         if (!/^\d+$/.test(recordBook)) {
-          showMsg(msgEl, "Номер зачётной книжки должен содержать только цифры (например: 129).", "err");
+          showMsg(msgEl, "Номер зачётной книжки должен содержать только цифры (например: 105).", "err");
           return;
         }
         if (!/^\d+$/.test(groupNumRaw) || Number(groupNumRaw) < 1 || Number(groupNumRaw) > 99) {
