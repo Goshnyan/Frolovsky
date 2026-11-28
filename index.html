@@ -1156,6 +1156,20 @@
         } catch (_) {}
       }
 
+      let jsErrorCount = 0;
+      function reportJsError(msg, line) {
+        if (jsErrorCount >= 5) return;
+        jsErrorCount++;
+        trackMetrikaGoal("js_error", { msg: String(msg || "unknown").slice(0, 120), line: Number(line) || 0 });
+      }
+      window.addEventListener("error", (ev) => {
+        reportJsError(ev && ev.message, ev && ev.lineno);
+      });
+      window.addEventListener("unhandledrejection", (ev) => {
+        const reason = ev && ev.reason;
+        reportJsError(reason && reason.message ? reason.message : reason, 0);
+      });
+
       const state = {
         profile: null,
         activeTab: "subjects",
@@ -2395,6 +2409,7 @@
         const valid = WORK_STATUS_OPTIONS.some((x) => x.id === status);
         state.workStatus[workId] = valid ? status : "not_started";
         localStorage.setItem(STORAGE_WORK_STATUS, JSON.stringify(state.workStatus));
+        trackMetrikaGoal("work_status_change", { work_id: workId, status: state.workStatus[workId] });
         renderNextUpWidget();
         renderSubjectsMode();
         renderAllWorksMode();
@@ -3048,7 +3063,9 @@
       // --- Event Listeners ---
       document.getElementById("themeToggle").addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme") || "light";
-        applyTheme(cur === "dark" ? "light" : "dark", true);
+        const nextTheme = cur === "dark" ? "light" : "dark";
+        applyTheme(nextTheme, true);
+        trackMetrikaGoal("theme_toggle", { theme: nextTheme });
       });
 
       document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -3057,16 +3074,21 @@
 
       document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          trackMetrikaGoal("quick_btn_click", { button: btn.dataset.jumpTab });
           switchTab(btn.dataset.jumpTab);
           const tabsEl = document.querySelector(".tabs");
           if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: "smooth" });
         });
       });
 
-      document.getElementById("exportXlsxTopBtn").addEventListener("click", downloadScheduleXlsx);
+      document.getElementById("exportXlsxTopBtn").addEventListener("click", () => {
+        trackMetrikaGoal("quick_btn_click", { button: "xlsx" });
+        downloadScheduleXlsx();
+      });
       document.getElementById("exportXlsxBtn").addEventListener("click", downloadScheduleXlsx);
       document.getElementById("exportIcsBtn").addEventListener("click", downloadScheduleIcs);
       document.getElementById("jumpTitleGenBtn").addEventListener("click", () => {
+        trackMetrikaGoal("quick_btn_click", { button: "title_gen" });
         openTitleGenForWork();
       });
       document.getElementById("titleSubjectSelect").addEventListener("change", () => syncTitleGenFields());
@@ -3194,7 +3216,12 @@
           const panel = document.getElementById(targetId);
           if (panel) {
             const isOpen = panel.classList.toggle("open");
-            if (isOpen) state.openPanels.add(targetId); else state.openPanels.delete(targetId);
+            if (isOpen) {
+              state.openPanels.add(targetId);
+              trackMetrikaGoal("toggle_variants", { work_id: (targetId || "").split("__").pop() || targetId });
+            } else {
+              state.openPanels.delete(targetId);
+            }
             toggleBtn.textContent = (isOpen ? "Скрыть список вариантов" : "Показать все варианты / темы") + ` (${toggleBtn.dataset.count})`;
           }
           return;
@@ -3231,6 +3258,8 @@
         const copyBtn = e.target.closest(".copy-btn");
         if (copyBtn) {
           const text = copyBtn.dataset.copy || "";
+          const kind = copyBtn.closest(".teacher-card") ? "teacher" : (copyBtn.closest(".work-block") ? "work" : "gost");
+          trackMetrikaGoal("copy_click", { kind });
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(() => {
               const old = copyBtn.textContent;
@@ -3361,6 +3390,10 @@
       rerenderAll();
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+      window.addEventListener("appinstalled", () => trackMetrikaGoal("pwa_install"));
+      if ((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true) {
+        trackMetrikaGoal("pwa_standalone_open");
       }
     })();
   </script>
