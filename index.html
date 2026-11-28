@@ -894,12 +894,12 @@
           <div class="profile-grid">
             <label class="field">
               Фамилия *
-              <input type="text" id="inputLastName" list="surnamesList" placeholder="Например: Иванов" autocomplete="family-name" required />
+              <input type="text" id="inputLastName" list="surnamesList" placeholder="Например: Спектр" autocomplete="family-name" required />
               <datalist id="surnamesList"></datalist>
             </label>
             <label class="field">
               Имя *
-              <input type="text" id="inputFirstName" placeholder="Например: Иван" autocomplete="given-name" required />
+              <input type="text" id="inputFirstName" placeholder="Например: Харви" autocomplete="given-name" required />
             </label>
             <label class="field">
               Номер зачётной книжки *
@@ -1007,9 +1007,9 @@
         <h3 style="margin:0 0 8px;font-size:0.96rem;">Добавить себя или обновить номер зачётки в общем списке</h3>
         <form id="addGroupForm">
           <div class="profile-grid">
-            <label class="field">Фамилия *<input type="text" id="addLast" required placeholder="Иванов" /></label>
-            <label class="field">Имя *<input type="text" id="addFirst" required placeholder="Иван" /></label>
-            <label class="field">Отчество<input type="text" id="addMiddle" placeholder="Иванович" /></label>
+            <label class="field">Фамилия *<input type="text" id="addLast" required placeholder="Спектр" /></label>
+            <label class="field">Имя *<input type="text" id="addFirst" required placeholder="Харви" /></label>
+            <label class="field">Отчество<input type="text" id="addMiddle" placeholder="Необязательно" /></label>
             <label class="field">№ в группе *<input type="number" id="addNum" min="1" max="99" required placeholder="31" /></label>
           </div>
           <div class="profile-actions">
@@ -1116,7 +1116,7 @@
           </label>
           <label class="field">
             ФИО студента
-            <input type="text" id="titleFioInput" placeholder="Иванов Иван Иванович" />
+            <input type="text" id="titleFioInput" placeholder="Спектр Харви" />
           </label>
           <label class="field">
             Номер зачётной книжки
@@ -2081,6 +2081,28 @@
       }
 
       // --- Profile Management ---
+      const SAMPLE_PLACEHOLDERS = [
+        { lastName: "Спектр", firstName: "Харви" },
+        { lastName: "Векслер", firstName: "Ким" },
+        { lastName: "Макгилл", firstName: "Джеймс" },
+        { lastName: "Белфорт", firstName: "Джордан" },
+        { lastName: "Оппенгеймер", firstName: "Роберт" }
+      ];
+
+      function applyRandomExamplePlaceholders() {
+        const pick = SAMPLE_PLACEHOLDERS[Math.floor(Math.random() * SAMPLE_PLACEHOLDERS.length)];
+        const inLast = document.getElementById("inputLastName");
+        const inFirst = document.getElementById("inputFirstName");
+        const addLast = document.getElementById("addLast");
+        const addFirst = document.getElementById("addFirst");
+        const titleFio = document.getElementById("titleFioInput");
+        if (inLast) inLast.placeholder = `Например: ${pick.lastName}`;
+        if (inFirst) inFirst.placeholder = `Например: ${pick.firstName}`;
+        if (addLast) addLast.placeholder = pick.lastName;
+        if (addFirst) addFirst.placeholder = pick.firstName;
+        if (titleFio) titleFio.placeholder = `${pick.lastName} ${pick.firstName}`;
+      }
+
       function setProfileFieldsCollapsed(collapsed) {
         const fields = document.getElementById("profileFormFields");
         const btn = document.getElementById("toggleProfileEditBtn");
@@ -3202,6 +3224,7 @@
         normalizeRuKey
       }; // exposed for automated verification
       initTheme();
+      applyRandomExamplePlaceholders();
       try {
         const savedProfile = localStorage.getItem(STORAGE_PROFILE);
         if (savedProfile) state.profile = JSON.parse(savedProfile);
