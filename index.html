@@ -611,14 +611,16 @@
       font-size: 24px;
       font-weight: 500;
       line-height: 1.15;
+      letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       color: var(--text);
       margin-top: 2px;
     }
     .dash-figure-pct {
       font-size: 13px;
+      letter-spacing: 0;
       color: var(--text-muted);
-      margin-left: 8px;
+      margin-left: 6px;
     }
     .dash-main {
       font-weight: 600;
@@ -3085,7 +3087,7 @@
           <div class="dash-card">
             <div>
               <div class="dash-label">Прогресс по работам</div>
-              <div class="dash-figure">${doneTotal}<span style="color:var(--text-subtle);"> / ${allWorks.length}</span><span class="dash-figure-pct">${pct}%</span></div>
+              <div class="dash-figure">${doneTotal}<span style="color:var(--text-subtle);">/${allWorks.length}</span><span class="dash-figure-pct">${pct}%</span></div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" style="transform:scaleX(${(pct / 100).toFixed(4)})"></div></div>
               <div class="dash-sub">Зачтено: <span class="mono">${cPassed}</span> · В Фемиде: <span class="mono">${cUploaded}</span> · В работе: <span class="mono">${cInProg}</span> · Осталось: <span class="mono">${cNotStarted}</span></div>
             </div>
