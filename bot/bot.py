@@ -4,6 +4,7 @@ import logging
 import os
 import re
 from datetime import datetime, timedelta, timezone
+from html import escape as html_escape
 from pathlib import Path
 
 from aiogram import Bot, Dispatcher
@@ -37,16 +38,21 @@ WEBAPP_URL = os.getenv("WEBAPP_URL", DEFAULT_WEBAPP_URL).strip() or DEFAULT_WEBA
 REMINDER_HOUR = int(os.getenv("REMINDER_HOUR", "20"))
 REMINDER_MINUTE = int(os.getenv("REMINDER_MINUTE", "0"))
 
-WELCOME_CAPTION = (
-    "<b>Frolovsky — справочник 102 группы</b>\n"
-    "СКФ РГУП · 1 курс ЗФО\n\n"
-    "Всё нужное для сессии в одном месте:\n"
-    "• расчёт твоих вариантов по 14 дисциплинам\n"
-    "• календарь сессии (90 пар и консультации)\n"
-    "• генератор готового титульника по ГОСТ (.docx)\n"
-    "• тренажёр по экзаменам (538 вопросов)\n\n"
-    "Открывай мини-приложение прямо в Telegram или переходи на сайт в браузере:"
-)
+
+def build_welcome_caption(first_name: str | None) -> str:
+    """Build personalized HTML welcome message matching Cloudflare Worker."""
+    clean = (first_name or "").strip()
+    hello = f"Привет, {html_escape(clean)}!" if clean else "Привет!"
+    return (
+        f"{hello} Добро пожаловать в <b>Frolovsky — справочник 102 группы</b> (СКФ РГУП · 1 курс ЗФО).\n\n"
+        "Собрал в одном месте всё, что пригодится на декабрьской сессии и при подготовке к зачётам и экзаменам:\n\n"
+        "• <b>Предметы и работы</b> — точный расчёт твоих вариантов по ФИО и номеру зачётки (14 дисциплин, требования, сроки и статусы)\n"
+        "• <b>Календарь сессии</b> — все 90 пар, аудитории, консультации и экспорт в Excel / календарь\n"
+        "• <b>Титульник .docx</b> — генератор готового титульного листа по ГОСТ прямо на телефоне\n"
+        "• <b>Преподаватели и группа</b> — контакты кафедр, каналы сдачи и общий список 102 группы\n"
+        "• <b>Экзамены</b> — тренажёр со случайными билетами и полной базой (538 вопросов)\n\n"
+        "Выбери нужный раздел прямо в Telegram или открой справочник в браузере кнопками ниже:"
+    )
 
 
 def load_schedule() -> list[dict]:
@@ -119,11 +125,13 @@ SCHEDULE = load_schedule()
 async def cmd_start(message: Message) -> None:
     is_private = message.chat.type == "private"
     kb = webapp_keyboard(is_private=is_private)
+    first_name = message.from_user.first_name if message.from_user else None
+    caption = build_welcome_caption(first_name)
     if BANNER_PATH.exists():
         try:
             await message.answer_photo(
                 photo=FSInputFile(BANNER_PATH),
-                caption=WELCOME_CAPTION,
+                caption=caption,
                 parse_mode="HTML",
                 reply_markup=kb,
             )
@@ -131,7 +139,7 @@ async def cmd_start(message: Message) -> None:
         except Exception as exc:
             logging.warning("Failed to send welcome photo, falling back to text: %s", exc)
     await message.answer(
-        WELCOME_CAPTION,
+        caption,
         parse_mode="HTML",
         reply_markup=kb,
         disable_web_page_preview=True,

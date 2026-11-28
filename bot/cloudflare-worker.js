@@ -1,18 +1,30 @@
 const DEFAULT_WEBAPP_URL = "https://goshnyan.github.io/Frolovsky/";
 const DEFAULT_BANNER_URL = "https://goshnyan.github.io/Frolovsky/tg-banner.png";
 
-const WELCOME_CAPTION = [
-  "<b>Frolovsky — справочник 102 группы</b>",
-  "СКФ РГУП · 1 курс ЗФО",
-  "",
-  "Всё нужное для сессии в одном месте:",
-  "• расчёт твоих вариантов по 14 дисциплинам",
-  "• календарь сессии (90 пар и консультации)",
-  "• генератор готового титульника по ГОСТ (.docx)",
-  "• тренажёр по экзаменам (538 вопросов)",
-  "",
-  "Открывай мини-приложение прямо в Telegram или переходи на сайт в браузере:"
-].join("\n");
+function escapeHtml(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function buildWelcomeCaption(firstName) {
+  const cleanName = String(firstName || "").trim();
+  const hello = cleanName ? `Привет, ${escapeHtml(cleanName)}!` : "Привет!";
+  return [
+    `${hello} Добро пожаловать в <b>Frolovsky — справочник 102 группы</b> (СКФ РГУП · 1 курс ЗФО).`,
+    "",
+    "Собрал в одном месте всё, что пригодится на декабрьской сессии и при подготовке к зачётам и экзаменам:",
+    "",
+    "• <b>Предметы и работы</b> — точный расчёт твоих вариантов по ФИО и номеру зачётки (14 дисциплин, требования, сроки и статусы)",
+    "• <b>Календарь сессии</b> — все 90 пар, аудитории, консультации и экспорт в Excel / календарь",
+    "• <b>Титульник .docx</b> — генератор готового титульного листа по ГОСТ прямо на телефоне",
+    "• <b>Преподаватели и группа</b> — контакты кафедр, каналы сдачи и общий список 102 группы",
+    "• <b>Экзамены</b> — тренажёр со случайными билетами и полной базой (538 вопросов)",
+    "",
+    "Выбери нужный раздел прямо в Telegram или открой справочник в браузере кнопками ниже:"
+  ].join("\n");
+}
 
 /** Build 3-row inline keyboard; uses web_app only in private chats (Telegram rejects web_app buttons in groups). */
 function buildWelcomeKeyboard(webAppUrl, isPrivate) {
@@ -73,12 +85,13 @@ export default {
 
     const webAppUrl = (env.WEBAPP_URL || DEFAULT_WEBAPP_URL).trim();
     const bannerUrl = (env.BANNER_URL || DEFAULT_BANNER_URL).trim();
+    const caption = buildWelcomeCaption(msg.from && msg.from.first_name);
     const replyMarkup = buildWelcomeKeyboard(webAppUrl, isPrivate);
 
     const sentPhoto = await callTelegram(env.BOT_TOKEN, "sendPhoto", {
       chat_id: msg.chat.id,
       photo: bannerUrl,
-      caption: WELCOME_CAPTION,
+      caption,
       parse_mode: "HTML",
       reply_markup: replyMarkup
     });
@@ -86,7 +99,7 @@ export default {
     if (!sentPhoto) {
       await callTelegram(env.BOT_TOKEN, "sendMessage", {
         chat_id: msg.chat.id,
-        text: WELCOME_CAPTION,
+        text: caption,
         parse_mode: "HTML",
         reply_markup: replyMarkup,
         link_preview_options: { is_disabled: true }
