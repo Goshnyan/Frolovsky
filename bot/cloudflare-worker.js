@@ -14,30 +14,18 @@ function buildWelcomeCaption(firstName) {
   return [
     `${hello} Добро пожаловать в <b>Frolovsky — справочник 102 группы</b> (СКФ РГУП · 1 курс ЗФО).`,
     "",
-    "Собрал в одном месте всё, что пригодится на декабрьской сессии и при подготовке к зачётам и экзаменам:",
+    "Внутри собрано всё нужное к декабрьской сессии, зачётам и экзаменам: расчёт твоих вариантов по 14 дисциплинам, расписание всех 90 пар, генератор титульника .docx по ГОСТ, контакты преподавателей и тренажёр по экзаменационным вопросам.",
     "",
-    "• <b>Предметы и работы</b> — точный расчёт твоих вариантов по ФИО и номеру зачётки (14 дисциплин, требования, сроки и статусы)",
-    "• <b>Календарь сессии</b> — все 90 пар, аудитории, консультации и экспорт в Excel / календарь",
-    "• <b>Титульник .docx</b> — генератор готового титульного листа по ГОСТ прямо на телефоне",
-    "• <b>Преподаватели и группа</b> — контакты кафедр, каналы сдачи и общий список 102 группы",
-    "• <b>Экзамены</b> — тренажёр со случайными билетами и полной базой (538 вопросов)",
-    "",
-    "Выбери нужный раздел прямо в Telegram или открой справочник в браузере кнопками ниже:"
+    "Открой мини-приложение прямо здесь в Telegram или перейди на сайт в браузере:"
   ].join("\n");
 }
 
-/** Build 3-row inline keyboard; uses web_app only in private chats (Telegram rejects web_app buttons in groups). */
+/** Build 2-button keyboard; uses web_app only in private chats (Telegram rejects web_app buttons in groups). */
 function buildWelcomeKeyboard(webAppUrl, isPrivate) {
-  const appBtn = (text, suffix = "") => {
-    const target = `${webAppUrl}${suffix}`;
-    return isPrivate ? { text, web_app: { url: target } } : { text, url: target };
-  };
-
   return {
     inline_keyboard: [
-      [appBtn("Открыть справочник 102 группы")],
-      [appBtn("Календарь сессии", "?tab=calendar"), appBtn("Экзамены", "?tab=exams")],
-      [appBtn("Титульник .docx", "?tab=useful"), { text: "Открыть в браузере", url: webAppUrl }]
+      [isPrivate ? { text: "Открыть приложение", web_app: { url: webAppUrl } } : { text: "Открыть приложение", url: webAppUrl }],
+      [{ text: "Открыть сайт в браузере", url: webAppUrl }]
     ]
   };
 }
