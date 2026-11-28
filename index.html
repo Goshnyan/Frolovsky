@@ -1207,6 +1207,10 @@
           .replace(/^абдулаева$/, "абдуллаева");
       }
 
+      function normalizeSearch(s) {
+        return normalizeSpaces(s).toLowerCase().replace(/ё/g, "е");
+      }
+
       function pluralRu(n, one, few, many) {
         const abs = Math.abs(Number(n)) % 100;
         const mod10 = abs % 10;
@@ -1885,10 +1889,10 @@
 
       function renderSubjectsMode() {
         const container = document.getElementById("subjectsContainer");
-        const query = normalizeSpaces(document.getElementById("subjectSearch").value).toLowerCase();
+        const query = normalizeSearch(document.getElementById("subjectSearch").value);
         const subjects = (window.SUBJECTS_DATA || []).filter((s) => {
           if (!query) return true;
-          return s.name.toLowerCase().includes(query) || s.shortName.toLowerCase().includes(query) || s.teacher.toLowerCase().includes(query);
+          return normalizeSearch(`${s.name} ${s.shortName} ${s.teacher}`).includes(query);
         });
 
         if (!subjects.length) {
@@ -1925,7 +1929,7 @@
 
       function renderAllWorksMode() {
         const container = document.getElementById("allWorksContainer");
-        const q = normalizeSpaces(document.getElementById("allWorksSearch").value).toLowerCase();
+        const q = normalizeSearch(document.getElementById("allWorksSearch").value);
         const typeFilter = document.getElementById("allWorksTypeFilter").value;
         const statusFilter = document.getElementById("allWorksStatusFilter")?.value || "all";
 
@@ -1937,12 +1941,12 @@
             if (statusFilter !== "all" && getWorkStatus(w.id) !== statusFilter) return;
 
             if (q) {
-              const hay = [
+              const hay = normalizeSearch([
                 subj.name, subj.teacher, w.title, w.workType, w.ruleDescription, w.commonText || "",
                 ...(w.variants || []).map((v) => `${v.title} ${v.text || ""} ${v.bookedBy || ""}`),
                 ...(w.fixedEntries || []).map((f) => `${f.fio} ${f.title}`),
                 ...(w.extraRpdTopics || [])
-              ].join(" ").toLowerCase();
+              ].join(" "));
               if (!hay.includes(q)) return;
             }
             cards.push(renderWorkCard(subj, w, true));
@@ -2024,12 +2028,12 @@
 
       function renderGroupTable() {
         document.getElementById("groupCountBadge").textContent = String(state.groupList.length);
-        const q = normalizeSpaces(document.getElementById("groupSearch").value).toLowerCase();
+        const q = normalizeSearch(document.getElementById("groupSearch").value);
         const sort = document.getElementById("groupSort").value;
 
         let rows = state.groupList.filter((s) => {
           if (!q) return true;
-          const fio = `${s.num} ${s.lastName} ${s.firstName} ${s.middleName || ""}`.toLowerCase();
+          const fio = normalizeSearch(`${s.num} ${s.lastName} ${s.firstName} ${s.middleName || ""}`);
           return fio.includes(q);
         });
 
@@ -2130,7 +2134,7 @@
       function renderTeachersTab() {
         const container = document.getElementById("teachersContainer");
         if (!container) return;
-        const q = normalizeSpaces(document.getElementById("teacherSearch")?.value || "").toLowerCase();
+        const q = normalizeSearch(document.getElementById("teacherSearch")?.value || "");
         const sched = window.SCHEDULE_DATA || [];
 
         const cards = (window.SUBJECTS_DATA || []).map((subj) => {
@@ -2144,7 +2148,7 @@
             .sort((a, b) => a.isoDate.localeCompare(b.isoDate) || a.startTime.localeCompare(b.startTime));
           const first = pairs[0] || null;
 
-          const hay = `${fio} ${deg} ${subj.name} ${subj.shortName} ${subj.attestation} ${contact}`.toLowerCase();
+          const hay = normalizeSearch(`${fio} ${deg} ${subj.name} ${subj.shortName} ${subj.attestation} ${contact}`);
           if (q && !hay.includes(q)) return "";
 
           return `
@@ -2220,14 +2224,14 @@
 
         const subjFilter = subjSelect.value;
         const typeFilter = document.getElementById("calTypeFilter").value;
-        const q = normalizeSpaces(document.getElementById("calSearch").value).toLowerCase();
+        const q = normalizeSearch(document.getElementById("calSearch").value);
 
         const filtered = sched.filter((it) => {
           if (state.selectedCalDate && it.isoDate !== state.selectedCalDate) return false;
           if (subjFilter !== "all" && it.subjectId !== subjFilter) return false;
           if (typeFilter !== "all" && it.type !== typeFilter) return false;
           if (q) {
-            const hay = `${it.date} ${it.dow} ${it.subjectName} ${it.teacher} ${it.room} ${it.type}`.toLowerCase();
+            const hay = normalizeSearch(`${it.date} ${it.dow} ${it.subjectName} ${it.teacher} ${it.room} ${it.type}`);
             if (!hay.includes(q)) return false;
           }
           return true;
