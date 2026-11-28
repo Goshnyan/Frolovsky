@@ -1,0 +1,18 @@
+{
+  "name": "Frolovsky — справочник 102 группы (СКФ РГУП)",
+  "short_name": "102 гр. РГУП",
+  "description": "Справочник 102 группы СКФ РГУП: точный расчёт вариантов, темы работ, расписание сессии, генератор титульника и преподаватели.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f6f9",
+  "theme_color": "#1e40af",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

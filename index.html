@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Frolovsky — справочник 102 группы | СКФ РГУП</title>
+  <meta name="theme-color" content="#1e40af" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #f5f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8f9fc;
+      --border: #e3e7f0;
+      --text: #111827;
+      --text-muted: #5b6577;
+      --primary: #1e40af;
+      --primary-hover: #17348f;
+      --primary-soft: rgba(30, 64, 175, 0.09);
+      --accent-gold: #b0832c;
+      --accent-gold-soft: rgba(176, 131, 44, 0.12);
+      --ok-bg: #e7f6ed;
+      --ok-text: #126b37;
+      --ok-border: #b6e3c7;
+      --warn-bg: #fff6e0;
+      --warn-text: #8c5a00;
+      --warn-border: #f3d796;
+      --info-bg: #eaf2ff;
+      --info-text: #1c4c9c;
+      --info-border: #bfd6fb;
+      --err-bg: #fdecec;
+      --err-text: #a51d24;
+      --err-border: #f5bcbc;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.045);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-alt: #182032;
+      --border: #253048;
+      --text: #eef2fa;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-hover: #83b9ff;
+      --primary-soft: rgba(96, 165, 250, 0.14);
+      --accent-gold: #e5b961;
+      --accent-gold-soft: rgba(229, 185, 97, 0.14);
+      --ok-bg: rgba(24, 169, 87, 0.16);
+      --ok-text: #6ee79c;
+      --ok-border: rgba(110, 231, 156, 0.32);
+      --warn-bg: rgba(245, 166, 35, 0.16);
+      --warn-text: #ffd074;
+      --warn-border: rgba(255, 208, 116, 0.32);
+      --info-bg: rgba(96, 165, 250, 0.16);
+      --info-text: #9ec0ff;
+      --info-border: rgba(158, 192, 255, 0.3);
+      --err-bg: rgba(235, 87, 87, 0.16);
+      --err-text: #ff9a9a;
+      --err-border: rgba(255, 154, 154, 0.32);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 26px rgba(0, 0, 0, 0.3);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(880px 360px at 12% -6%, var(--primary-soft), transparent 65%),
+        radial-gradient(760px 320px at 90% -8%, var(--accent-gold-soft), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.24rem;
+      letter-spacing: -0.04em;
+      color: #fff;
+      background: linear-gradient(135deg, #1e40af 0%, #2b54d4 65%, #374151 100%);
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+    }
+    [data-theme="dark"] .brand-mark {
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+    .brand {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .brand-accent {
+      color: var(--accent-gold);
+    }
+    .brand-uni {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #374151;
+      letter-spacing: 0.03em;
+      margin-top: 3px;
+    }
+    [data-theme="dark"] .brand-uni {
+      color: #94a3b8;
+    }
+    .brand-uni-sub {
+      font-weight: 500;
+      opacity: 0.82;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .pill.live {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:active { transform: scale(0.98); }
+    button:hover { border-color: var(--primary); }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    button.small { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
+    button.ghost { background: transparent; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 760px) {
+      .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 440px) {
+      .profile-grid { grid-template-columns: 1fr; }
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"], input[type="number"], input[type="search"], select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .form-msg {
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: none;
+    }
+    .form-msg.show { display: block; }
+    .form-msg.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-border); }
+    .form-msg.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .form-msg.info { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
+
+    .profile-summary {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--info-border);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .profile-summary strong { color: var(--primary); }
+
+    .nuances-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .nuance-item {
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      border: 1px solid var(--border);
+    }
+    .nuance-item.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .nuance-item.info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .nuances-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .quick-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .quick-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-head {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+    .cal-day {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 4px;
+      min-width: 0;
+      min-height: 52px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      cursor: default;
+    }
+    .cal-empty { border: 1px solid transparent; }
+    .cal-day.has-classes {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--info-border);
+      cursor: pointer;
+    }
+    .cal-day.has-classes:hover { border-color: var(--primary); }
+    .cal-day.has-consult { background: var(--warn-bg); border-color: var(--warn-border); }
+    .cal-day.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .cal-day.selected .cal-badge { background: rgba(255,255,255,0.26); color: #fff; }
+    .cal-num { font-weight: 700; line-height: 1.1; }
+    .cal-badge {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .day-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .day-group-head {
+      padding: 9px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lesson-row {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .lesson-row:last-child { border-bottom: none; }
+    @media (max-width: 560px) { .lesson-row { grid-template-columns: 1fr; gap: 4px; } }
+    .lesson-time { font-size: 0.84rem; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .lesson-room { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .lesson-type {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .lesson-type.lec { background: var(--info-bg); color: var(--info-text); }
+    .lesson-type.sem { background: var(--ok-bg); color: var(--ok-text); }
+    .lesson-type.cons { background: var(--warn-bg); color: var(--warn-text); }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .teacher-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .teacher-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+    .teacher-name { font-weight: 700; font-size: 0.98rem; }
+    .teacher-deg { font-size: 0.8rem; color: var(--text-muted); }
+    .teacher-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+    .progress-bar-wrap {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .gost-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      flex: 1 1 auto;
+      white-space: nowrap;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.24);
+    }
+    .work-top > div, .variant-item-head > span {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    @media (max-width: 520px) {
+      .cal-day { padding: 4px 2px; min-height: 46px; }
+      .cal-badge { font-size: 0.62rem; padding: 1px 4px; }
+      .tabs { gap: 4px; padding: 5px; }
+      .tab-btn { padding: 7px 9px; font-size: 0.8rem; }
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filters-bar input[type="search"] { flex: 2 1 220px; }
+    .filters-bar select { flex: 1 1 180px; }
+
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .subject-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface-alt);
+    }
+    .subject-head h2 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+    .subject-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .subject-body { padding: 14px 16px; }
+
+    .work-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface);
+    }
+    .work-block + .work-block { margin-top: 12px; }
+
+    .work-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .work-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .work-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .badge.info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .badge.err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
+    .badge.neutral { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+
+    .calc-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin: 8px 0;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      background: var(--surface-alt);
+    }
+    .calc-box.ok { background: var(--ok-bg); border-color: var(--ok-border); border-left-color: var(--ok-text); color: var(--ok-text); }
+    .calc-box.warn { background: var(--warn-bg); border-color: var(--warn-border); border-left-color: var(--accent-gold); color: var(--warn-text); }
+    .calc-box.info { background: var(--info-bg); border-color: var(--info-border); border-left-color: var(--primary); color: var(--info-text); }
+
+    .task-box {
+      margin-top: 8px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .task-box-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .work-details {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .work-details div + div { margin-top: 3px; }
+
+    .work-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .all-variants {
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: none;
+    }
+    .all-variants.open { display: block; }
+
+    .variant-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      font-size: 0.85rem;
+      background: var(--surface-alt);
+    }
+    .variant-item.mine {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .variant-item.booked { opacity: 0.88; }
+    .variant-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .variant-item-body {
+      margin-top: 5px;
+      white-space: pre-wrap;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .empty-notice {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      font-size: 0.88rem;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table.group-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+    table.group-table th, table.group-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.group-table th {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+    table.group-table tr.is-me { background: var(--primary-soft); }
+
+    .section-hidden { display: none !important; }
+    details.supa-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+    code.inline {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.82em;
+    }
+
+    .site-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 700px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .dash-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .dash-main {
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.32;
+    }
+    .dash-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .status-pill.active-not_started { background: var(--surface); color: var(--text); border-color: var(--text-muted); }
+    .status-pill.active-in_progress { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .status-pill.active-uploaded { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .status-pill.active-passed { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+
+    .title-gen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .title-gen-grid { grid-template-columns: 1fr; } }
+
+    .booking-btn {
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <div class="brand">
+          <h1><span class="brand-accent">Frolovsky</span> — справочник 102 группы</h1>
+          <div class="brand-uni">СКФ РГУП <span class="brand-uni-sub">· 1 курс ЗФО</span></div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="dbModePill" class="pill">Демо-режим (localStorage)</span>
+        <button id="themeToggle" type="button" class="small" title="Переключить тему">🌙 Тема</button>
+      </div>
+    </header>
+
+    <!-- Панель быстрых полезных кнопок -->
+    <div class="quick-bar" aria-label="Полезные разделы">
+      <button type="button" class="quick-btn" data-jump-tab="calendar">📅 Календарь сессии</button>
+      <button type="button" class="quick-btn" data-jump-tab="teachers">👩‍🏫 Преподаватели (14)</button>
+      <button type="button" class="quick-btn" id="jumpTitleGenBtn">📄 Титульник и ГОСТ</button>
+      <button type="button" class="quick-btn" id="exportIcsTopBtn">⬇️ Скачать расписание (.ics)</button>
+    </div>
+
+    <!-- Блок 1: Профиль студента -->
+    <section class="card" id="profileSection">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">1. Профиль студента</h2>
+          <div class="work-sub">Данные сохраняются в браузере (<code class="inline">localStorage</code>), вводить заново не нужно</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" id="toggleProfileEditBtn" class="small ghost">Свернуть</button>
+          <button type="button" id="openGroupPickBtn" class="small">Выбрать из списка группы</button>
+        </div>
+      </div>
+
+      <form id="profileForm" novalidate>
+        <div id="profileFormFields">
+          <div class="profile-grid">
+            <label class="field">
+              Фамилия *
+              <input type="text" id="inputLastName" list="surnamesList" placeholder="Например: Фролов" autocomplete="family-name" required />
+              <datalist id="surnamesList"></datalist>
+            </label>
+            <label class="field">
+              Имя *
+              <input type="text" id="inputFirstName" placeholder="Например: Георгий" autocomplete="given-name" required />
+            </label>
+            <label class="field">
+              Номер зачётной книжки *
+              <input type="text" id="inputRecordBook" inputmode="numeric" placeholder="Например: 129" required />
+            </label>
+            <label class="field">
+              № по списку группы *
+              <input type="number" id="inputGroupNum" min="1" max="99" inputmode="numeric" placeholder="Например: 29" required />
+            </label>
+          </div>
+
+          <div class="profile-actions">
+            <button type="submit" class="primary">Сохранить и рассчитать мои варианты</button>
+            <button type="button" id="resetProfileBtn" class="ghost">Сбросить</button>
+          </div>
+        </div>
+
+        <div id="profileMsg" class="form-msg"></div>
+        <div id="profileSummary" class="profile-summary section-hidden"></div>
+        <div id="profileNuances" class="nuances-list section-hidden"></div>
+      </form>
+    </section>
+
+    <!-- Виджет: ближайшая пара и прогресс подготовки -->
+    <section id="nextUpWidget" class="dashboard-grid" aria-label="Ближайшая пара и прогресс"></section>
+
+    <!-- Навигация по режимам -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="subjects">📚 <span>Предметы (14)</span></button>
+      <button type="button" class="tab-btn" data-tab="allworks">📋 <span>Все работы</span></button>
+      <button type="button" class="tab-btn" data-tab="group">👥 <span>Группа (<span id="groupCountBadge">30</span>)</span></button>
+      <button type="button" class="tab-btn" data-tab="teachers">👩‍🏫 <span>Преподаватели</span></button>
+      <button type="button" class="tab-btn" data-tab="calendar">📅 <span>Календарь</span></button>
+      <button type="button" class="tab-btn" data-tab="useful">📄 <span>Титульник и ГОСТ</span></button>
+    </nav>
+
+    <!-- Режим 1: По предметам -->
+    <section id="tabSubjects">
+      <div class="filters-bar">
+        <input type="search" id="subjectSearch" placeholder="Быстрый фильтр по названию предмета или преподавателя..." />
+      </div>
+      <div id="subjectsContainer"></div>
+    </section>
+
+    <!-- Режим 2: Общий список всех работ -->
+    <section id="tabAllWorks" class="section-hidden">
+      <div class="filters-bar">
+        <input type="search" id="allWorksSearch" placeholder="Поиск по предмету, теме, заданию, варианту..." />
+        <select id="allWorksTypeFilter">
+          <option value="all">Все типы работ</option>
+          <option value="Контрольная работа">Контрольные работы</option>
+          <option value="Курсовая работа">Курсовые работы</option>
+          <option value="Практикум">Практикумы (ИТЮД)</option>
+          <option value="Доклад / семинар">Доклады и семинары</option>
+          <option value="manual">Требует уточнения</option>
+        </select>
+        <select id="allWorksStatusFilter">
+          <option value="all">Все статусы сдачи</option>
+          <option value="not_started">Не начато</option>
+          <option value="in_progress">В процессе</option>
+          <option value="uploaded">В Фемиде</option>
+          <option value="passed">Зачтено</option>
+        </select>
+      </div>
+      <div id="allWorksContainer"></div>
+    </section>
+
+    <!-- Вкладка 3: Общий список группы -->
+    <section id="tabGroup" class="section-hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Список группы 102</h2>
+            <div class="work-sub" id="groupStatusNote">Предустановлено 30 человек по списку группы. Нажмите «Это я», чтобы мгновенно подставить профиль.</div>
+          </div>
+          <button type="button" id="syncGroupBtn" class="small section-hidden">↻ Обновить с сервера</button>
+        </div>
+
+        <div class="filters-bar">
+          <input type="search" id="groupSearch" placeholder="Поиск по фамилии, имени или номеру..." />
+          <select id="groupSort">
+            <option value="num_asc">Сортировка: № по списку (1 → 30)</option>
+            <option value="num_desc">Сортировка: № по списку (30 → 1)</option>
+            <option value="name_asc">Сортировка: Фамилия (А → Я)</option>
+            <option value="name_desc">Сортировка: Фамилия (Я → А)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="group-table">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>ФИО студента</th>
+                <th>Зачётка</th>
+                <th>Действие</th>
+              </tr>
+            </thead>
+            <tbody id="groupTableBody"></tbody>
+          </table>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+
+        <h3 style="margin:0 0 8px;font-size:0.96rem;">Добавить себя или обновить номер зачётки в общем списке</h3>
+        <form id="addGroupForm">
+          <div class="profile-grid">
+            <label class="field">Фамилия *<input type="text" id="addLast" required placeholder="Иванов" /></label>
+            <label class="field">Имя *<input type="text" id="addFirst" required placeholder="Иван" /></label>
+            <label class="field">Отчество<input type="text" id="addMiddle" placeholder="Иванович" /></label>
+            <label class="field">№ в группе *<input type="number" id="addNum" min="1" max="99" required placeholder="31" /></label>
+          </div>
+          <div class="profile-actions">
+            <label class="field" style="flex:1 1 180px;">
+              № зачётки (по желанию)
+              <input type="text" id="addRecordBook" inputmode="numeric" placeholder="Необязательно" />
+            </label>
+            <button type="submit" class="primary" style="margin-top:16px;">Сохранить в список группы</button>
+          </div>
+          <div id="addGroupMsg" class="form-msg"></div>
+        </form>
+
+        <details class="supa-box" style="margin-top:14px;">
+          <summary>Инструкция: как включить общий облачный список (Supabase)</summary>
+          <div style="font-size:0.84rem;color:var(--text-muted);margin-top:8px;">
+            Сейчас сайт работает в автономном демо-режиме на <code class="inline">localStorage</code> (предустановлены 30 студентов из списка). Чтобы студенты видели добавленные друг другом номера зачёток в реальном времени:<br/>
+            1. Создайте бесплатный проект на <code class="inline">supabase.com</code> и выполните SQL-скрипт из <code class="inline">README_инструкция.md</code>.<br/>
+            2. Откройте файл <code class="inline">data.js</code> и вставьте ваши <code class="inline">url</code> и <code class="inline">anonKey</code> в <code class="inline">window.SUPABASE_CONFIG</code>.<br/>
+            3. Подробная пошаговая инструкция (включая деплой на GitHub Pages и Telegram Mini App) находится в <code class="inline">README_инструкция.md</code>.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Вкладка 4: Справочник преподавателей -->
+    <section id="tabTeachers" class="section-hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Преподаватели 102 группы (14 дисциплин)</h2>
+            <div class="work-sub">ФИО для титульного листа, формат аттестации, известные каналы сдачи и статистика пар за декабрь</div>
+          </div>
+        </div>
+        <div class="filters-bar">
+          <input type="search" id="teacherSearch" placeholder="Поиск по фамилии преподавателя, предмету, аттестации или каналу сдачи..." />
+        </div>
+        <div id="teachersContainer" class="teacher-grid"></div>
+      </div>
+    </section>
+
+    <!-- Вкладка 5: Календарь сессии -->
+    <section id="tabCalendar" class="section-hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Календарь сессии: 01.12 – 29.12.2026</h2>
+            <div class="work-sub">Все 86 пар группы 102 по официальному расписанию. Даты экзаменов и зачётов после 29.12 уточняйте в деканате или у старосты.</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" id="calResetDayBtn" class="small">Показать все дни</button>
+            <button type="button" id="exportIcsBtn" class="small">⬇️ Экспорт в .ics</button>
+          </div>
+        </div>
+
+        <div id="calendarGrid" class="cal-grid"></div>
+
+        <div class="filters-bar">
+          <select id="calSubjectFilter">
+            <option value="all">Все предметы (14)</option>
+          </select>
+          <select id="calTypeFilter">
+            <option value="all">Все типы занятий</option>
+            <option value="Лекция">Лекции</option>
+            <option value="Семинар">Семинары</option>
+            <option value="Консультация">Консультации</option>
+          </select>
+          <input type="search" id="calSearch" placeholder="Поиск по предмету, преподавателю, аудитории..." />
+        </div>
+
+        <div id="scheduleListContainer"></div>
+      </div>
+    </section>
+
+    <!-- Вкладка 6: Титульник и ГОСТ -->
+    <section id="tabUseful" class="section-hidden">
+      <div class="card" id="titleGenCard">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Генератор готового титульного листа (.docx)</h2>
+            <div class="work-sub">Создаёт документ Word с шапкой СКФ РГУП и ГОСТ-полями прямо в браузере (работает офлайн)</div>
+          </div>
+        </div>
+        <div class="title-gen-grid">
+          <label class="field">
+            Дисциплина
+            <select id="titleSubjectSelect"></select>
+          </label>
+          <label class="field">
+            Вид работы
+            <select id="titleWorkTypeSelect">
+              <option value="Контрольная работа">Контрольная работа</option>
+              <option value="Курсовая работа">Курсовая работа</option>
+              <option value="Реферат">Реферат</option>
+              <option value="Доклад">Доклад</option>
+            </select>
+          </label>
+          <label class="field">
+            Кафедра (если требуется)
+            <input type="text" id="titleDeptInput" placeholder="Необязательно — уточните в методичке кафедры" />
+          </label>
+          <label class="field">
+            Тема / вариант
+            <input type="text" id="titleTopicInput" placeholder="Автоподстановка или введите вручную" />
+          </label>
+          <label class="field">
+            ФИО студента
+            <input type="text" id="titleFioInput" placeholder="Иванов Иван Иванович" />
+          </label>
+          <label class="field">
+            Номер зачётной книжки
+            <input type="text" id="titleRecordInput" placeholder="Например: 129" />
+          </label>
+        </div>
+        <label class="field" style="margin-top:10px;">
+          Преподаватель (проверил)
+          <input type="text" id="titleTeacherInput" placeholder="ФИО, степень, звание" />
+        </label>
+        <div class="profile-actions">
+          <button type="button" id="downloadDocxBtn" class="primary">⬇️ Скачать титульный лист (.docx)</button>
+        </div>
+        <div id="titleGenMsg" class="form-msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Памятка по оформлению работ (ГОСТ / РПД РГУП)</h2>
+            <div class="work-sub">Основные требования к контрольным, рефератам и титульному листу</div>
+          </div>
+          <button type="button" class="small copy-btn" data-copy="Северо-Кавказский филиал ФГБОУВО «Российский государственный университет правосудия имени В.М. Лебедева»">Копировать название вуза</button>
+        </div>
+        <div class="gost-box"><strong>Шрифт и интервал:</strong> Times New Roman, 14 пт (в сносках — 10–12 пт), цвет чёрный, межстрочный интервал 1,5, выравнивание по ширине, абзацный отступ 1,25 см.
+<strong>Поля:</strong> левое 30 мм, правое 10–15 мм (по ряду РПД — 20 мм, уточняйте в методичке предмета), верхнее и нижнее по 20 мм.
+<strong>Нумерация страниц:</strong> сквозная, обычно внизу по центру арабскими цифрами (на титульном листе номер не ставится, отсчёт идёт с него — оглавление со стр. 2 или 3).
+<strong>Структура:</strong> Титульный лист → План / Оглавление → Введение → Основная часть (главы/параграфы или задания по варианту) → Заключение → Список использованных источников (по ГОСТ, от НПА к научной литературе).
+<strong>Шапка титульного листа:</strong>
+«Северо-Кавказский филиал ФГБОУВО «Российский государственный университет правосудия имени В.М. Лебедева»»</div>
+      </div>
+    </section>
+
+    <footer class="site-footer">Frolovsky — справочник 102 группы · СКФ РГУП · Актуальность базы и выгрузок чатов: 28.11.2026</footer>
+  </div>
+
+  <script src="./data.js"></script>
+  <script>
+    (function () {
+      const STORAGE_PROFILE = "rgup102_profile_v1";
+      const STORAGE_THEME = "rgup102_theme_v1";
+      const STORAGE_GROUP_CUSTOM = "rgup102_group_custom_v1";
+      const STORAGE_WORK_STATUS = "rgup102_work_status_v1";
+      const STORAGE_LIVE_BOOKINGS = "rgup102_live_bookings_v1";
+
+      const state = {
+        profile: null,
+        activeTab: "subjects",
+        groupList: [],
+        usingSupabase: false,
+        selectedCalDate: null,
+        workStatus: {},
+        liveBookings: {},
+        openPanels: new Set()
+      };
+
+      // --- Utils ---
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeSpaces(s) {
+        return String(s || "").trim().replace(/\s+/g, " ");
+      }
+
+      function toTitleCase(s) {
+        const clean = normalizeSpaces(s);
+        if (!clean) return "";
+        return clean
+          .split(/([\s-])/)
+          .map((part) => {
+            if (part === " " || part === "-") return part;
+            return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+          })
+          .join("");
+      }
+
+      function normalizeRuKey(s) {
+        return normalizeSpaces(s)
+          .toLowerCase()
+          .replace(/ё/g, "е")
+          .replace(/^абдулаева$/, "абдуллаева");
+      }
+
+      function pluralRu(n, one, few, many) {
+        const abs = Math.abs(Number(n)) % 100;
+        const mod10 = abs % 10;
+        if (mod10 === 1 && abs !== 11) return one;
+        if (mod10 >= 2 && mod10 <= 4 && (abs < 12 || abs > 14)) return few;
+        return many;
+      }
+
+      function getActiveGroupStudents() {
+        return (state.groupList && state.groupList.length)
+          ? state.groupList
+          : (window.GROUP_STUDENTS || []);
+      }
+
+      function formatStudentNames(list) {
+        return (list || []).map((s) => `${s.lastName} ${s.firstName} (№${s.num})`).join(", ");
+      }
+
+      const STATIC_WORK_NUANCES = {
+        latin_kr: [{ tone: "info", text: "К зачёту, помимо контрольной, нужно выучить 1-й куплет «Gaudeamus» наизусть и подготовить устный доклад." }],
+        po_kr: [{ tone: "info", text: "Нюанс по цифре 0: в РПД цифра «0» прямо включена в диапазон 0–3 (Вариант 1). В контрольной нужно решить обе задачи своего варианта." }],
+        ityud_kr: [{ tone: "warn", text: "Правило «нечётный/чётный номер в группе» не напечатано в РПД (взято с установочной пары). Если список группы менялся, уточните СПС у Бурняшова Б.А. На 2-й странице КР обязателен скриншот итогового теста." }],
+        tgp_kr: [{ tone: "warn", text: "Исходный файл РПД по ТГП отсутствует в локальной базе: формулировка подтверждена только для Варианта 9. Остальные варианты обязательно сверьте в СЭО «Фемида»." }],
+        tgp_coursework: [{ tone: "info", text: "По утверждённой ведомости кафедры ОПД на группу выделялось ровно 10 мест (научный руководитель — Стус Н.В.)." }],
+        hr_kr: [{ tone: "info", text: "Брони взяты из выгрузки чата от 28.11.2026. В чате есть 1 бронь по нику без фамилии («17 тему беру» — Lisss). По РПД темы не должны повторяться в группе." }],
+        igpr_kr: [{ tone: "info", text: "Выгрузка чата от 28.11.2026: большинство броней содержат только ники/имена без фамилии (однозначно определены 5 человек). Если ваша тема уже занята в чате — перепроверьте актуальную переписку." }],
+        phil_kr: [{ tone: "warn", text: "Расхождение РПД и чата: по РПД разрешён свободный выбор темы творческой КР (14 примерных тем), но в чате группа разобрала 56 вопросов, подписав их только именами без фамилий (выгрузка от 28.11.2026)." }],
+        logic_kr: [{ tone: "warn", text: "Нюанс двойного формата: в ФОС есть и 24 темы рефератов/КР, и 2 варианта практических задач по каждой теме. Формат работы обязательно уточните у Шевченко А.И. (Приказ РГУП № 121 п. 2.2)." }],
+        tsis_kr: [{ tone: "info", text: "По РПД (стр. 23) варианты распределяет преподаватель (Куц А.Н.). Ниже для ориентира приведены и 3 практических задания из РПД, и 32 темы рефератов/КР." }],
+        bzd_kr: [{ tone: "warn", text: "Особые требования ФОС БЖД: объём 17–25 стр., ОДИНАРНЫЙ интервал (1,0!), поля 30/15/20/20 мм, не менее 3 источников. Нюанс списка от 29.09: № 23 указана Речмедина А.Ю. (не Румянцева С.Е.); запасные темы ФОС № 31–36 раскрываются в перечне ниже." }],
+        bzd_rep1: [{ tone: "info", text: "Устный доклад на 1-й семинар (2–3 минуты). У студентов № 24–30 по ведомости повторяются темы № 1–7." }],
+        bzd_rep2: [{ tone: "info", text: "25 тем для 2-го семинара выложены в чате без поимённого закрепления — уточните распределение на паре или отметьте бронь ниже на сайте." }]
+      };
+
+      function getStaticWorkNuances(work) {
+        return work && STATIC_WORK_NUANCES[work.id] ? STATIC_WORK_NUANCES[work.id] : [];
+      }
+
+      function getProfileNuances(profile) {
+        if (!profile) return [];
+        const nuances = [];
+        const students = getActiveGroupStudents();
+        const surnameKey = normalizeRuKey(profile.lastName);
+        const firstNameKey = normalizeRuKey(profile.firstName);
+        const recordDigits = String(profile.recordBook || "").replace(/\D/g, "");
+        const lastDigit = recordDigits.length ? Number(recordDigits.slice(-1)) : null;
+        const groupNum = Number(profile.groupNumber) || null;
+
+        const sameSurname = students.filter((s) => normalizeRuKey(s.lastName) === surnameKey);
+        if (sameSurname.length > 1) {
+          nuances.push({
+            tone: "warn",
+            text: `В группе есть однофамильцы (${formatStudentNames(sameSurname)}). Если по предмету на вашу фамилию найдётся несколько работ или запись сделана без имени — обязательно сверьте свою тему вручную.`
+          });
+        } else if (sameSurname.length === 0) {
+          nuances.push({
+            tone: "info",
+            text: `Фамилия «${profile.lastName}» не найдена в предустановленном списке 102 группы (30 чел.). Проверьте орфографию (от неё зависит поиск в чатах и списках) или добавьте себя во вкладке «Список группы».`
+          });
+        }
+
+        const sameFirst = students.filter((s) => normalizeRuKey(s.firstName) === firstNameKey);
+        if (sameFirst.length > 1) {
+          nuances.push({
+            tone: "info",
+            text: `В группе ${sameFirst.length} ${pluralRu(sameFirst.length, "студент", "студента", "студентов")} с именем «${profile.firstName}» (${formatStudentNames(sameFirst)}). В чатах без фамилий (например, Философия) будут показаны все подходящие темы без угадывания.`
+          });
+        }
+
+        const exact = students.find((s) => normalizeRuKey(s.lastName) === surnameKey && normalizeRuKey(s.firstName) === firstNameKey);
+        if (exact && groupNum && Number(exact.num) !== Number(groupNum)) {
+          nuances.push({
+            tone: "warn",
+            text: `Расхождение номера по списку: в загруженной ведомости ${exact.lastName} ${exact.firstName} числится под № ${exact.num}, а вы указали № ${groupNum}. От чётности номера зависит вариант ИТЮД (КонсультантПлюс / Гарант) — перепроверьте номер у старосты.`
+          });
+        }
+
+        if (lastDigit === 0) {
+          nuances.push({
+            tone: "warn",
+            text: "Номер зачётки заканчивается на 0: по Правоохранительным органам это точно Вариант 1 (диапазон 0–3), а по ТГП правило для цифры 0 в программе не указано (Вариант 10 или Вариант 1) — уточните у Савченко М.С."
+          });
+        }
+
+        if (/[ёЁ]/.test(profile.lastName) || (exact && /[ёЁ]/.test(exact.lastName)) || /^[еЕёЁ]/.test(profile.lastName)) {
+          nuances.push({
+            tone: "info",
+            text: "Нюанс с «Ё / Е»: в алфавитной таблице (Латинский язык) буква Ё относится к диапазону Г–Е (Вариант 2), а поиск в списках и чатах автоматически учитывает оба написания (например, Фёдорова = Федорова)."
+          });
+        }
+
+        if (profile.lastName.includes("-")) {
+          nuances.push({
+            tone: "info",
+            text: "Двойная фамилия: расчёт по первой букве фамилии (Латинский язык) выполняется по первой части фамилии — при сомнении уточните у преподавателя."
+          });
+        }
+
+        return nuances;
+      }
+
+      function showMsg(el, text, type) {
+        if (!el) return;
+        if (!text) {
+          el.className = "form-msg";
+          el.textContent = "";
+          return;
+        }
+        el.className = "form-msg show " + (type || "info");
+        el.textContent = text;
+      }
+
+      // --- Theme ---
+      function initTheme() {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+          try { tg.ready(); tg.expand(); } catch (_) {}
+        }
+        const saved = localStorage.getItem(STORAGE_THEME);
+        let theme = saved;
+        if (!theme && tg && tg.colorScheme) theme = tg.colorScheme;
+        if (!theme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark";
+        }
+        applyTheme(theme === "dark" ? "dark" : "light", false);
+      }
+
+      function applyTheme(theme, persist = true) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const btn = document.getElementById("themeToggle");
+        if (btn) btn.textContent = theme === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
+        if (persist) localStorage.setItem(STORAGE_THEME, theme);
+      }
+
+      // --- Calculation Engine (STRICTLY NO GUESSING) ---
+      function calculateWorkResult(work, profile) {
+        if (!work) return null;
+        const staticNuances = getStaticWorkNuances(work);
+        const withNuances = (res, extraNuances = []) => ({
+          ...res,
+          nuances: [...extraNuances, ...staticNuances]
+        });
+
+        if (work.ruleType === "common") {
+          return withNuances({
+            status: "common",
+            badgeClass: "info",
+            badgeText: "Общее задание для группы",
+            explanation: work.ruleDescription,
+            matchedVariants: [],
+            commonText: work.commonText || ""
+          });
+        }
+
+        if (work.ruleType === "manual_teacher") {
+          return withNuances({
+            status: "manual",
+            badgeClass: "warn",
+            badgeText: "Требует уточнения у преподавателя",
+            explanation: work.ruleDescription,
+            matchedVariants: [],
+            infoBanner: null
+          });
+        }
+
+        if (!profile) {
+          return withNuances({
+            status: "no_profile",
+            badgeClass: "neutral",
+            badgeText: "Заполните профиль выше",
+            explanation: "Введите фамилию, имя, номер зачётной книжки и номер по списку группы, чтобы рассчитать ваш вариант.",
+            matchedVariants: []
+          });
+        }
+
+        const students = getActiveGroupStudents();
+        const surnameKey = normalizeRuKey(profile.lastName);
+        const firstNameKey = normalizeRuKey(profile.firstName);
+        const recordDigits = String(profile.recordBook || "").replace(/\D/g, "");
+        const lastDigit = recordDigits.length ? Number(recordDigits.slice(-1)) : null;
+        const groupNum = Number(profile.groupNumber) || null;
+        const sameSurnameStudents = students.filter((s) => normalizeRuKey(s.lastName) === surnameKey);
+        const exactStudent = students.find((s) => normalizeRuKey(s.lastName) === surnameKey && normalizeRuKey(s.firstName) === firstNameKey);
+
+        // 1. Latin: by 1st letter of surname
+        if (work.ruleType === "first_letter_ru") {
+          const ch = normalizeSpaces(profile.lastName).toUpperCase().charAt(0);
+          const match = (work.variants || []).find((v) => (v.letters || []).includes(ch));
+          if (!match) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: "Требует уточнения",
+              explanation: `Первая буква фамилии «${ch || "?"}» не попала ни в один диапазон (А–Я). Проверьте ввод фамилии или уточните у преподавателя.`,
+              matchedVariants: []
+            });
+          }
+          const extra = [];
+          if (ch === "Ё" || ch === "Е") {
+            extra.push({ tone: "info", text: "Нюанс: буква «Ё» в таблице Латинского языка относится ко 2-му варианту (Г–Е)." });
+          }
+          if (profile.lastName.includes("-")) {
+            extra.push({ tone: "info", text: "Двойная фамилия: вариант определён по первой букве первой части фамилии — при сомнении уточните у преподавателя." });
+          }
+          return withNuances({
+            status: "ok",
+            badgeClass: "ok",
+            badgeText: `Ваш вариант: № ${match.id} (${match.label})`,
+            explanation: `Ваш вариант: №${match.id} — рассчитано по первой букве фамилии «${ch}» (диапазон ${match.label} по РПД).`,
+            matchedVariants: [match]
+          }, extra);
+        }
+
+        // 2. Law enforcement: by last digit ranges
+        if (work.ruleType === "last_digit_ranges") {
+          if (lastDigit === null) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: "Укажите № зачётки",
+              explanation: "Для расчёта варианта нужна последняя цифра номера зачётной книжки.",
+              matchedVariants: []
+            });
+          }
+          const rangeObj = (work.ranges || []).find((r) => lastDigit >= r.min && lastDigit <= r.max);
+          const match = rangeObj ? (work.variants || []).find((v) => v.id === rangeObj.variantId) : null;
+          if (!match) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: "Требует уточнения",
+              explanation: `Не удалось сопоставить последнюю цифру зачётки (${lastDigit}) с диапазонами РПД.`,
+              matchedVariants: []
+            });
+          }
+          return withNuances({
+            status: "ok",
+            badgeClass: "ok",
+            badgeText: `Ваш вариант: № ${match.id}`,
+            explanation: `Ваш вариант: №${match.id} — рассчитано по последней цифре зачётной книжки: ${lastDigit} (диапазон ${match.label} по РПД).`,
+            matchedVariants: [match]
+          });
+        }
+
+        // 3. ITYUD KR: odd/even group number
+        if (work.ruleType === "group_num_parity") {
+          if (!groupNum) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: "Укажите № в группе",
+              explanation: "Для определения СПС (КонсультантПлюс или Гарант) укажите порядковый номер в списке группы.",
+              matchedVariants: []
+            });
+          }
+          const isOdd = groupNum % 2 !== 0;
+          const vid = isOdd ? 1 : 2;
+          const match = (work.variants || []).find((v) => v.id === vid);
+          const extra = [];
+          if (exactStudent && Number(exactStudent.num) !== groupNum) {
+            extra.push({
+              tone: "warn",
+              text: `Расхождение номера: в ведомости группы у ${exactStudent.lastName} ${exactStudent.firstName} значится № ${exactStudent.num}, а в профиле указан № ${groupNum} — это влияет на выбор СПС!`
+            });
+          }
+          return withNuances({
+            status: "ok",
+            badgeClass: "ok",
+            badgeText: `Ваш вариант: № ${vid} (${isOdd ? "КонсультантПлюс" : "Гарант"})`,
+            explanation: `Ваш вариант: №${vid} — рассчитано по номеру в списке группы: ${groupNum} (${isOdd ? "нечётный" : "чётный"}). Примечание: т.к. в РПД правило не напечатано, при сомнении уточните у Бурняшова Б.А.`,
+            matchedVariants: match ? [match] : []
+          }, extra);
+        }
+
+        // 4. TGP KR: last digit 1..9 (0 -> needs clarification)
+        if (work.ruleType === "last_digit_tgp") {
+          if (lastDigit === null) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: "Укажите № зачётки",
+              explanation: "Для расчёта варианта по ТГП нужна последняя цифра зачётной книжки.",
+              matchedVariants: []
+            });
+          }
+          if (lastDigit === 0) {
+            const v10 = (work.variants || []).find((v) => v.id === 10);
+            const v1 = (work.variants || []).find((v) => v.id === 1);
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: "Цифра 0 — уточнить у преподавателя",
+              explanation: "Последняя цифра зачётки: 0. В учебной программе нет точного указания, соответствует ли цифра 0 Варианту 10 или Варианту 1 (и отсутствует полный файл РПД ТГП). Уточните у Савченко М.С.",
+              matchedVariants: [v10, v1].filter(Boolean)
+            }, [{ tone: "warn", text: "Цифра 0 на конце зачётки: в РПД не уточнено, соответствует ли 0 Варианту 10 или Варианту 1." }]);
+          }
+          const match = (work.variants || []).find((v) => v.id === lastDigit);
+          return withNuances({
+            status: lastDigit === 9 ? "ok" : "needs_check",
+            badgeClass: lastDigit === 9 ? "ok" : "warn",
+            badgeText: `Ваш вариант: № ${lastDigit}` + (lastDigit === 9 ? "" : " (сверить тему с РПД)"),
+            explanation: `Ваш вариант: №${lastDigit} — по последней цифре зачётной книжки: ${lastDigit}. ` +
+              (lastDigit === 9
+                ? "Текст темы Варианта 9 подтверждён программой."
+                : "Точный текст темы Варианта " + lastDigit + " отсутствует в локальной базе (нет файла РПД ТГП) — обязательно перепроверьте формулировку в «Фемиде» / у преподавателя."),
+            matchedVariants: match ? [match] : []
+          });
+        }
+
+        // 5. Fixed named list (TGP Coursework 10 spots, BZD KR & BZD Seminar 1)
+        if (work.ruleType === "fixed_list") {
+          const isTgpCw = work.id === "tgp_coursework";
+          const totalSpots = (work.fixedEntries || []).length;
+          const listLabel = isTgpCw ? "утверждённом списке 10 курсовых" : "поимённом списке работы";
+          const surnameMatches = (work.fixedEntries || []).filter((e) => normalizeRuKey(e.surname) === surnameKey);
+          const exactMatches = surnameMatches.filter((e) => !e.firstName || normalizeRuKey(e.firstName) === firstNameKey);
+          if (exactMatches.length === 1) {
+            const m = exactMatches[0];
+            const extra = sameSurnameStudents.length > 1
+              ? [{ tone: "info", text: `Совпадение по фамилии проверено по имени: работа закреплена именно за ${m.fio}.` }]
+              : [];
+            return withNuances({
+              status: "ok",
+              badgeClass: "ok",
+              badgeText: isTgpCw ? `Курсовая закреплена (№ ${m.id} из 10)` : `Закреплено за вами (№ ${m.id} из ${totalSpots})`,
+              explanation: isTgpCw
+                ? `Найдено в утверждённом списке 102 группы (фото ведомости кафедры ОПД на 10 человек): ${m.fio}.`
+                : `Закреплено в ${work.fixedListSource || "официальном поимённом списке группы 102"}: ${m.fio}.`,
+              matchedVariants: [m]
+            }, extra);
+          }
+          if (exactMatches.length === 0 && surnameMatches.length > 0) {
+            return withNuances({
+              status: "not_found",
+              badgeClass: "warn",
+              badgeText: "Закреплено за однофамильцем",
+              explanation: `Фамилия «${profile.lastName}» есть в списке (${totalSpots} мест), но по имени она закреплена за другим студентом.`,
+              infoBanner: isTgpCw
+                ? "В базе данных нет вашей записи в списке 10 утверждённых курсовых по ТГП. По ведомости кафедры было только 10 мест — уточните информацию в деканате / у старосты."
+                : "Ваша фамилия совпала с однофамильцем из списка группы — по имени эта тема закреплена за другим студентом.",
+              matchedVariants: []
+            }, [{
+              tone: "warn",
+              text: `Возможно совпадение фамилий: в ${listLabel} на фамилию «${profile.lastName}» записан(а) ${surnameMatches.map((m) => m.fio).join(", ")}, а не «${profile.lastName} ${profile.firstName}».`
+            }]);
+          }
+          if (exactMatches.length > 1) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: `Найдено ${exactMatches.length} записи`,
+              explanation: `В списке обнаружено несколько совпадений на «${profile.lastName} ${profile.firstName}» — сверьте вручную.`,
+              matchedVariants: exactMatches
+            }, [{ tone: "warn", text: "Дублирование записи в списке: проверьте все найденные строки вручную." }]);
+          }
+          return withNuances({
+            status: "not_found",
+            badgeClass: "neutral",
+            badgeText: isTgpCw ? "Нет в списке 10 мест" : "Нет в поимённом списке",
+            explanation: work.notFoundExplanation || "Ваша фамилия отсутствует в утверждённом списке курсовых по ТГП/кафедре ОПД (было только 10 мест).",
+            infoBanner: work.notFoundBanner || "В базе данных нет информации о вашей работе в списке 10 утверждённых курсовых. По ведомости кафедры было только 10 мест — если вы выбирали тему отдельно или в чате без фамилии, уточните информацию в деканате / у старосты.",
+            matchedVariants: []
+          });
+        }
+
+        // 6. History RF (chat bookings by surname + namesake warning + empty fallback)
+        if (work.ruleType === "chat_bookings_surname") {
+          const matches = (work.variants || []).filter((v) => {
+            if (!v.bookedBy) return false;
+            const bKey = normalizeRuKey(v.bookedBy.split(/[\s(]/)[0]);
+            return bKey === surnameKey;
+          });
+          if (matches.length > 1) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: `Совпадение фамилии: ${matches.length} ${pluralRu(matches.length, "тема", "темы", "тем")}`,
+              explanation: `В Telegram-чате на фамилию «${profile.lastName}» найдены ${matches.length} ${pluralRu(matches.length, "тема", "темы", "тем")} без указания имени. Не угадываем — выберите свою тему вручную и перепроверьте в чате.`,
+              matchedVariants: matches
+            }, [{
+              tone: "warn",
+              text: `Возможно совпадение фамилий: на фамилию «${profile.lastName}» в чате найдено ${matches.length} ${pluralRu(matches.length, "работа", "работы", "работ")} (${matches.map((m) => "тема №" + m.id).join(", ")}). ${sameSurnameStudents.length > 1 ? "В группе есть однофамильцы: " + formatStudentNames(sameSurnameStudents) + "." : "Возможно, студент менял тему в переписке."} Сверьте свою тему вручную в чате!`
+            }]);
+          }
+          if (matches.length === 1 && sameSurnameStudents.length > 1) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: `Тема № ${matches[0].id} (сверить с однофамильцем)`,
+              explanation: `Найдено 1 упоминание по фамилии «${profile.lastName}» в Telegram-чате «История России» (запись: «${matches[0].id} ${matches[0].bookedBy}»), но в группе есть однофамильцы и имя в чате не указано.`,
+              matchedVariants: matches
+            }, [{
+              tone: "warn",
+              text: `Возможно совпадение фамилий: в группе есть однофамильцы (${formatStudentNames(sameSurnameStudents)}), а в чате указана только фамилия без имени. Убедитесь, что тему № ${matches[0].id} забронировали именно вы.`
+            }]);
+          }
+          if (matches.length === 1) {
+            return withNuances({
+              status: "ok",
+              badgeClass: "ok",
+              badgeText: `Тема № ${matches[0].id} (чат TG)`,
+              explanation: `Найдено по фамилии «${profile.lastName}» в выгрузке Telegram-чата «История России» (запись: «${matches[0].id} ${matches[0].bookedBy}»). Перепроверьте по списку.`,
+              matchedVariants: matches
+            });
+          }
+          return withNuances({
+            status: "not_found",
+            badgeClass: "neutral",
+            badgeText: "Нет в списке чата",
+            explanation: "Ваша фамилия не найдена среди 26 фамилий, закреплённых в Telegram-чате «История России».",
+            infoBanner: "В базе данных нет информации о вашей теме: работа могла выбираться вручную или сообщение в чате Telegram (например, «17 тему беру» от ника Lisss) не содержало вашей фамилии. Раскройте список из 85 тем ниже, чтобы проверить свободные и занятые темы.",
+            matchedVariants: []
+          });
+        }
+
+        // 7. IGPR (mixed nicks/surnames in TG chat)
+        if (work.ruleType === "chat_bookings_mixed") {
+          const exactEntry = Object.entries(work.exactMap || {}).find(([k]) => normalizeRuKey(k) === surnameKey);
+          if (exactEntry) {
+            const tid = exactEntry[1];
+            const topic = (work.variants || []).find((v) => v.id === tid);
+            if (sameSurnameStudents.length > 1) {
+              return withNuances({
+                status: "needs_check",
+                badgeClass: "warn",
+                badgeText: `Тема № ${tid} (сверить с однофамильцем)`,
+                explanation: `Сопоставлено по фамилии в чате «История ГиПР» (${topic?.bookedBy || profile.lastName}), однако в группе есть однофамильцы — перепроверьте принадлежность темы.`,
+                matchedVariants: topic ? [topic] : []
+              }, [{
+                tone: "warn",
+                text: `Возможно совпадение фамилий: в группе есть однофамильцы (${formatStudentNames(sameSurnameStudents)}). Перепроверьте по чату «История ГиПР», что тема № ${tid} закреплена именно за вами.`
+              }]);
+            }
+            return withNuances({
+              status: "ok",
+              badgeClass: "ok",
+              badgeText: `Тема № ${tid} (по чату TG)`,
+              explanation: `Однозначно сопоставлено по выгрузке Telegram-чата «История ГиПР» (${topic?.bookedBy || profile.lastName}) — перепроверьте по чату перед сдачей.`,
+              matchedVariants: topic ? [topic] : []
+            });
+          }
+          return withNuances({
+            status: "not_found",
+            badgeClass: "neutral",
+            badgeText: "Требует сверки в чате / вручную",
+            explanation: "В чате «История ГиПР» большинство тем бронировалось по никам или только по имени без фамилии.",
+            infoBanner: "В базе данных нет однозначной информации о вашей работе: тема по ИГПР выбиралась вручную или в Telegram-чате, и даже если вы писали сообщение о выборе темы, ваша фамилия там не была указана (указаны только ники или имена). Нажмите «Показать все варианты», чтобы увидеть все 41 тему и отметки занятых из чата.",
+            matchedVariants: []
+          });
+        }
+
+        // 8. Philosophy (chat bookings by firstName only)
+        if (work.ruleType === "chat_bookings_firstname") {
+          const sameFirstStudents = students.filter((s) => normalizeRuKey(s.firstName) === firstNameKey);
+          const matched = (work.variants || []).filter((v) => v.chatName && normalizeRuKey(v.chatName) === firstNameKey);
+          if (sameFirstStudents.length === 1 && matched.length === 1) {
+            return withNuances({
+              status: "ok",
+              badgeClass: "ok",
+              badgeText: `Вопрос № ${matched[0].id} (уникальное имя в чате)`,
+              explanation: `В Telegram-чате «Философия» список из 56 вопросов подписан только именами. В вашей группе имя «${profile.firstName}» встречается только у одного человека → Вопрос № ${matched[0].id}. Перепроверьте тему (также учитывайте, что в РПД разрешён свободный выбор темы реферата).`,
+              matchedVariants: matched
+            });
+          }
+          if (sameFirstStudents.length === 1 && matched.length > 1) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: `Найдено ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}`,
+              explanation: `Имя «${profile.firstName}» в списке группы уникально, но в чате на него отмечено ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}. Показаны все найденные варианты — уточните свою тему вручную.`,
+              matchedVariants: matched
+            }, [{
+              tone: "warn",
+              text: `Несовпадение по имени: в группе только 1 человек с именем «${profile.firstName}», но в чате на это имя отмечено ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}. Возможно, студент менял тему или была ошибка при записи — сверьте актуальную тему вручную.`
+            }]);
+          }
+          if (sameFirstStudents.length > 1 && matched.length === 1) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: `Тёзки: только 1 вопрос (№ ${matched[0].id})`,
+              explanation: `В группе несколько студентов с именем «${profile.firstName}», но в чате на это имя отмечен только 1 вопрос (№ ${matched[0].id}) без фамилии.`,
+              infoBanner: "Фамилия в чате не указана: даже если вы выбирали тему в Telegram, там записано только имя «" + profile.firstName + "».",
+              matchedVariants: matched
+            }, [{
+              tone: "warn",
+              text: `Возможно совпадение имён: в группе ${sameFirstStudents.length} ${pluralRu(sameFirstStudents.length, "студент", "студента", "студентов")} с именем «${profile.firstName}» (${formatStudentNames(sameFirstStudents)}), но в чате на это имя отмечен только 1 вопрос (№ ${matched[0].id}). Возможно, его занял(а) ваш(а) тёзка, а вы тему ещё не отмечали — уточните в чате!`
+            }]);
+          }
+          if (sameFirstStudents.length > 1 && matched.length > sameFirstStudents.length) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: `Тёзки: ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}`,
+              explanation: `В чате «Философия» на имя «${profile.firstName}» отмечено ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}, хотя в группе ${sameFirstStudents.length} ${pluralRu(sameFirstStudents.length, "студент", "студента", "студентов")} с этим именем.`,
+              infoBanner: "Фамилия в чате не указана: сверьте подходящие вопросы ниже или возьмите тему из РПД по согласованию с преподавателем.",
+              matchedVariants: matched
+            }, [{
+              tone: "warn",
+              text: `Несовпадение количества тем и тёзок: в чате на имя «${profile.firstName}» отмечено ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}, хотя в группе ${sameFirstStudents.length} ${pluralRu(sameFirstStudents.length, "студент", "студента", "студентов")} с этим именем (${formatStudentNames(sameFirstStudents)}). Возможно, кто-то менял тему или ошибся при записи — сверьте актуальное сообщение в чате!`
+            }]);
+          }
+          if (matched.length > 0) {
+            return withNuances({
+              status: "needs_check",
+              badgeClass: "warn",
+              badgeText: `Тёзки: ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}`,
+              explanation: `В чате «Философия» темы подписаны только именем без фамилии, а в группе несколько студентов с именем «${profile.firstName}». Показаны все вопросы с пометкой «${profile.firstName}» — выберите ваш вручную.`,
+              infoBanner: "Фамилия в чате не указана: даже если вы выбирали тему в Telegram, там записано только имя «" + profile.firstName + "». Сверьте подходящие вопросы ниже или возьмите тему из РПД по согласованию с преподавателем.",
+              matchedVariants: matched
+            }, [{
+              tone: "warn",
+              text: `Возможно совпадение имён: в группе ${sameFirstStudents.length} ${pluralRu(sameFirstStudents.length, "студент", "студента", "студентов")} с именем «${profile.firstName}» (${formatStudentNames(sameFirstStudents)}), а в чате фамилии не указаны. Выберите свою тему вручную.`
+            }]);
+          }
+          return withNuances({
+            status: "not_found",
+            badgeClass: "neutral",
+            badgeText: "Нет в списке чата",
+            explanation: "Имя «" + profile.firstName + "» не найдено среди подписанных тем в Telegram-чате «Философия».",
+            infoBanner: "В базе данных нет информации о вашей выбранной теме: работа могла выбираться вручную (в РПД тема реферата свободная) либо сообщение в чате Telegram было без фамилии/имени. Все 56 вопросов и 14 примерных тем РПД доступны ниже.",
+            matchedVariants: []
+          });
+        }
+
+        return withNuances({
+          status: "manual",
+          badgeClass: "warn",
+          badgeText: "Требует уточнения",
+          explanation: work.ruleDescription || "",
+          matchedVariants: []
+        });
+      }
+
+      // --- Render Helpers ---
+      function renderWorkCard(subject, work, includeSubjectHeader) {
+        const res = calculateWorkResult(work, state.profile);
+        const uid = `${includeSubjectHeader ? "all" : "subj"}_${subject.id}__${work.id}`;
+        const listItems = work.fixedEntries || work.variants || [];
+        const hasList = listItems.length > 0 || (work.extraRpdTopics && work.extraRpdTopics.length > 0);
+        const calcTone = res.status === "ok" ? "ok" : (res.status === "needs_check" || res.status === "manual" ? "warn" : "info");
+
+        let matchedHtml = "";
+        if (res.commonText) {
+          matchedHtml += `
+            <div class="task-box">
+              <div class="task-box-title">
+                <span>Содержание задания</span>
+                <button type="button" class="small copy-btn" data-copy="${escapeHtml(res.commonText)}">Копировать</button>
+              </div>
+              <div>${escapeHtml(res.commonText)}</div>
+            </div>`;
+        }
+        if (res.matchedVariants && res.matchedVariants.length) {
+          res.matchedVariants.forEach((mv) => {
+            const fullCopy = `${mv.title}\n${mv.text || ""}`.trim();
+            matchedHtml += `
+              <div class="task-box">
+                <div class="task-box-title">
+                  <span>${escapeHtml(mv.title)}</span>
+                  <button type="button" class="small copy-btn" data-copy="${escapeHtml(fullCopy)}">Копировать</button>
+                </div>
+                ${mv.text && mv.text !== mv.title.replace(/^Тема \d+\.\s*|^Вопрос \d+\.\s*/, "") ? `<div>${escapeHtml(mv.text)}</div>` : ""}
+              </div>`;
+          });
+        }
+
+        let bannerHtml = "";
+        if (res.infoBanner) {
+          bannerHtml = `<div class="empty-notice" style="margin-top:8px;">ℹ️ ${escapeHtml(res.infoBanner)}</div>`;
+        }
+
+        let nuancesHtml = "";
+        if (res.nuances && res.nuances.length) {
+          nuancesHtml = `<div class="nuances-list">${res.nuances.map((n) => `<div class="nuance-item ${n.tone === "warn" ? "warn" : "info"}">${n.tone === "warn" ? "⚠️" : "ℹ️"} ${escapeHtml(n.text)}</div>`).join("")}</div>`;
+        }
+
+        let extraRpdHtml = "";
+        if (work.extraRpdTopics && work.extraRpdTopics.length) {
+          extraRpdHtml = `
+            <div style="margin-top:10px;font-weight:700;font-size:0.86rem;">Дополнительный перечень тем из РПД (${work.extraRpdTopics.length}):</div>
+            ${work.extraRpdTopics.map((t) => `<div class="variant-item"><div class="variant-item-body" style="margin-top:0">${escapeHtml(t)}</div></div>`).join("")}`;
+        }
+
+        let allVariantsHtml = "";
+        const isBookableWork = BOOKABLE_WORK_IDS.has(work.id);
+        const myLastKey = state.profile ? normalizeRuKey(state.profile.lastName) : "";
+        if (hasList) {
+          const matchedIds = new Set((res.matchedVariants || []).map((x) => x.id));
+          const itemsHtml = listItems.map((it) => {
+            const isMine = matchedIds.has(it.id);
+            const liveKey = `${work.id}:${it.id}`;
+            const liveBooking = state.liveBookings[liveKey] || null;
+            const isBooked = Boolean(it.bookedBy) || Boolean(liveBooking);
+            let rightTag = "";
+            if (liveBooking) {
+              const canUnbook = !state.usingSupabase || (myLastKey && normalizeRuKey(liveBooking.studentFio).includes(myLastKey));
+              rightTag = `<span class="badge warn">Занято (сайт): ${escapeHtml(liveBooking.studentFio)}</span>`;
+              if (canUnbook) {
+                rightTag += ` <button type="button" class="small booking-btn book-topic-btn" data-book-work="${escapeHtml(work.id)}" data-book-var="${escapeHtml(it.id)}" data-book-action="unbook">Снять бронь</button>`;
+              }
+            } else if (isMine && it.bookedBy) {
+              rightTag = `<span class="badge ok">Ваш / кандидат</span>`;
+            } else if (it.bookedBy) {
+              rightTag = `<span class="badge neutral">Занято: ${escapeHtml(it.bookedBy)}</span>`;
+            } else {
+              if (isMine) rightTag = `<span class="badge ok">Ваш / кандидат</span>`;
+              else if (work.ruleType && work.ruleType.startsWith("chat_")) rightTag = `<span class="badge info">Не отмечено в чате</span>`;
+              if (isBookableWork) {
+                rightTag += ` <button type="button" class="small booking-btn book-topic-btn" data-book-work="${escapeHtml(work.id)}" data-book-var="${escapeHtml(it.id)}" data-book-action="book">Занять тему</button>`;
+              }
+            }
+            const bodyText = it.text && !String(it.title).includes(it.text) ? `<div class="variant-item-body">${escapeHtml(it.text)}</div>` : "";
+            return `
+              <div class="variant-item ${isMine ? "mine" : ""} ${isBooked ? "booked" : ""}">
+                <div class="variant-item-head">
+                  <span>${escapeHtml(it.title || it.fio)}</span>
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end;">${rightTag}</div>
+                </div>
+                ${bodyText}
+              </div>`;
+          }).join("");
+
+          const isOpenPanel = state.openPanels.has(`all_${uid}`);
+          allVariantsHtml = `
+            <div class="all-variants${isOpenPanel ? " open" : ""}" id="all_${uid}">
+              ${work.extraInfo ? `<div class="calc-box warn" style="margin-bottom:8px;">${escapeHtml(work.extraInfo)}</div>` : ""}
+              ${itemsHtml}
+              ${extraRpdHtml}
+            </div>`;
+        }
+
+        const currentStatus = getWorkStatus(work.id);
+        const statusPillsHtml = `
+          <div class="status-pills" aria-label="Статус работы">
+            ${WORK_STATUS_OPTIONS.map((opt) => `<button type="button" class="status-pill${currentStatus === opt.id ? " active-" + opt.id : ""}" data-status-work="${escapeHtml(work.id)}" data-status-val="${opt.id}">${escapeHtml(opt.label)}</button>`).join("")}
+          </div>`;
+
+        return `
+          <div class="work-block">
+            <div class="work-top">
+              <div>
+                ${includeSubjectHeader ? `<div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:2px;">${escapeHtml(subject.name)} • ${escapeHtml(subject.teacher)}</div>` : ""}
+                <div class="work-title">${escapeHtml(work.title)}</div>
+                <div class="work-sub">${escapeHtml(work.workType)}</div>
+              </div>
+              <span class="badge ${res.badgeClass}">${escapeHtml(res.badgeText)}</span>
+            </div>
+
+            <div class="calc-box ${calcTone}">
+              <strong>Расчёт / статус:</strong> ${escapeHtml(res.explanation)}
+            </div>
+
+            ${bannerHtml}
+            ${nuancesHtml}
+            ${matchedHtml}
+
+            <div class="work-details">
+              ${work.deadline ? `<div><strong>Сроки / канал сдачи:</strong> ${escapeHtml(work.deadline)}</div>` : ""}
+              ${work.requirements ? `<div><strong>Требования:</strong> ${escapeHtml(work.requirements)}</div>` : ""}
+            </div>
+
+            ${statusPillsHtml}
+
+            <div class="work-footer">
+              ${hasList ? `
+                <button type="button" class="small toggle-variants-btn" data-target="all_${uid}" data-count="${listItems.length || work.extraRpdTopics.length}">
+                  ${state.openPanels.has("all_" + uid) ? "Скрыть список вариантов" : "Показать все варианты / темы"} (${listItems.length || work.extraRpdTopics.length})
+                </button>
+              ` : ""}
+              <button type="button" class="small open-title-gen-btn" data-title-subj="${escapeHtml(subject.id)}" data-title-work="${escapeHtml(work.id)}">📄 Титульник</button>
+            </div>
+            ${allVariantsHtml}
+          </div>`;
+      }
+
+      function renderSubjectsMode() {
+        const container = document.getElementById("subjectsContainer");
+        const query = normalizeSpaces(document.getElementById("subjectSearch").value).toLowerCase();
+        const subjects = (window.SUBJECTS_DATA || []).filter((s) => {
+          if (!query) return true;
+          return s.name.toLowerCase().includes(query) || s.shortName.toLowerCase().includes(query) || s.teacher.toLowerCase().includes(query);
+        });
+
+        if (!subjects.length) {
+          container.innerHTML = `<div class="card empty-notice">По запросу ничего не найдено.</div>`;
+          return;
+        }
+
+        container.innerHTML = subjects.map((subj) => {
+          let bodyHtml = "";
+          if (!subj.works || subj.works.length === 0) {
+            bodyHtml = `
+              <div class="empty-notice">
+                ℹ️ ${escapeHtml(subj.noControlWorkNote || "В базе данных нет информации о контрольных работах.")}
+                Это может быть связано с тем, что работа выбиралась вручную на паре, либо тема находится в Telegram-чате (и даже если вы выбирали тему и писали сообщение об этом, ваша фамилия там не была указана).
+              </div>`;
+          } else {
+            bodyHtml = (subj.noControlWorkNote ? `<div class="empty-notice" style="margin-bottom:10px;">ℹ️ ${escapeHtml(subj.noControlWorkNote)}</div>` : "")
+              + subj.works.map((w) => renderWorkCard(subj, w, false)).join("");
+          }
+
+          return `
+            <article class="subject-card">
+              <div class="subject-head">
+                <div>
+                  <h2>${escapeHtml(subj.name)}</h2>
+                  <div class="subject-meta">Преподаватель: ${escapeHtml(subj.teacher)}</div>
+                  <div class="subject-meta">Аттестация: ${escapeHtml(subj.attestation)} • ${escapeHtml(subj.firstPair)}</div>
+                </div>
+              </div>
+              <div class="subject-body">${bodyHtml}</div>
+            </article>`;
+        }).join("");
+      }
+
+      function renderAllWorksMode() {
+        const container = document.getElementById("allWorksContainer");
+        const q = normalizeSpaces(document.getElementById("allWorksSearch").value).toLowerCase();
+        const typeFilter = document.getElementById("allWorksTypeFilter").value;
+        const statusFilter = document.getElementById("allWorksStatusFilter")?.value || "all";
+
+        const cards = [];
+        (window.SUBJECTS_DATA || []).forEach((subj) => {
+          (subj.works || []).forEach((w) => {
+            if (typeFilter === "manual" && w.ruleType !== "manual_teacher") return;
+            if (typeFilter !== "all" && typeFilter !== "manual" && w.workType !== typeFilter) return;
+            if (statusFilter !== "all" && getWorkStatus(w.id) !== statusFilter) return;
+
+            if (q) {
+              const hay = [
+                subj.name, subj.teacher, w.title, w.workType, w.ruleDescription, w.commonText || "",
+                ...(w.variants || []).map((v) => `${v.title} ${v.text || ""} ${v.bookedBy || ""}`),
+                ...(w.fixedEntries || []).map((f) => `${f.fio} ${f.title}`),
+                ...(w.extraRpdTopics || [])
+              ].join(" ").toLowerCase();
+              if (!hay.includes(q)) return;
+            }
+            cards.push(renderWorkCard(subj, w, true));
+          });
+        });
+
+        container.innerHTML = cards.length
+          ? cards.map((c) => `<div class="card" style="padding:12px;">${c}</div>`).join("")
+          : `<div class="card empty-notice">По выбранному фильтру или поисковому запросу работы не найдены.</div>`;
+      }
+
+      // --- Group List & Supabase ---
+      function loadLocalGroupList() {
+        const base = (window.GROUP_STUDENTS || []).map((s) => ({ ...s, source: "base" }));
+        let custom = [];
+        try { custom = JSON.parse(localStorage.getItem(STORAGE_GROUP_CUSTOM) || "[]"); } catch (_) {}
+        const map = new Map();
+        base.forEach((s) => map.set(Number(s.num), s));
+        custom.forEach((s) => map.set(Number(s.num), { ...s, source: "local" }));
+        state.groupList = Array.from(map.values());
+      }
+
+      async function syncGroupFromSupabase() {
+        const cfg = window.SUPABASE_CONFIG || {};
+        if (!cfg.url || !cfg.anonKey) {
+          state.usingSupabase = false;
+          loadLocalGroupList();
+          updateDbModeUI();
+          renderGroupTable();
+          return;
+        }
+        try {
+          const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${cfg.table || "group_102_students"}?select=*&order=num.asc`;
+          const resp = await fetch(endpoint, {
+            headers: {
+              apikey: cfg.anonKey,
+              Authorization: `Bearer ${cfg.anonKey}`
+            }
+          });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const rows = await resp.json();
+          const map = new Map();
+          (window.GROUP_STUDENTS || []).forEach((s) => map.set(Number(s.num), { ...s }));
+          rows.forEach((r) => map.set(Number(r.num), {
+            num: Number(r.num),
+            lastName: r.last_name || r.lastName || "",
+            firstName: r.first_name || r.firstName || "",
+            middleName: r.middle_name || r.middleName || "",
+            recordBook: r.record_book || r.recordBook || "",
+            source: "supabase"
+          }));
+          state.groupList = Array.from(map.values());
+          state.usingSupabase = true;
+        } catch (err) {
+          console.warn("Supabase fallback to localStorage:", err);
+          state.usingSupabase = false;
+          loadLocalGroupList();
+        }
+        updateDbModeUI();
+        renderGroupTable();
+      }
+
+      function updateDbModeUI() {
+        const pill = document.getElementById("dbModePill");
+        const syncBtn = document.getElementById("syncGroupBtn");
+        const note = document.getElementById("groupStatusNote");
+        if (state.usingSupabase) {
+          pill.textContent = "Supabase подключён";
+          pill.className = "pill live";
+          syncBtn.classList.remove("section-hidden");
+          note.textContent = "Синхронизировано с общей базой Supabase.";
+        } else {
+          pill.textContent = "Демо-режим (localStorage)";
+          pill.className = "pill";
+          syncBtn.classList.add("section-hidden");
+          note.textContent = "Предустановлено 30 человек по списку группы (локальный режим до подключения ключей Supabase).";
+        }
+      }
+
+      function renderGroupTable() {
+        document.getElementById("groupCountBadge").textContent = String(state.groupList.length);
+        const q = normalizeSpaces(document.getElementById("groupSearch").value).toLowerCase();
+        const sort = document.getElementById("groupSort").value;
+
+        let rows = state.groupList.filter((s) => {
+          if (!q) return true;
+          const fio = `${s.num} ${s.lastName} ${s.firstName} ${s.middleName || ""}`.toLowerCase();
+          return fio.includes(q);
+        });
+
+        rows.sort((a, b) => {
+          if (sort === "num_asc") return a.num - b.num;
+          if (sort === "num_desc") return b.num - a.num;
+          const cmp = a.lastName.localeCompare(b.lastName, "ru") || a.firstName.localeCompare(b.firstName, "ru");
+          return sort === "name_asc" ? cmp : -cmp;
+        });
+
+        const tbody = document.getElementById("groupTableBody");
+        const meNum = state.profile ? Number(state.profile.groupNumber) : null;
+        const meLast = state.profile ? normalizeRuKey(state.profile.lastName) : "";
+
+        tbody.innerHTML = rows.map((s) => {
+          const isMe = (meNum && Number(s.num) === meNum) || (meLast && normalizeRuKey(s.lastName) === meLast && normalizeRuKey(s.firstName) === normalizeRuKey(state.profile.firstName));
+          const fullFio = `${s.lastName} ${s.firstName}${s.middleName ? " " + s.middleName : ""}`;
+          return `
+            <tr class="${isMe ? "is-me" : ""}">
+              <td><strong>${s.num}</strong></td>
+              <td>${escapeHtml(fullFio)}</td>
+              <td>${s.recordBook ? escapeHtml(s.recordBook) : '<span style="color:var(--text-muted)">—</span>'}</td>
+              <td><button type="button" class="small pick-student-btn" data-num="${s.num}">Это я</button></td>
+            </tr>`;
+        }).join("") || `<tr><td colspan="4" style="color:var(--text-muted)">Никто не найден</td></tr>`;
+
+        // Update datalist
+        const dl = document.getElementById("surnamesList");
+        dl.innerHTML = state.groupList
+          .slice()
+          .sort((a, b) => a.num - b.num)
+          .map((s) => `<option value="${escapeHtml(s.lastName)}">${s.num}. ${escapeHtml(s.lastName)} ${escapeHtml(s.firstName)}</option>`)
+          .join("");
+      }
+
+      // --- Profile Management ---
+      function fillProfileInputs(p) {
+        document.getElementById("inputLastName").value = p?.lastName || "";
+        document.getElementById("inputFirstName").value = p?.firstName || "";
+        document.getElementById("inputRecordBook").value = p?.recordBook || "";
+        document.getElementById("inputGroupNum").value = p?.groupNumber || "";
+      }
+
+      function renderProfileSummary() {
+        const box = document.getElementById("profileSummary");
+        const nuancesBox = document.getElementById("profileNuances");
+        const p = state.profile;
+        if (!p) {
+          box.classList.add("section-hidden");
+          box.innerHTML = "";
+          if (nuancesBox) {
+            nuancesBox.classList.add("section-hidden");
+            nuancesBox.innerHTML = "";
+          }
+          return;
+        }
+        const firstLetter = p.lastName.toUpperCase().charAt(0);
+        const lastDigit = String(p.recordBook).slice(-1);
+        const parity = Number(p.groupNumber) % 2 !== 0 ? "нечётный" : "чётный";
+        box.classList.remove("section-hidden");
+        box.innerHTML = `
+          <span><strong>Студент:</strong> ${escapeHtml(p.lastName)} ${escapeHtml(p.firstName)}</span>
+          <span><strong>1-я буква фамилии:</strong> ${escapeHtml(firstLetter)}</span>
+          <span><strong>Зачётка № ${escapeHtml(p.recordBook)}</strong> (последняя цифра: <strong>${escapeHtml(lastDigit)}</strong>)</span>
+          <span><strong>В списке группы: № ${escapeHtml(p.groupNumber)}</strong> (${parity})</span>
+        `;
+        if (nuancesBox) {
+          const pNuances = getProfileNuances(p);
+          if (pNuances.length) {
+            nuancesBox.classList.remove("section-hidden");
+            nuancesBox.innerHTML = `<div class="nuances-title">На что обратить внимание по вашему профилю</div>` +
+              pNuances.map((n) => `<div class="nuance-item ${n.tone === "warn" ? "warn" : "info"}">${n.tone === "warn" ? "⚠️" : "ℹ️"} ${escapeHtml(n.text)}</div>`).join("");
+          } else {
+            nuancesBox.classList.add("section-hidden");
+            nuancesBox.innerHTML = "";
+          }
+        }
+      }
+
+      // --- Teachers, Calendar, ICS ---
+      const TEACHER_CONTACTS = {
+        latin: "Сдача КР: СЭО «Фемида» (обязательно не позднее чем за 2 недели до сессии) + устный доклад и 1-й куплет «Gaudeamus» на зачёте.",
+        law_enforcement: "Контрольная работа (2 задачи своего варианта). Канал сдачи уточнить на паре (лекция 03.12 / 1-й семинар 04.12).",
+        ityud: "e-mail доступа на ЯндексДиск: b.a.rgup@yandex.ru | Скриншот теста: СЭО «Фемида» | Практические семинары: ауд. 504 Пк.",
+        tgp: "КР: уточнить комплект и канал сдачи 02.12. Курсовые (10 мест кафедры ОПД): руководитель д.ю.н., доцент Стус Н.В.",
+        history_rf: "Консультация: 26.12.2026, 13:20, ауд. 703 (сдача доклада до 12 стр. + презентации 10–15 слайдов).",
+        igpr: "Консультация: 29.12.2026, 17:00, ауд. 302 (сдача доклада до 12 стр. + презентации 10–15 слайдов).",
+        philosophy: "Творческая КР / реферат (5–7 стр.). Уточнить канал сдачи на лекции 02.12 или семинаре 15.12.",
+        logic: "КР / реферат: уточнить формат (реферат 24 тем или задачи ФОС) и актуальный e-mail преподавателя 12.12.",
+        tsis: "КР с защитой + психологическое тестирование. Согласовать вариант с преподавателем (1-й семинар 22.12).",
+        org: "Письменной КР в базе нет — устная подготовка к 4 темам семинаров (№ 2, 5, 11, 17).",
+        rhetoric: "Лекция 10.12, семинары 21.12 и 28.12. Уточнить формат аттестации и задания с первой лекции.",
+        roman_law: "1-й семинар 08.12 (+ лекции с 07.12). Уточнить форму аттестации и наличие КР.",
+        bzd: "Дифференцированный зачёт + КР (СЭО «Фемида», 17–25 стр., одинарный интервал 1,0!) + доклады на семинары 1 и 2 + конспект лекций 1–4 в тетрадь.",
+        ethics: "Лекция 10.12, семинары 22.12 и 24.12. Уточнить форму аттестации у преподавателя."
+      };
+
+      function renderTeachersTab() {
+        const container = document.getElementById("teachersContainer");
+        if (!container) return;
+        const q = normalizeSpaces(document.getElementById("teacherSearch")?.value || "").toLowerCase();
+        const sched = window.SCHEDULE_DATA || [];
+
+        const cards = (window.SUBJECTS_DATA || []).map((subj) => {
+          const tParts = String(subj.teacher || "").split(",");
+          const fio = tParts[0].trim();
+          const deg = tParts.slice(1).join(",").trim();
+          const contact = TEACHER_CONTACTS[subj.id] || "";
+          const pairs = sched
+            .filter((x) => x.subjectId === subj.id)
+            .slice()
+            .sort((a, b) => a.isoDate.localeCompare(b.isoDate) || a.startTime.localeCompare(b.startTime));
+          const first = pairs[0] || null;
+
+          const hay = `${fio} ${deg} ${subj.name} ${subj.shortName} ${subj.attestation} ${contact}`.toLowerCase();
+          if (q && !hay.includes(q)) return "";
+
+          return `
+            <article class="teacher-card">
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:3px;">${escapeHtml(subj.name)}</div>
+                <div class="teacher-name">${escapeHtml(fio)}</div>
+                ${deg ? `<div class="teacher-deg">${escapeHtml(deg)}</div>` : ""}
+                <div class="work-details" style="margin-top:8px;">
+                  <div><strong>Аттестация:</strong> ${escapeHtml(subj.attestation)}</div>
+                  ${contact ? `<div><strong>Сдача / контакты:</strong> ${escapeHtml(contact)}</div>` : ""}
+                  <div><strong>Пар в декабре:</strong> ${pairs.length}${first ? ` (ближайшая: ${escapeHtml(first.date)} ${escapeHtml(first.startTime)}, ауд. ${escapeHtml(first.room)}, ${escapeHtml(first.type)})` : ""}</div>
+                </div>
+              </div>
+              <div class="teacher-actions">
+                <button type="button" class="small copy-btn" data-copy="${escapeHtml(fio)}">Копировать ФИО</button>
+                <button type="button" class="small jump-subject-btn" data-subject-short="${escapeHtml(subj.shortName)}">К работам →</button>
+              </div>
+            </article>`;
+        }).filter(Boolean);
+
+        container.innerHTML = cards.length
+          ? cards.join("")
+          : `<div class="empty-notice" style="grid-column:1/-1;">По запросу преподаватели не найдены.</div>`;
+      }
+
+      function renderCalendarTab() {
+        const gridEl = document.getElementById("calendarGrid");
+        const listEl = document.getElementById("scheduleListContainer");
+        const subjSelect = document.getElementById("calSubjectFilter");
+        if (!gridEl || !listEl || !subjSelect) return;
+
+        if (subjSelect.options.length <= 1) {
+          (window.SUBJECTS_DATA || []).forEach((s) => {
+            const opt = document.createElement("option");
+            opt.value = s.id;
+            opt.textContent = s.shortName;
+            subjSelect.appendChild(opt);
+          });
+        }
+
+        const sched = window.SCHEDULE_DATA || [];
+        const byDateAll = new Map();
+        sched.forEach((item) => {
+          if (!byDateAll.has(item.isoDate)) byDateAll.set(item.isoDate, []);
+          byDateAll.get(item.isoDate).push(item);
+        });
+
+        // Build December 2026 calendar grid (Mon..Sun; 2026-12-01 is Tuesday -> 1 leading empty slot)
+        const dows = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+        let gridHtml = dows.map((d) => `<div class="cal-head">${d}</div>`).join("");
+        const firstDow = new Date(2026, 11, 1).getDay();
+        const leadingEmpty = (firstDow + 6) % 7;
+        for (let i = 0; i < leadingEmpty; i++) {
+          gridHtml += `<div class="cal-empty"></div>`;
+        }
+        for (let day = 1; day <= 31; day++) {
+          const dd = String(day).padStart(2, "0");
+          const iso = `2026-12-${dd}`;
+          const dayItems = byDateAll.get(iso) || [];
+          const hasCls = dayItems.length > 0;
+          const hasCons = dayItems.some((x) => x.type === "Консультация");
+          const isSel = state.selectedCalDate === iso;
+          const cls = `cal-day${hasCls ? " has-classes" : ""}${hasCons ? " has-consult" : ""}${isSel ? " selected" : ""}`;
+          gridHtml += `
+            <button type="button" class="${cls}" data-date="${iso}" ${hasCls ? "" : "disabled"}>
+              <span class="cal-num">${day}</span>
+              ${hasCls ? `<span class="cal-badge">${dayItems.length} ${pluralRu(dayItems.length, "пара", "пары", "пар")}</span>` : `<span style="font-size:0.68rem;opacity:0.45;">—</span>`}
+            </button>`;
+        }
+        gridEl.innerHTML = gridHtml;
+
+        const subjFilter = subjSelect.value;
+        const typeFilter = document.getElementById("calTypeFilter").value;
+        const q = normalizeSpaces(document.getElementById("calSearch").value).toLowerCase();
+
+        const filtered = sched.filter((it) => {
+          if (state.selectedCalDate && it.isoDate !== state.selectedCalDate) return false;
+          if (subjFilter !== "all" && it.subjectId !== subjFilter) return false;
+          if (typeFilter !== "all" && it.type !== typeFilter) return false;
+          if (q) {
+            const hay = `${it.date} ${it.dow} ${it.subjectName} ${it.teacher} ${it.room} ${it.type}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const byDateFiltered = new Map();
+        filtered.forEach((it) => {
+          if (!byDateFiltered.has(it.isoDate)) byDateFiltered.set(it.isoDate, []);
+          byDateFiltered.get(it.isoDate).push(it);
+        });
+
+        const sortedDates = Array.from(byDateFiltered.keys()).sort();
+        if (!sortedDates.length) {
+          listEl.innerHTML = `<div class="empty-notice">По выбранным фильтрам занятий не найдено.</div>`;
+          return;
+        }
+
+        const subjLookup = new Map((window.SUBJECTS_DATA || []).map((s) => [s.id, s]));
+
+        listEl.innerHTML = sortedDates.map((iso) => {
+          const rows = byDateFiltered.get(iso).slice().sort((a, b) => a.startTime.localeCompare(b.startTime) || a.pair - b.pair);
+          const headDate = rows[0].date;
+          const headDow = rows[0].dow;
+
+          const rowsHtml = rows.map((r) => {
+            const tCls = r.type === "Консультация" ? "cons" : (r.type === "Семинар" ? "sem" : "lec");
+            let variantChip = "";
+            if (state.profile) {
+              const sObj = subjLookup.get(r.subjectId);
+              const mainWork = sObj && (sObj.works || []).find((w) => w.ruleType !== "common") || (sObj && sObj.works && sObj.works[0]);
+              if (mainWork) {
+                const wRes = calculateWorkResult(mainWork, state.profile);
+                if (wRes && wRes.badgeText) {
+                  variantChip = `<span class="badge ${wRes.badgeClass}" style="margin-top:4px;display:inline-block;">${escapeHtml(wRes.badgeText)}</span>`;
+                }
+              }
+            }
+            return `
+              <div class="lesson-row">
+                <div>
+                  <div class="lesson-time">${escapeHtml(r.time)}</div>
+                  <span class="lesson-room">Пара № ${r.pair} • Ауд. ${escapeHtml(r.room)}</span>
+                </div>
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:3px;">
+                    <span class="lesson-type ${tCls}">${escapeHtml(r.type)}</span>
+                    <span class="badge neutral">${r.isStream ? "Поток (гр. 1–5)" : "Только гр. 102"}</span>
+                  </div>
+                  <div style="font-weight:700;font-size:0.93rem;">${escapeHtml(r.subjectName)}</div>
+                  <div class="work-sub">${escapeHtml(r.teacher)}</div>
+                  ${variantChip}
+                </div>
+              </div>`;
+          }).join("");
+
+          return `
+            <div class="day-group">
+              <div class="day-group-head">
+                <span>${escapeHtml(headDate)} — ${escapeHtml(headDow)}</span>
+                <span class="badge info">${rows.length} ${pluralRu(rows.length, "занятие", "занятия", "занятий")}</span>
+              </div>
+              ${rowsHtml}
+            </div>`;
+        }).join("");
+      }
+
+      function buildScheduleIcs(items) {
+        const list = (items || window.SCHEDULE_DATA || []).slice().sort((a, b) => a.isoDate.localeCompare(b.isoDate) || a.startTime.localeCompare(b.startTime));
+        const escIcs = (v) => String(v || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//RGUP//Group 102 Session Schedule//RU",
+          "CALSCALE:GREGORIAN",
+          "X-WR-CALNAME:СКФ РГУП Группа 102 — Сессия декабрь 2026"
+        ];
+        list.forEach((it, idx) => {
+          const ymd = String(it.isoDate).replace(/-/g, "");
+          const st = String(it.startTime).replace(":", "") + "00";
+          const et = String(it.endTime).replace(":", "") + "00";
+          lines.push("BEGIN:VEVENT");
+          lines.push(`UID:rgup102-${ymd}-${it.pair}-${idx}@skf-rgup.local`);
+          lines.push(`DTSTART:${ymd}T${st}`);
+          lines.push(`DTEND:${ymd}T${et}`);
+          lines.push(`SUMMARY:${escIcs(it.subjectName + " (" + it.type + ")")}`);
+          lines.push(`LOCATION:${escIcs("Ауд. " + it.room)}`);
+          lines.push(`DESCRIPTION:${escIcs("Преподаватель: " + it.teacher + " | " + (it.isStream ? "Поток (гр. 1–5)" : "Только гр. 102"))}`);
+          lines.push("END:VEVENT");
+        });
+        lines.push("END:VCALENDAR");
+        return lines.join("\r\n");
+      }
+
+      function downloadScheduleIcs() {
+        const icsText = buildScheduleIcs(window.SCHEDULE_DATA || []);
+        const blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "schedule_group102_dec2026.ics";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      const WORK_STATUS_OPTIONS = [
+        { id: "not_started", label: "Не начато" },
+        { id: "in_progress", label: "В процессе" },
+        { id: "uploaded", label: "В Фемиде" },
+        { id: "passed", label: "Зачтено" }
+      ];
+
+      const BOOKABLE_WORK_IDS = new Set(["hr_kr", "igpr_kr", "phil_kr", "logic_kr", "bzd_rep2"]);
+
+      const VERIFIED_DEPARTMENTS = {
+        tgp: "Кафедра общетеоретических правовых дисциплин",
+        igpr: "Кафедра общетеоретических правовых дисциплин",
+        philosophy: "Кафедра философии и социально-гуманитарных дисциплин",
+        logic: "Кафедра философии и социально-гуманитарных дисциплин",
+        bzd: "Кафедра философии и социально-гуманитарных дисциплин"
+      };
+
+      function getWorkStatus(workId) {
+        return state.workStatus[workId] || "not_started";
+      }
+
+      function setWorkStatus(workId, status) {
+        const valid = WORK_STATUS_OPTIONS.some((x) => x.id === status);
+        state.workStatus[workId] = valid ? status : "not_started";
+        localStorage.setItem(STORAGE_WORK_STATUS, JSON.stringify(state.workStatus));
+        renderNextUpWidget();
+        renderSubjectsMode();
+        renderAllWorksMode();
+      }
+
+      function loadLocalBookings() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_LIVE_BOOKINGS) || "{}");
+          state.liveBookings = parsed && typeof parsed === "object" ? parsed : {};
+        } catch (_) {
+          state.liveBookings = {};
+        }
+      }
+
+      async function syncBookingsFromSupabase() {
+        const cfg = window.SUPABASE_CONFIG || {};
+        if (!cfg.url || !cfg.anonKey) {
+          loadLocalBookings();
+          renderSubjectsMode();
+          renderAllWorksMode();
+          return;
+        }
+        try {
+          const tbl = cfg.bookingsTable || "group_102_bookings";
+          const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${tbl}?select=*`;
+          const resp = await fetch(endpoint, {
+            headers: {
+              apikey: cfg.anonKey,
+              Authorization: `Bearer ${cfg.anonKey}`
+            }
+          });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const rows = await resp.json();
+          const map = {};
+          rows.forEach((r) => {
+            const key = r.booking_key || `${r.work_id}:${r.variant_id}`;
+            map[key] = {
+              workId: r.work_id,
+              variantId: Number(r.variant_id),
+              studentFio: r.student_fio,
+              studentNum: r.student_num,
+              source: "supabase"
+            };
+          });
+          state.liveBookings = map;
+        } catch (err) {
+          console.warn("Supabase bookings fallback to localStorage:", err);
+          loadLocalBookings();
+        }
+        renderSubjectsMode();
+        renderAllWorksMode();
+      }
+
+      async function toggleTopicBooking(workId, variantId) {
+        const vid = Number(variantId);
+        const key = `${workId}:${vid}`;
+        const existing = state.liveBookings[key];
+        const cfg = window.SUPABASE_CONFIG || {};
+        const useRemote = Boolean(cfg.url && cfg.anonKey);
+
+        if (!existing && !state.profile) {
+          const msgEl = document.getElementById("profileMsg");
+          showMsg(msgEl, "Чтобы занять тему, сначала заполните и сохраните свой профиль студента выше.", "info");
+          const sec = document.getElementById("profileSection");
+          if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        if (existing) {
+          if (useRemote) {
+            try {
+              const tbl = cfg.bookingsTable || "group_102_bookings";
+              const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${tbl}?booking_key=eq.${encodeURIComponent(key)}`;
+              const resp = await fetch(endpoint, {
+                method: "DELETE",
+                headers: {
+                  apikey: cfg.anonKey,
+                  Authorization: `Bearer ${cfg.anonKey}`
+                }
+              });
+              if (!resp.ok) throw new Error("HTTP " + resp.status);
+              await syncBookingsFromSupabase();
+              return;
+            } catch (err) {
+              console.warn("Booking delete error:", err);
+              return;
+            }
+          }
+          delete state.liveBookings[key];
+          localStorage.setItem(STORAGE_LIVE_BOOKINGS, JSON.stringify(state.liveBookings));
+          renderSubjectsMode();
+          renderAllWorksMode();
+          return;
+        }
+
+        const studentFio = `${state.profile.lastName} ${state.profile.firstName} (№${state.profile.groupNumber})`;
+        if (useRemote) {
+          try {
+            const tbl = cfg.bookingsTable || "group_102_bookings";
+            const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${tbl}`;
+            const resp = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                apikey: cfg.anonKey,
+                Authorization: `Bearer ${cfg.anonKey}`,
+                Prefer: "resolution=merge-duplicates,return=representation"
+              },
+              body: JSON.stringify({
+                booking_key: key,
+                work_id: workId,
+                variant_id: vid,
+                student_fio: studentFio,
+                student_num: state.profile.groupNumber
+              })
+            });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            await syncBookingsFromSupabase();
+            return;
+          } catch (err) {
+            console.warn("Booking save error:", err);
+            return;
+          }
+        }
+
+        state.liveBookings[key] = {
+          workId,
+          variantId: vid,
+          studentFio,
+          studentNum: state.profile.groupNumber,
+          source: "local"
+        };
+        localStorage.setItem(STORAGE_LIVE_BOOKINGS, JSON.stringify(state.liveBookings));
+        renderSubjectsMode();
+        renderAllWorksMode();
+      }
+
+      function getNextScheduleLesson(nowDate) {
+        const now = nowDate instanceof Date ? nowDate : new Date();
+        const sorted = (window.SCHEDULE_DATA || []).slice().sort((a, b) => a.isoDate.localeCompare(b.isoDate) || a.startTime.localeCompare(b.startTime) || a.pair - b.pair);
+        for (let i = 0; i < sorted.length; i++) {
+          const it = sorted[i];
+          const [y, m, d] = it.isoDate.split("-").map(Number);
+          const [sh, sm] = it.startTime.split(":").map(Number);
+          const [eh, em] = it.endTime.split(":").map(Number);
+          const startDt = new Date(y, m - 1, d, sh, sm, 0);
+          const endDt = new Date(y, m - 1, d, eh, em, 0);
+          if (endDt > now) {
+            if (startDt <= now) {
+              return { mode: "now", lesson: it, diffMs: 0, label: "Сейчас идёт пара" };
+            }
+            const diffMs = startDt.getTime() - now.getTime();
+            const mins = Math.round(diffMs / 60000);
+            let rel = "";
+            if (mins < 60) rel = `через ${mins} мин`;
+            else if (mins < 24 * 60) rel = `через ${Math.floor(mins / 60)} ч ${mins % 60} мин`;
+            else rel = `через ${Math.floor(mins / (24 * 60))} дн`;
+            return { mode: "upcoming", lesson: it, diffMs, label: `Ближайшая пара (${rel})` };
+          }
+        }
+        return { mode: "finished", lesson: null, diffMs: 0, label: "Декабрьский этап завершён" };
+      }
+
+      function renderNextUpWidget() {
+        const box = document.getElementById("nextUpWidget");
+        if (!box) return;
+        const nextInfo = getNextScheduleLesson(new Date());
+        const l = nextInfo.lesson;
+
+        let leftHtml = "";
+        if (l) {
+          leftHtml = `
+            <div class="dash-card">
+              <div>
+                <div class="dash-label">${escapeHtml(nextInfo.label)}</div>
+                <div class="dash-main">${escapeHtml(l.subjectName)}</div>
+                <div class="dash-sub" style="margin-top:4px;">${escapeHtml(l.date)} (${escapeHtml(l.dow)}) • ${escapeHtml(l.time)} • <strong>Ауд. ${escapeHtml(l.room)}</strong></div>
+                <div class="dash-sub">${escapeHtml(l.type)} • ${escapeHtml(l.teacher)}</div>
+              </div>
+              <div style="margin-top:4px;">
+                <button type="button" class="small jump-cal-date-btn" data-date="${escapeHtml(l.isoDate)}">Открыть этот день в календаре →</button>
+              </div>
+            </div>`;
+        } else {
+          leftHtml = `
+            <div class="dash-card">
+              <div>
+                <div class="dash-label">${escapeHtml(nextInfo.label)}</div>
+                <div class="dash-main">Все 86 пар по графику 01.12–29.12 прошли</div>
+                <div class="dash-sub" style="margin-top:4px;">Даты экзаменов и зачётов после 29.12.2026 уточняйте в деканате или у старосты группы.</div>
+              </div>
+            </div>`;
+        }
+
+        const allWorks = [];
+        (window.SUBJECTS_DATA || []).forEach((s) => (s.works || []).forEach((w) => allWorks.push(w)));
+        let cPassed = 0, cUploaded = 0, cInProg = 0, cNotStarted = 0;
+        allWorks.forEach((w) => {
+          const st = getWorkStatus(w.id);
+          if (st === "passed") cPassed++;
+          else if (st === "uploaded") cUploaded++;
+          else if (st === "in_progress") cInProg++;
+          else cNotStarted++;
+        });
+        const doneTotal = cPassed + cUploaded;
+        const pct = allWorks.length ? Math.round((doneTotal / allWorks.length) * 100) : 0;
+
+        box.innerHTML = `
+          ${leftHtml}
+          <div class="dash-card">
+            <div>
+              <div class="dash-label">Прогресс по работам (${allWorks.length})</div>
+              <div class="dash-main">Сдано / в Фемиде: ${doneTotal} из ${allWorks.length} (${pct}%)</div>
+              <div class="progress-bar-wrap" style="margin:6px 0;"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+              <div class="dash-sub">Зачтено: <strong>${cPassed}</strong> • В Фемиде: <strong>${cUploaded}</strong> • В работе: <strong>${cInProg}</strong> • Осталось: <strong>${cNotStarted}</strong></div>
+            </div>
+            <div class="dash-sub">Консультации: 26.12 (13:20, ауд. 703 Ист. РФ) • 29.12 (17:00, ауд. 302 ИГПР)</div>
+          </div>`;
+      }
+
+      // --- Pure-JS .docx Title Page Generator (PKZIP STORE + CRC32 + OOXML) ---
+      const CRC32_TABLE = (() => {
+        const tbl = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          tbl[i] = c >>> 0;
+        }
+        return tbl;
+      })();
+
+      function crc32(u8) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < u8.length; i++) crc = CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function createZipBytes(files) {
+        const enc = new TextEncoder();
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        files.forEach((f) => {
+          const nameBytes = enc.encode(f.name);
+          const dataBytes = f.data instanceof Uint8Array ? f.data : enc.encode(String(f.data));
+          const c = crc32(dataBytes);
+          const size = dataBytes.length;
+
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034B50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint16(10, 0, true);
+          lv.setUint16(12, 0x5621, true);
+          lv.setUint32(14, c, true);
+          lv.setUint32(18, size, true);
+          lv.setUint32(22, size, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014B50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, 0, true);
+          cv.setUint16(14, 0x5621, true);
+          cv.setUint32(16, c, true);
+          cv.setUint32(20, size, true);
+          cv.setUint32(24, size, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+
+          localParts.push(lh, dataBytes);
+          centralParts.push(ch);
+          offset += lh.length + dataBytes.length;
+        });
+
+        let cdSize = 0;
+        centralParts.forEach((p) => { cdSize += p.length; });
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054B50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        const total = offset + cdSize + 22;
+        const out = new Uint8Array(total);
+        let pos = 0;
+        localParts.forEach((p) => { out.set(p, pos); pos += p.length; });
+        centralParts.forEach((p) => { out.set(p, pos); pos += p.length; });
+        out.set(eocd, pos);
+        return out;
+      }
+
+      function xmlEsc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function buildTitlePageDocxBytes(params) {
+        const p = params || {};
+        const dept = normalizeSpaces(p.department || "");
+        const workType = normalizeSpaces(p.workType || "Контрольная работа").toUpperCase();
+        const subjectName = normalizeSpaces(p.subjectName || "");
+        const topic = normalizeSpaces(p.topic || "");
+        const fio = normalizeSpaces(p.fio || "_________________________");
+        const recordBook = normalizeSpaces(p.recordBook || "______");
+        const teacher = normalizeSpaces(p.teacher || "_________________________");
+
+        const mkPara = (text, opts = {}) => {
+          const align = opts.align ? `<w:jc w:val="${opts.align}"/>` : "";
+          const ind = opts.leftInd ? `<w:ind w:left="${opts.leftInd}"/>` : "";
+          const spaceBefore = opts.before ? `w:before="${opts.before}"` : "";
+          const spaceAfter = opts.after !== undefined ? `w:after="${opts.after}"` : 'w:after="0"';
+          const bold = opts.bold ? "<w:b/>" : "";
+          const sz = opts.sz || "28";
+          return `<w:p><w:pPr>${align}${ind}<w:spacing ${spaceBefore} ${spaceAfter} w:line="360" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${bold}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(text)}</w:t></w:r></w:p>`;
+        };
+
+        const bodyParts = [
+          mkPara("ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ ОБРАЗОВАТЕЛЬНОЕ", { align: "center", bold: true, sz: "24" }),
+          mkPara("УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ", { align: "center", bold: true, sz: "24" }),
+          mkPara("«РОССИЙСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ ПРАВОСУДИЯ", { align: "center", bold: true, sz: "24" }),
+          mkPara("ИМЕНИ В.М. ЛЕБЕДЕВА»", { align: "center", bold: true, sz: "24" }),
+          mkPara("СЕВЕРО-КАВКАЗСКИЙ ФИЛИАЛ", { align: "center", bold: true, sz: "24", after: "120" }),
+          dept ? mkPara(dept, { align: "center", sz: "26", after: "240" }) : mkPara("", { after: "240" }),
+          mkPara("", { before: "960" }),
+          mkPara(workType, { align: "center", bold: true, sz: "32", after: "120" }),
+          mkPara(`по дисциплине «${subjectName}»`, { align: "center", sz: "28", after: "180" }),
+          topic ? mkPara(`Тема / вариант: ${topic}`, { align: "center", sz: "28", after: "240" }) : mkPara("", { after: "240" }),
+          mkPara("", { before: "960" }),
+          mkPara("Выполнил(а): студент(ка) 1 курса", { leftInd: "4600" }),
+          mkPara("заочной формы обучения, группа 102", { leftInd: "4600" }),
+          mkPara(fio, { leftInd: "4600", bold: true }),
+          mkPara(`Зачётная книжка № ${recordBook}`, { leftInd: "4600", after: "240" }),
+          mkPara("Проверил(а):", { leftInd: "4600" }),
+          mkPara(teacher, { leftInd: "4600", after: "720" }),
+          mkPara("", { before: "960" }),
+          mkPara("Краснодар, 2026", { align: "center" })
+        ];
+
+        const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${bodyParts.join("\n    ")}
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`;
+
+        const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+        const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+        const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+    <w:rPr>
+      <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+      <w:sz w:val="28"/><w:szCs w:val="28"/>
+    </w:rPr>
+  </w:style>
+</w:styles>`;
+
+        return createZipBytes([
+          { name: "[Content_Types].xml", data: contentTypesXml },
+          { name: "_rels/.rels", data: rootRelsXml },
+          { name: "word/_rels/document.xml.rels", data: docRelsXml },
+          { name: "word/styles.xml", data: stylesXml },
+          { name: "word/document.xml", data: documentXml }
+        ]);
+      }
+
+      function populateTitleSubjectSelect() {
+        const sel = document.getElementById("titleSubjectSelect");
+        if (!sel || sel.options.length > 0) return;
+        (window.SUBJECTS_DATA || []).forEach((s) => {
+          const opt = document.createElement("option");
+          opt.value = s.id;
+          opt.textContent = s.name;
+          sel.appendChild(opt);
+        });
+      }
+
+      function syncTitleGenFields(forceSubjectId, forceWorkId) {
+        const sel = document.getElementById("titleSubjectSelect");
+        if (!sel) return;
+        populateTitleSubjectSelect();
+        if (forceSubjectId) sel.value = forceSubjectId;
+        const subjId = sel.value;
+        const subj = (window.SUBJECTS_DATA || []).find((s) => s.id === subjId);
+        if (!subj) return;
+
+        document.getElementById("titleTeacherInput").value = subj.teacher || "";
+        document.getElementById("titleDeptInput").value = VERIFIED_DEPARTMENTS[subj.id] || "";
+
+        const work = forceWorkId
+          ? (subj.works || []).find((w) => w.id === forceWorkId)
+          : ((subj.works || []).find((w) => w.ruleType !== "common") || (subj.works && subj.works[0]));
+        if (work) {
+          const wtSel = document.getElementById("titleWorkTypeSelect");
+          const wtOpt = Array.from(wtSel.options).find((o) => work.workType.toLowerCase().includes(o.value.toLowerCase()));
+          if (wtOpt) wtSel.value = wtOpt.value;
+          const res = calculateWorkResult(work, state.profile);
+          if (res && res.matchedVariants && res.matchedVariants.length === 1) {
+            document.getElementById("titleTopicInput").value = res.matchedVariants[0].title || "";
+          } else {
+            document.getElementById("titleTopicInput").value = "";
+          }
+        } else {
+          document.getElementById("titleTopicInput").value = "";
+        }
+
+        if (state.profile) {
+          const studentRec = getActiveGroupStudents().find(
+            (s) => normalizeRuKey(s.lastName) === normalizeRuKey(state.profile.lastName) &&
+              normalizeRuKey(s.firstName) === normalizeRuKey(state.profile.firstName)
+          );
+          const fullFio = studentRec && studentRec.middleName
+            ? `${studentRec.lastName} ${studentRec.firstName} ${studentRec.middleName}`
+            : `${state.profile.lastName} ${state.profile.firstName}`;
+          document.getElementById("titleFioInput").value = fullFio;
+          document.getElementById("titleRecordInput").value = state.profile.recordBook || "";
+        }
+      }
+
+      function openTitleGenForWork(subjectId, workId) {
+        switchTab("useful");
+        syncTitleGenFields(subjectId, workId);
+        const card = document.getElementById("titleGenCard");
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth" });
+      }
+
+      function downloadTitlePageDocx() {
+        const subj = (window.SUBJECTS_DATA || []).find((s) => s.id === document.getElementById("titleSubjectSelect").value);
+        const bytes = buildTitlePageDocxBytes({
+          subjectName: subj ? subj.name : "",
+          workType: document.getElementById("titleWorkTypeSelect").value,
+          department: document.getElementById("titleDeptInput").value,
+          topic: document.getElementById("titleTopicInput").value,
+          fio: document.getElementById("titleFioInput").value,
+          recordBook: document.getElementById("titleRecordInput").value,
+          teacher: document.getElementById("titleTeacherInput").value
+        });
+        const blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Титульник_${subj ? subj.shortName : "РГУП"}_102.docx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showMsg(document.getElementById("titleGenMsg"), "Готовый титульный лист (.docx) сформирован и скачан!", "ok");
+      }
+
+      function rerenderAll() {
+        renderProfileSummary();
+        renderNextUpWidget();
+        renderSubjectsMode();
+        renderAllWorksMode();
+        renderGroupTable();
+        renderTeachersTab();
+        renderCalendarTab();
+        syncTitleGenFields();
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tabName);
+        });
+        document.getElementById("tabSubjects").classList.toggle("section-hidden", tabName !== "subjects");
+        document.getElementById("tabAllWorks").classList.toggle("section-hidden", tabName !== "allworks");
+        document.getElementById("tabGroup").classList.toggle("section-hidden", tabName !== "group");
+        document.getElementById("tabTeachers").classList.toggle("section-hidden", tabName !== "teachers");
+        document.getElementById("tabCalendar").classList.toggle("section-hidden", tabName !== "calendar");
+        document.getElementById("tabUseful").classList.toggle("section-hidden", tabName !== "useful");
+      }
+
+      // --- Event Listeners ---
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(cur === "dark" ? "light" : "dark", true);
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.dataset.jumpTab);
+          const tabsEl = document.querySelector(".tabs");
+          if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("exportIcsTopBtn").addEventListener("click", downloadScheduleIcs);
+      document.getElementById("exportIcsBtn").addEventListener("click", downloadScheduleIcs);
+      document.getElementById("jumpTitleGenBtn").addEventListener("click", () => {
+        openTitleGenForWork();
+      });
+      document.getElementById("titleSubjectSelect").addEventListener("change", () => syncTitleGenFields());
+      document.getElementById("downloadDocxBtn").addEventListener("click", downloadTitlePageDocx);
+      document.getElementById("allWorksStatusFilter").addEventListener("change", renderAllWorksMode);
+
+      document.getElementById("calResetDayBtn").addEventListener("click", () => {
+        state.selectedCalDate = null;
+        renderCalendarTab();
+      });
+
+      document.getElementById("teacherSearch").addEventListener("input", renderTeachersTab);
+      document.getElementById("calSubjectFilter").addEventListener("change", renderCalendarTab);
+      document.getElementById("calTypeFilter").addEventListener("change", renderCalendarTab);
+      document.getElementById("calSearch").addEventListener("input", renderCalendarTab);
+
+      document.getElementById("calendarGrid").addEventListener("click", (e) => {
+        const dayBtn = e.target.closest(".cal-day[data-date]");
+        if (!dayBtn || dayBtn.disabled) return;
+        const d = dayBtn.dataset.date;
+        state.selectedCalDate = state.selectedCalDate === d ? null : d;
+        renderCalendarTab();
+      });
+
+      document.getElementById("openGroupPickBtn").addEventListener("click", () => {
+        switchTab("group");
+        document.getElementById("tabGroup").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Autofill group number when matching exact student surname+name
+      function tryAutoMatchGroupNum() {
+        const ln = normalizeRuKey(document.getElementById("inputLastName").value);
+        const fn = normalizeRuKey(document.getElementById("inputFirstName").value);
+        if (!ln) return;
+        const hits = state.groupList.filter((s) => normalizeRuKey(s.lastName) === ln && (!fn || normalizeRuKey(s.firstName) === fn));
+        const gInput = document.getElementById("inputGroupNum");
+        if (hits.length === 1 && !gInput.value.trim()) {
+          gInput.value = String(hits[0].num);
+          if (!fn) document.getElementById("inputFirstName").value = hits[0].firstName;
+        }
+      }
+      document.getElementById("inputLastName").addEventListener("blur", tryAutoMatchGroupNum);
+      document.getElementById("inputFirstName").addEventListener("blur", tryAutoMatchGroupNum);
+
+      document.getElementById("profileForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msgEl = document.getElementById("profileMsg");
+        const lastName = toTitleCase(document.getElementById("inputLastName").value);
+        const firstName = toTitleCase(document.getElementById("inputFirstName").value);
+        const recordBook = normalizeSpaces(document.getElementById("inputRecordBook").value);
+        const groupNumRaw = normalizeSpaces(document.getElementById("inputGroupNum").value);
+
+        if (!lastName || !/^[А-ЯЁа-яё\-]+$/.test(lastName)) {
+          showMsg(msgEl, "Укажите корректную фамилию русскими буквами (без лишних символов).", "err");
+          return;
+        }
+        if (!firstName || !/^[А-ЯЁа-яё\-]+$/.test(firstName)) {
+          showMsg(msgEl, "Укажите корректное имя русскими буквами.", "err");
+          return;
+        }
+        if (!/^\d+$/.test(recordBook)) {
+          showMsg(msgEl, "Номер зачётной книжки должен содержать только цифры (например: 129).", "err");
+          return;
+        }
+        if (!/^\d+$/.test(groupNumRaw) || Number(groupNumRaw) < 1 || Number(groupNumRaw) > 99) {
+          showMsg(msgEl, "Укажите корректный номер по списку группы (целое число от 1 до 99).", "err");
+          return;
+        }
+
+        const profile = {
+          lastName,
+          firstName,
+          recordBook,
+          groupNumber: Number(groupNumRaw)
+        };
+        state.profile = profile;
+        localStorage.setItem(STORAGE_PROFILE, JSON.stringify(profile));
+        fillProfileInputs(profile);
+        showMsg(msgEl, "Профиль сохранён! Варианты и темы пересчитаны.", "ok");
+        rerenderAll();
+      });
+
+      document.getElementById("resetProfileBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_PROFILE);
+        state.profile = null;
+        fillProfileInputs(null);
+        showMsg(document.getElementById("profileMsg"), "", "");
+        rerenderAll();
+      });
+
+      document.getElementById("toggleProfileEditBtn").addEventListener("click", () => {
+        const fields = document.getElementById("profileFormFields");
+        const btn = document.getElementById("toggleProfileEditBtn");
+        if (!fields || !btn) return;
+        const hidden = fields.classList.toggle("section-hidden");
+        btn.textContent = hidden ? "Изменить профиль" : "Свернуть";
+      });
+
+      document.getElementById("subjectSearch").addEventListener("input", renderSubjectsMode);
+      document.getElementById("allWorksSearch").addEventListener("input", renderAllWorksMode);
+      document.getElementById("allWorksTypeFilter").addEventListener("change", renderAllWorksMode);
+      document.getElementById("groupSearch").addEventListener("input", renderGroupTable);
+      document.getElementById("groupSort").addEventListener("change", renderGroupTable);
+      document.getElementById("syncGroupBtn").addEventListener("click", syncGroupFromSupabase);
+
+      // Delegated clicks for "Показать все варианты", "Копировать", "Это я"
+      document.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest(".toggle-variants-btn");
+        if (toggleBtn) {
+          const targetId = toggleBtn.dataset.target;
+          const panel = document.getElementById(targetId);
+          if (panel) {
+            const isOpen = panel.classList.toggle("open");
+            if (isOpen) state.openPanels.add(targetId); else state.openPanels.delete(targetId);
+            toggleBtn.textContent = (isOpen ? "Скрыть список вариантов" : "Показать все варианты / темы") + ` (${toggleBtn.dataset.count})`;
+          }
+          return;
+        }
+
+        const statusBtn = e.target.closest(".status-pill[data-status-work]");
+        if (statusBtn) {
+          setWorkStatus(statusBtn.dataset.statusWork, statusBtn.dataset.statusVal);
+          return;
+        }
+
+        const bookBtn = e.target.closest(".book-topic-btn");
+        if (bookBtn) {
+          toggleTopicBooking(bookBtn.dataset.bookWork, bookBtn.dataset.bookVar);
+          return;
+        }
+
+        const titleBtn = e.target.closest(".open-title-gen-btn");
+        if (titleBtn) {
+          openTitleGenForWork(titleBtn.dataset.titleSubj, titleBtn.dataset.titleWork);
+          return;
+        }
+
+        const jumpCalBtn = e.target.closest(".jump-cal-date-btn[data-date]");
+        if (jumpCalBtn) {
+          state.selectedCalDate = jumpCalBtn.dataset.date;
+          switchTab("calendar");
+          renderCalendarTab();
+          const tabsEl = document.querySelector(".tabs");
+          if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        const copyBtn = e.target.closest(".copy-btn");
+        if (copyBtn) {
+          const text = copyBtn.dataset.copy || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              const old = copyBtn.textContent;
+              copyBtn.textContent = "Скопировано ✓";
+              setTimeout(() => { copyBtn.textContent = old; }, 1400);
+            });
+          }
+          return;
+        }
+
+        const jumpSubjBtn = e.target.closest(".jump-subject-btn");
+        if (jumpSubjBtn) {
+          const shortName = jumpSubjBtn.dataset.subjectShort || "";
+          document.getElementById("subjectSearch").value = shortName;
+          renderSubjectsMode();
+          switchTab("subjects");
+          const tabsEl = document.querySelector(".tabs");
+          if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        const pickBtn = e.target.closest(".pick-student-btn");
+        if (pickBtn) {
+          const num = Number(pickBtn.dataset.num);
+          const student = state.groupList.find((s) => Number(s.num) === num);
+          if (student) {
+            document.getElementById("inputLastName").value = student.lastName;
+            document.getElementById("inputFirstName").value = student.firstName;
+            document.getElementById("inputGroupNum").value = String(student.num);
+            if (student.recordBook) {
+              document.getElementById("inputRecordBook").value = student.recordBook;
+              document.getElementById("profileForm").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+              switchTab("subjects");
+            } else {
+              showMsg(document.getElementById("profileMsg"), `Выбран студент № ${student.num}: ${student.lastName} ${student.firstName}. Осталось ввести номер вашей зачётной книжки и нажать «Сохранить».`, "info");
+              document.getElementById("profileSection").scrollIntoView({ behavior: "smooth" });
+              document.getElementById("inputRecordBook").focus();
+            }
+          }
+        }
+      });
+
+      // Add/update group list
+      document.getElementById("addGroupForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msgEl = document.getElementById("addGroupMsg");
+        const lastName = toTitleCase(document.getElementById("addLast").value);
+        const firstName = toTitleCase(document.getElementById("addFirst").value);
+        const middleName = toTitleCase(document.getElementById("addMiddle").value);
+        const num = Number(document.getElementById("addNum").value);
+        const recordBook = normalizeSpaces(document.getElementById("addRecordBook").value).replace(/\D/g, "");
+
+        if (!lastName || !firstName || !num || num < 1 || num > 99) {
+          showMsg(msgEl, "Укажите корректные фамилию, имя и номер в группе (1–99).", "err");
+          return;
+        }
+
+        const cfg = window.SUPABASE_CONFIG || {};
+        if (cfg.url && cfg.anonKey) {
+          try {
+            const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${cfg.table || "group_102_students"}`;
+            const resp = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                apikey: cfg.anonKey,
+                Authorization: `Bearer ${cfg.anonKey}`,
+                Prefer: "resolution=merge-duplicates,return=representation"
+              },
+              body: JSON.stringify({
+                num,
+                last_name: lastName,
+                first_name: firstName,
+                middle_name: middleName,
+                record_book: recordBook
+              })
+            });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            await syncGroupFromSupabase();
+            showMsg(msgEl, "Данные сохранены в общую базу Supabase!", "ok");
+            return;
+          } catch (err) {
+            showMsg(msgEl, "Ошибка записи в Supabase (" + err.message + "). Проверьте RLS и ключи.", "err");
+            return;
+          }
+        }
+
+        // Fallback localStorage
+        let custom = [];
+        try { custom = JSON.parse(localStorage.getItem(STORAGE_GROUP_CUSTOM) || "[]"); } catch (_) {}
+        const entry = { num, lastName, firstName, middleName, recordBook };
+        const idx = custom.findIndex((x) => Number(x.num) === num);
+        if (idx >= 0) custom[idx] = entry; else custom.push(entry);
+        localStorage.setItem(STORAGE_GROUP_CUSTOM, JSON.stringify(custom));
+        loadLocalGroupList();
+        renderGroupTable();
+        showMsg(msgEl, "Сохранено локально в демо-режиме (localStorage). Чтобы список стал общим для всей группы, подключите Supabase.", "ok");
+      });
+
+      // --- Init ---
+      window.RGUP_CALC = {
+        calculateWorkResult,
+        getProfileNuances,
+        buildScheduleIcs,
+        buildTitlePageDocxBytes,
+        getNextScheduleLesson,
+        setWorkStatus,
+        toggleTopicBooking,
+        pluralRu,
+        toTitleCase,
+        normalizeRuKey
+      }; // exposed for automated verification
+      initTheme();
+      try {
+        const savedProfile = localStorage.getItem(STORAGE_PROFILE);
+        if (savedProfile) state.profile = JSON.parse(savedProfile);
+      } catch (_) {}
+      try {
+        const savedWorkStatus = localStorage.getItem(STORAGE_WORK_STATUS);
+        if (savedWorkStatus) state.workStatus = JSON.parse(savedWorkStatus);
+      } catch (_) {}
+      loadLocalBookings();
+      fillProfileInputs(state.profile);
+      syncGroupFromSupabase();
+      syncBookingsFromSupabase();
+      rerenderAll();
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
