@@ -531,6 +531,7 @@
       border-radius: var(--radius);
       margin-bottom: 12px;
       box-shadow: var(--shadow);
+      scroll-margin-top: 10px;
     }
     .tab-btn {
       flex: 1 1 auto;
@@ -2070,6 +2071,14 @@
       }
 
       // --- Profile Management ---
+      function setProfileFieldsCollapsed(collapsed) {
+        const fields = document.getElementById("profileFormFields");
+        const btn = document.getElementById("toggleProfileEditBtn");
+        if (!fields || !btn) return;
+        fields.classList.toggle("section-hidden", Boolean(collapsed));
+        btn.textContent = collapsed ? "Изменить профиль" : "Свернуть";
+      }
+
       function fillProfileInputs(p) {
         document.getElementById("inputLastName").value = p?.lastName || "";
         document.getElementById("inputFirstName").value = p?.firstName || "";
@@ -2987,22 +2996,35 @@
         showMsg(msgEl, "Профиль сохранён! Варианты и темы пересчитаны.", "ok");
         rerenderAll();
         trackMetrikaGoal("profile_submit");
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+        setProfileFieldsCollapsed(true);
+        const subjSearchEl = document.getElementById("subjectSearch");
+        if (subjSearchEl && subjSearchEl.value) {
+          subjSearchEl.value = "";
+          renderSubjectsMode();
+        }
+        switchTab("subjects");
+        const tabsNav = document.querySelector(".tabs");
+        if (tabsNav && tabsNav.scrollIntoView) {
+          tabsNav.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
 
       document.getElementById("resetProfileBtn").addEventListener("click", () => {
         localStorage.removeItem(STORAGE_PROFILE);
         state.profile = null;
         fillProfileInputs(null);
+        setProfileFieldsCollapsed(false);
         showMsg(document.getElementById("profileMsg"), "", "");
         rerenderAll();
       });
 
       document.getElementById("toggleProfileEditBtn").addEventListener("click", () => {
         const fields = document.getElementById("profileFormFields");
-        const btn = document.getElementById("toggleProfileEditBtn");
-        if (!fields || !btn) return;
-        const hidden = fields.classList.toggle("section-hidden");
-        btn.textContent = hidden ? "Изменить профиль" : "Свернуть";
+        if (!fields) return;
+        setProfileFieldsCollapsed(!fields.classList.contains("section-hidden"));
       });
 
       document.getElementById("subjectSearch").addEventListener("input", renderSubjectsMode);
@@ -3089,8 +3111,8 @@
             if (student.recordBook) {
               document.getElementById("inputRecordBook").value = student.recordBook;
               document.getElementById("profileForm").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
-              switchTab("subjects");
             } else {
+              setProfileFieldsCollapsed(false);
               showMsg(document.getElementById("profileMsg"), `Выбран студент № ${student.num}: ${student.lastName} ${student.firstName}. Осталось ввести номер вашей зачётной книжки и нажать «Сохранить».`, "info");
               document.getElementById("profileSection").scrollIntoView({ behavior: "smooth" });
               document.getElementById("inputRecordBook").focus();
@@ -3180,6 +3202,7 @@
       } catch (_) {}
       loadLocalBookings();
       fillProfileInputs(state.profile);
+      if (state.profile) setProfileFieldsCollapsed(true);
       syncGroupFromSupabase();
       syncBookingsFromSupabase();
       rerenderAll();
