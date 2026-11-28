@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e40af" />
-      <stop offset="65%" stop-color="#2563eb" />
-      <stop offset="100%" stop-color="#1d367f" />
+      <stop offset="0%" stop-color="#2e2e34" />
+      <stop offset="65%" stop-color="#1d1d21" />
+      <stop offset="100%" stop-color="#121215" />
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
-  <circle cx="408" cy="408" r="30" fill="#e5b961" />
+  <circle cx="408" cy="408" r="30" fill="#e8be5a" />
   <text x="256" y="346" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-weight="800" font-size="296" fill="#ffffff">F</text>
 </svg>

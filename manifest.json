@@ -4,8 +4,8 @@
   "description": "Справочник 102 группы СКФ РГУП: точный расчёт вариантов, темы работ, расписание сессии, генератор титульника и преподаватели.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f5f6f9",
-  "theme_color": "#1e40af",
+  "background_color": "#111113",
+  "theme_color": "#141416",
   "lang": "ru",
   "icons": [
     {

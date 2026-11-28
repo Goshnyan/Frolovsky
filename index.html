@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Frolovsky — справочник 102 группы | СКФ РГУП</title>
-  <meta name="theme-color" content="#1e40af" />
+  <meta name="theme-color" content="#141416" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -26,59 +26,64 @@
   </script>
   <!-- /Yandex.Metrika counter -->
   <style>
-    :root {
-      --bg: #f5f6f9;
-      --surface: #ffffff;
-      --surface-alt: #f8f9fc;
-      --border: #e3e7f0;
-      --text: #111827;
-      --text-muted: #5b6577;
-      --primary: #1e40af;
-      --primary-hover: #17348f;
-      --primary-soft: rgba(30, 64, 175, 0.09);
-      --accent-gold: #b0832c;
-      --accent-gold-soft: rgba(176, 131, 44, 0.12);
-      --ok-bg: #e7f6ed;
-      --ok-text: #126b37;
-      --ok-border: #b6e3c7;
-      --warn-bg: #fff6e0;
-      --warn-text: #8c5a00;
-      --warn-border: #f3d796;
-      --info-bg: #eaf2ff;
-      --info-text: #1c4c9c;
-      --info-border: #bfd6fb;
-      --err-bg: #fdecec;
-      --err-text: #a51d24;
-      --err-border: #f5bcbc;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.045);
-      --radius: 16px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-alt: #182032;
-      --border: #253048;
-      --text: #eef2fa;
-      --text-muted: #94a3b8;
-      --primary: #60a5fa;
-      --primary-hover: #83b9ff;
-      --primary-soft: rgba(96, 165, 250, 0.14);
-      --accent-gold: #e5b961;
-      --accent-gold-soft: rgba(229, 185, 97, 0.14);
+    :root, [data-theme="dark"] {
+      --bg: #111113;
+      --surface: #1a1a1d;
+      --surface-alt: #232327;
+      --border: #323238;
+      --text: #f2f2f4;
+      --text-muted: #9e9ea7;
+      --primary: #e4e4e7;
+      --primary-hover: #ffffff;
+      --primary-contrast: #141416;
+      --primary-soft: rgba(228, 228, 231, 0.11);
+      --primary-shadow: rgba(0, 0, 0, 0.36);
+      --accent-gold: #e8be5a;
+      --accent-gold-soft: rgba(232, 190, 90, 0.12);
       --ok-bg: rgba(24, 169, 87, 0.16);
       --ok-text: #6ee79c;
       --ok-border: rgba(110, 231, 156, 0.32);
       --warn-bg: rgba(245, 166, 35, 0.16);
       --warn-text: #ffd074;
       --warn-border: rgba(255, 208, 116, 0.32);
-      --info-bg: rgba(96, 165, 250, 0.16);
-      --info-text: #9ec0ff;
-      --info-border: rgba(158, 192, 255, 0.3);
+      --info-bg: rgba(228, 228, 231, 0.08);
+      --info-text: #d4d4d8;
+      --info-border: #3f3f46;
       --err-bg: rgba(235, 87, 87, 0.16);
       --err-text: #ff9a9a;
       --err-border: rgba(255, 154, 154, 0.32);
-      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 26px rgba(0, 0, 0, 0.3);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.42), 0 10px 26px rgba(0, 0, 0, 0.34);
+      --radius: 16px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f2f2f3;
+      --surface: #ffffff;
+      --surface-alt: #f7f7f8;
+      --border: #dfdfe3;
+      --text: #18181b;
+      --text-muted: #64646c;
+      --primary: #27272a;
+      --primary-hover: #18181b;
+      --primary-contrast: #ffffff;
+      --primary-soft: rgba(39, 39, 42, 0.08);
+      --primary-shadow: rgba(24, 24, 27, 0.22);
+      --accent-gold: #b5861e;
+      --accent-gold-soft: rgba(181, 134, 30, 0.11);
+      --ok-bg: #e7f6ed;
+      --ok-text: #126b37;
+      --ok-border: #b6e3c7;
+      --warn-bg: #fff6e0;
+      --warn-text: #8c5a00;
+      --warn-border: #f3d796;
+      --info-bg: #ececef;
+      --info-text: #2e2e33;
+      --info-border: #d4d4d8;
+      --err-bg: #fdecec;
+      --err-text: #a51d24;
+      --err-border: #f5bcbc;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.05), 0 6px 20px rgba(24, 24, 27, 0.05);
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
@@ -133,13 +138,16 @@
       font-weight: 800;
       font-size: 1.24rem;
       letter-spacing: -0.04em;
-      color: #fff;
-      background: linear-gradient(135deg, #1e40af 0%, #2b54d4 65%, #374151 100%);
-      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+      color: #f4f4f5;
+      background: linear-gradient(135deg, #2d2d33 0%, #1c1c20 100%);
+      border: 1px solid #3f3f46;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
     }
-    [data-theme="dark"] .brand-mark {
-      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    [data-theme="light"] .brand-mark {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(135deg, #2e2e33 0%, #18181b 100%);
+      box-shadow: 0 4px 12px rgba(24, 24, 27, 0.22);
     }
     .brand-mark::after {
       content: "";
@@ -161,12 +169,12 @@
     .brand-uni {
       font-size: 0.86rem;
       font-weight: 700;
-      color: #374151;
+      color: #a1a1aa;
       letter-spacing: 0.03em;
       margin-top: 3px;
     }
-    [data-theme="dark"] .brand-uni {
-      color: #94a3b8;
+    [data-theme="light"] .brand-uni {
+      color: #4b4b52;
     }
     .brand-uni-sub {
       font-weight: 500;
@@ -225,7 +233,7 @@
     button:hover { border-color: var(--primary); }
     button.primary {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-contrast);
       border-color: var(--primary);
     }
     button.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
@@ -414,10 +422,10 @@
     .cal-day.has-consult { background: var(--warn-bg); border-color: var(--warn-border); }
     .cal-day.selected {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-contrast);
       border-color: var(--primary);
     }
-    .cal-day.selected .cal-badge { background: rgba(255,255,255,0.26); color: #fff; }
+    .cal-day.selected .cal-badge { background: rgba(128, 128, 136, 0.24); color: var(--primary-contrast); }
     .cal-num { font-weight: 700; line-height: 1.1; }
     .cal-badge {
       font-size: 0.68rem;
@@ -545,8 +553,8 @@
     }
     .tab-btn.active {
       background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.24);
+      color: var(--primary-contrast);
+      box-shadow: 0 2px 8px var(--primary-shadow);
     }
     .work-top > div, .variant-item-head > span {
       min-width: 0;
@@ -857,7 +865,7 @@
       </div>
       <div class="topbar-actions">
         <span id="dbModePill" class="pill">Демо-режим (localStorage)</span>
-        <button id="themeToggle" type="button" class="small" title="Переключить тему">🌙 Тема</button>
+        <button id="themeToggle" type="button" class="small" title="Переключить тему">☀️ Светлая</button>
       </div>
     </header>
 
@@ -1331,19 +1339,18 @@
           try { tg.ready(); tg.expand(); } catch (_) {}
         }
         const saved = localStorage.getItem(STORAGE_THEME);
-        let theme = saved;
-        if (!theme && tg && tg.colorScheme) theme = tg.colorScheme;
-        if (!theme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          theme = "dark";
-        }
-        applyTheme(theme === "dark" ? "dark" : "light", false);
+        const theme = saved === "light" ? "light" : "dark";
+        applyTheme(theme, false);
       }
 
       function applyTheme(theme, persist = true) {
-        document.documentElement.setAttribute("data-theme", theme);
+        const resolved = theme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", resolved);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", resolved === "dark" ? "#141416" : "#f2f2f3");
         const btn = document.getElementById("themeToggle");
-        if (btn) btn.textContent = theme === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
-        if (persist) localStorage.setItem(STORAGE_THEME, theme);
+        if (btn) btn.textContent = resolved === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
+        if (persist) localStorage.setItem(STORAGE_THEME, resolved);
       }
 
       // --- Calculation Engine (STRICTLY NO GUESSING) ---
