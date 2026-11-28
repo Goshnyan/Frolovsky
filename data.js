@@ -1,7 +1,7 @@
 // Автоматически сгенерировано из официальных РПД, фото списков и экспортов Telegram-чатов группы 102 СКФ РГУП
 window.SUPABASE_CONFIG = {
-  url: "",       // Вставьте Project URL, например: "https://xxxxx.supabase.co"
-  anonKey: "",   // Вставьте anon / publishable key из Project Settings -> API
+  url: "https://rgyimkxbfflfmotytfyv.supabase.co",
+  anonKey: "sb_publishable_GK0aD3EcJj7yJnppFtV54g_o3B6KaFU",
   table: "group_102_students",
   bookingsTable: "group_102_bookings"
 };

@@ -88,6 +88,10 @@ CREATE POLICY "Allow public read bookings" ON public.group_102_bookings FOR SELE
 CREATE POLICY "Allow public insert bookings" ON public.group_102_bookings FOR INSERT WITH CHECK (true);
 CREATE POLICY "Allow public update bookings" ON public.group_102_bookings FOR UPDATE USING (true) WITH CHECK (true);
 CREATE POLICY "Allow public delete bookings" ON public.group_102_bookings FOR DELETE USING (true);
+
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.group_102_students TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.group_102_bookings TO anon, authenticated;
 ```
 
 3. Скопируйте **Project URL** и **anon / public key** из `Project Settings -> API` в `window.SUPABASE_CONFIG` в начале файла `data.js`:

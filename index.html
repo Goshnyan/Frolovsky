@@ -873,7 +873,7 @@
       <button type="button" class="quick-btn" data-jump-tab="calendar">📅 Календарь сессии</button>
       <button type="button" class="quick-btn" data-jump-tab="teachers">👩‍🏫 Преподаватели (14)</button>
       <button type="button" class="quick-btn" id="jumpTitleGenBtn">📄 Титульник и ГОСТ</button>
-      <button type="button" class="quick-btn" id="exportIcsTopBtn">⬇️ Скачать расписание (.ics)</button>
+      <button type="button" class="quick-btn" id="exportXlsxTopBtn">📊 Скачать расписание (.xlsx)</button>
     </div>
 
     <!-- Блок 1: Профиль студента -->
@@ -1060,7 +1060,8 @@
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <button type="button" id="calResetDayBtn" class="small">Показать все дни</button>
-            <button type="button" id="exportIcsBtn" class="small">⬇️ Экспорт в .ics</button>
+            <button type="button" id="exportXlsxBtn" class="small">📊 Скачать Excel (.xlsx)</button>
+            <button type="button" id="exportIcsBtn" class="small">📅 В календарь (.ics)</button>
           </div>
         </div>
 
@@ -1976,6 +1977,14 @@
         state.groupList = Array.from(map.values());
       }
 
+      function supabaseHeaders(cfg, extra) {
+        const h = { apikey: cfg.anonKey, ...(extra || {}) };
+        if (cfg.anonKey && cfg.anonKey.startsWith("eyJ")) {
+          h.Authorization = `Bearer ${cfg.anonKey}`;
+        }
+        return h;
+      }
+
       async function syncGroupFromSupabase() {
         const cfg = window.SUPABASE_CONFIG || {};
         if (!cfg.url || !cfg.anonKey) {
@@ -1988,10 +1997,7 @@
         try {
           const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${cfg.table || "group_102_students"}?select=*&order=num.asc`;
           const resp = await fetch(endpoint, {
-            headers: {
-              apikey: cfg.anonKey,
-              Authorization: `Bearer ${cfg.anonKey}`
-            }
+            headers: supabaseHeaders(cfg)
           });
           if (!resp.ok) throw new Error("HTTP " + resp.status);
           const rows = await resp.json();
@@ -2431,10 +2437,7 @@
           const tbl = cfg.bookingsTable || "group_102_bookings";
           const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${tbl}?select=*`;
           const resp = await fetch(endpoint, {
-            headers: {
-              apikey: cfg.anonKey,
-              Authorization: `Bearer ${cfg.anonKey}`
-            }
+            headers: supabaseHeaders(cfg)
           });
           if (!resp.ok) throw new Error("HTTP " + resp.status);
           const rows = await resp.json();
@@ -2463,7 +2466,7 @@
         const key = `${workId}:${vid}`;
         const existing = state.liveBookings[key];
         const cfg = window.SUPABASE_CONFIG || {};
-        const useRemote = Boolean(cfg.url && cfg.anonKey);
+        const useRemote = Boolean(state.usingSupabase && cfg.url && cfg.anonKey);
 
         if (!existing && !state.profile) {
           const msgEl = document.getElementById("profileMsg");
@@ -2480,10 +2483,7 @@
               const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${tbl}?booking_key=eq.${encodeURIComponent(key)}`;
               const resp = await fetch(endpoint, {
                 method: "DELETE",
-                headers: {
-                  apikey: cfg.anonKey,
-                  Authorization: `Bearer ${cfg.anonKey}`
-                }
+                headers: supabaseHeaders(cfg)
               });
               if (!resp.ok) throw new Error("HTTP " + resp.status);
               await syncBookingsFromSupabase();
@@ -2507,12 +2507,10 @@
             const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${tbl}`;
             const resp = await fetch(endpoint, {
               method: "POST",
-              headers: {
+              headers: supabaseHeaders(cfg, {
                 "Content-Type": "application/json",
-                apikey: cfg.anonKey,
-                Authorization: `Bearer ${cfg.anonKey}`,
                 Prefer: "resolution=merge-duplicates,return=representation"
-              },
+              }),
               body: JSON.stringify({
                 booking_key: key,
                 work_id: workId,
@@ -2817,6 +2815,143 @@
         ]);
       }
 
+      function buildScheduleXlsxBytes(items) {
+        const list = (items || window.SCHEDULE_DATA || []).slice()
+          .sort((a, b) => a.isoDate.localeCompare(b.isoDate) || a.startTime.localeCompare(b.startTime) || a.pair - b.pair);
+
+        const colLetters = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+        const headers = ["Дата", "День недели", "Время", "Пара", "Дисциплина", "Тип", "Аудитория", "Преподаватель", "Состав"];
+        const widths = [13, 15, 14, 7, 42, 15, 12, 32, 18];
+
+        const colsXml = widths
+          .map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`)
+          .join("");
+
+        const headerCells = headers
+          .map((h, i) => `<c r="${colLetters[i]}1" t="inlineStr" s="1"><is><t>${xmlEsc(h)}</t></is></c>`)
+          .join("");
+        const rowsXml = [`<row r="1" ht="26" customHeight="1">${headerCells}</row>`];
+
+        list.forEach((it, idx) => {
+          const rowNum = idx + 2;
+          const styleId = it.type === "Консультация" ? 3 : 2;
+          const vals = [
+            it.date || "",
+            it.dow || "",
+            it.time || "",
+            Number(it.pair) || 0,
+            it.subjectName || "",
+            it.type || "",
+            it.room || "",
+            it.teacher || "",
+            it.isStream ? "Поток (гр. 1–5)" : "Только гр. 102"
+          ];
+          const cellsXml = vals.map((v, colIdx) => {
+            const ref = `${colLetters[colIdx]}${rowNum}`;
+            if (colIdx === 3) {
+              return `<c r="${ref}" t="n" s="${styleId}"><v>${v}</v></c>`;
+            }
+            return `<c r="${ref}" t="inlineStr" s="${styleId}"><is><t>${xmlEsc(v)}</t></is></c>`;
+          }).join("");
+          rowsXml.push(`<row r="${rowNum}">${cellsXml}</row>`);
+        });
+
+        const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetViews>
+    <sheetView workbookViewId="0">
+      <pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>
+    </sheetView>
+  </sheetViews>
+  <sheetFormatPr defaultRowHeight="20"/>
+  <cols>${colsXml}</cols>
+  <sheetData>${rowsXml.join("")}</sheetData>
+  <autoFilter ref="A1:I${list.length + 1}"/>
+</worksheet>`;
+
+        const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="3">
+    <font><sz val="11"/><color rgb="FF18181B"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF8C5A00"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="4">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF27272A"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFFF6E0"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFD4D4D8"/></left>
+      <right style="thin"><color rgb="FFD4D4D8"/></right>
+      <top style="thin"><color rgb="FFD4D4D8"/></top>
+      <bottom style="thin"><color rgb="FFD4D4D8"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="4">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+        const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="Расписание 102 гр." sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+        const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+        const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+        return createZipBytes([
+          { name: "[Content_Types].xml", data: contentTypesXml },
+          { name: "_rels/.rels", data: rootRelsXml },
+          { name: "xl/workbook.xml", data: workbookXml },
+          { name: "xl/_rels/workbook.xml.rels", data: wbRelsXml },
+          { name: "xl/styles.xml", data: stylesXml },
+          { name: "xl/worksheets/sheet1.xml", data: sheetXml }
+        ]);
+      }
+
+      function downloadScheduleXlsx() {
+        const bytes = buildScheduleXlsxBytes(window.SCHEDULE_DATA || []);
+        const blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Расписание_102_группа_30.11-29.12.2026.xlsx";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        trackMetrikaGoal("download_xlsx");
+      }
+
       function populateTitleSubjectSelect() {
         const sel = document.getElementById("titleSubjectSelect");
         if (!sel || sel.options.length > 0) return;
@@ -2944,7 +3079,8 @@
         });
       });
 
-      document.getElementById("exportIcsTopBtn").addEventListener("click", downloadScheduleIcs);
+      document.getElementById("exportXlsxTopBtn").addEventListener("click", downloadScheduleXlsx);
+      document.getElementById("exportXlsxBtn").addEventListener("click", downloadScheduleXlsx);
       document.getElementById("exportIcsBtn").addEventListener("click", downloadScheduleIcs);
       document.getElementById("jumpTitleGenBtn").addEventListener("click", () => {
         openTitleGenForWork();
@@ -3174,12 +3310,10 @@
             const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${cfg.table || "group_102_students"}`;
             const resp = await fetch(endpoint, {
               method: "POST",
-              headers: {
+              headers: supabaseHeaders(cfg, {
                 "Content-Type": "application/json",
-                apikey: cfg.anonKey,
-                Authorization: `Bearer ${cfg.anonKey}`,
                 Prefer: "resolution=merge-duplicates,return=representation"
-              },
+              }),
               body: JSON.stringify({
                 num,
                 last_name: lastName,
@@ -3215,6 +3349,7 @@
         calculateWorkResult,
         getProfileNuances,
         buildScheduleIcs,
+        buildScheduleXlsxBytes,
         buildTitlePageDocxBytes,
         getNextScheduleLesson,
         setWorkStatus,
@@ -3233,6 +3368,7 @@
         const savedWorkStatus = localStorage.getItem(STORAGE_WORK_STATUS);
         if (savedWorkStatus) state.workStatus = JSON.parse(savedWorkStatus);
       } catch (_) {}
+      loadLocalGroupList();
       loadLocalBookings();
       fillProfileInputs(state.profile);
       if (state.profile) setProfileFieldsCollapsed(true);
