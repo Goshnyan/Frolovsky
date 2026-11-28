@@ -864,7 +864,6 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <span id="dbModePill" class="pill">Демо-режим (localStorage)</span>
         <button id="themeToggle" type="button" class="small" title="Переключить тему">☀️ Светлая</button>
       </div>
     </header>
@@ -1026,7 +1025,7 @@
         <details class="supa-box" style="margin-top:14px;">
           <summary>Инструкция: как включить общий облачный список (Supabase)</summary>
           <div style="font-size:0.84rem;color:var(--text-muted);margin-top:8px;">
-            Сейчас сайт работает в автономном демо-режиме на <code class="inline">localStorage</code> (предустановлены 30 студентов из списка). Чтобы студенты видели добавленные друг другом номера зачёток в реальном времени:<br/>
+            Сейчас сайт работает в локальном режиме на <code class="inline">localStorage</code> (предустановлены 30 студентов из списка). Чтобы студенты видели добавленные друг другом номера зачёток в реальном времени:<br/>
             1. Создайте бесплатный проект на <code class="inline">supabase.com</code> и выполните SQL-скрипт из <code class="inline">README_инструкция.md</code>.<br/>
             2. Откройте файл <code class="inline">data.js</code> и вставьте ваши <code class="inline">url</code> и <code class="inline">anonKey</code> в <code class="inline">window.SUPABASE_CONFIG</code>.<br/>
             3. Подробная пошаговая инструкция (включая деплой на GitHub Pages и Telegram Mini App) находится в <code class="inline">README_инструкция.md</code>.
@@ -2022,15 +2021,19 @@
         const syncBtn = document.getElementById("syncGroupBtn");
         const note = document.getElementById("groupStatusNote");
         if (state.usingSupabase) {
-          pill.textContent = "Supabase подключён";
-          pill.className = "pill live";
-          syncBtn.classList.remove("section-hidden");
-          note.textContent = "Синхронизировано с общей базой Supabase.";
+          if (pill) {
+            pill.textContent = "Supabase подключён";
+            pill.className = "pill live";
+          }
+          if (syncBtn) syncBtn.classList.remove("section-hidden");
+          if (note) note.textContent = "Синхронизировано с общей базой Supabase.";
         } else {
-          pill.textContent = "Демо-режим (localStorage)";
-          pill.className = "pill";
-          syncBtn.classList.add("section-hidden");
-          note.textContent = "Предустановлено 30 человек по списку группы (локальный режим до подключения ключей Supabase).";
+          if (pill) {
+            pill.textContent = "Локальный режим (localStorage)";
+            pill.className = "pill";
+          }
+          if (syncBtn) syncBtn.classList.add("section-hidden");
+          if (note) note.textContent = "Предустановлено 30 человек по списку группы (локальный режим до подключения ключей Supabase).";
         }
       }
 
@@ -3182,7 +3185,7 @@
         localStorage.setItem(STORAGE_GROUP_CUSTOM, JSON.stringify(custom));
         loadLocalGroupList();
         renderGroupTable();
-        showMsg(msgEl, "Сохранено локально в демо-режиме (localStorage). Чтобы список стал общим для всей группы, подключите Supabase.", "ok");
+        showMsg(msgEl, "Сохранено локально (localStorage). Чтобы список стал общим для всей группы, подключите Supabase.", "ok");
       });
 
       // --- Init ---
