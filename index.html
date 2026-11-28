@@ -759,12 +759,6 @@
     table.group-table tr.is-me { background: var(--primary-soft); }
 
     .section-hidden { display: none !important; }
-    details.supa-box summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.88rem;
-      color: var(--primary);
-    }
     code.inline {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -1021,16 +1015,6 @@
           </div>
           <div id="addGroupMsg" class="form-msg"></div>
         </form>
-
-        <details class="supa-box" style="margin-top:14px;">
-          <summary>Инструкция: как включить общий облачный список (Supabase)</summary>
-          <div style="font-size:0.84rem;color:var(--text-muted);margin-top:8px;">
-            Сейчас сайт работает в локальном режиме на <code class="inline">localStorage</code> (предустановлены 30 студентов из списка). Чтобы студенты видели добавленные друг другом номера зачёток в реальном времени:<br/>
-            1. Создайте бесплатный проект на <code class="inline">supabase.com</code> и выполните SQL-скрипт из <code class="inline">README_инструкция.md</code>.<br/>
-            2. Откройте файл <code class="inline">data.js</code> и вставьте ваши <code class="inline">url</code> и <code class="inline">anonKey</code> в <code class="inline">window.SUPABASE_CONFIG</code>.<br/>
-            3. Подробная пошаговая инструкция (включая деплой на GitHub Pages и Telegram Mini App) находится в <code class="inline">README_инструкция.md</code>.
-          </div>
-        </details>
       </div>
     </section>
 
