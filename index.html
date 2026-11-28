@@ -844,6 +844,133 @@
       font-size: 0.74rem;
       border-radius: 999px;
     }
+
+    .exam-section-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .exam-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .exam-pill.active {
+      background: var(--primary);
+      color: var(--primary-contrast);
+      border-color: var(--primary);
+    }
+    .exam-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .exam-random-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .exam-random-stage {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-gold);
+    }
+    .exam-random-stage.empty {
+      border-left-color: var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .exam-ticket-item + .exam-ticket-item {
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .exam-q-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .exam-q-num {
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .exam-q-tag {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .exam-q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .exam-q-answer {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .exam-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .exam-q-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .exam-q-row-body {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .exam-q-row-sub {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .exam-pending-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
@@ -867,6 +994,7 @@
       <button type="button" class="quick-btn" data-jump-tab="calendar">📅 Календарь сессии</button>
       <button type="button" class="quick-btn" data-jump-tab="teachers">👩‍🏫 Преподаватели (14)</button>
       <button type="button" class="quick-btn" id="jumpTitleGenBtn">📄 Титульник и ГОСТ</button>
+      <button type="button" class="quick-btn" data-jump-tab="exams">🎓 Тренажёр экзаменов</button>
       <button type="button" class="quick-btn" id="exportXlsxTopBtn">📊 Скачать расписание (.xlsx)</button>
     </div>
 
@@ -928,6 +1056,7 @@
       <button type="button" class="tab-btn" data-tab="teachers">👩‍🏫 <span>Преподаватели</span></button>
       <button type="button" class="tab-btn" data-tab="calendar">📅 <span>Календарь</span></button>
       <button type="button" class="tab-btn" data-tab="useful">📄 <span>Титульник и ГОСТ</span></button>
+      <button type="button" class="tab-btn" data-tab="exams">🎓 <span>Экзамены</span></button>
     </nav>
 
     <!-- Режим 1: По предметам -->
@@ -1135,10 +1264,50 @@
       </div>
     </section>
 
+    <!-- Вкладка 7: Тренажёр подготовки к экзаменам -->
+    <section id="tabExams" class="section-hidden">
+      <div class="card" id="examTrainerCard">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Тренажёр подготовки к экзаменам</h2>
+            <div class="work-sub">Выберите дисциплину, вытяните случайный вопрос или билет, либо откройте весь список вопросов из РПД.</div>
+          </div>
+        </div>
+        <label class="field">
+          Дисциплина
+          <select id="examSubjectSelect"></select>
+        </label>
+        <div id="examSectionPills" class="exam-section-pills section-hidden"></div>
+        <div id="examMetaBar" class="exam-meta-bar"></div>
+        <div class="exam-random-actions">
+          <button type="button" id="examRandomOneBtn" class="primary">🎲 Случайный вопрос</button>
+          <button type="button" id="examRandomTicketBtn">🎫 Случайный билет (2 вопроса)</button>
+          <button type="button" id="examCopyRandomBtn" class="small ghost section-hidden">📋 Скопировать</button>
+        </div>
+        <div id="examRandomStage" class="exam-random-stage empty"></div>
+        <div id="examPendingNote" class="exam-pending-note"></div>
+      </div>
+
+      <div class="card" id="examListCard">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="examListTitle">Полный список вопросов</h2>
+            <div class="work-sub" id="examListCount"></div>
+          </div>
+          <button type="button" id="examToggleAnswersBtn" class="small ghost section-hidden">🙈 Скрыть переводы</button>
+        </div>
+        <div class="filters-bar">
+          <input type="search" id="examQuestionSearch" placeholder="Поиск по тексту вопроса, теме или номеру..." />
+        </div>
+        <div id="examQuestionsList" class="exam-q-list"></div>
+      </div>
+    </section>
+
     <footer class="site-footer">Frolovsky — справочник 102 группы · СКФ РГУП · Актуальность базы и выгрузок чатов: 28.11.2026</footer>
   </div>
 
   <script src="./data.js"></script>
+  <script src="./exam_data.js"></script>
   <script>
     (function () {
       const STORAGE_PROFILE = "rgup102_profile_v1";
@@ -1178,7 +1347,13 @@
         selectedCalDate: null,
         workStatus: {},
         liveBookings: {},
-        openPanels: new Set()
+        openPanels: new Set(),
+        examSubjectId: "",
+        examSection: "all",
+        examRandomItems: [],
+        examRandomMode: "",
+        examLastRandomKey: "",
+        examShowListAnswers: true
       };
 
       // --- Utils ---
@@ -3035,6 +3210,281 @@
         trackMetrikaGoal("download_docx", { subject: subj ? subj.id : "" });
       }
 
+      // --- Exam Trainer ---
+      function getExamSubjects() {
+        return Array.isArray(window.EXAM_QUESTIONS_DATA) ? window.EXAM_QUESTIONS_DATA : [];
+      }
+
+      function getSelectedExamSubject() {
+        const list = getExamSubjects();
+        if (!list.length) return null;
+        return list.find((s) => s.subjectId === state.examSubjectId) || list[0];
+      }
+
+      function getFilteredExamPool(subj, sectionId) {
+        if (!subj || !Array.isArray(subj.questions)) return [];
+        if (!sectionId || sectionId === "all") return subj.questions;
+        return subj.questions.filter((q) => q.section === sectionId);
+      }
+
+      function formatExamRandomClipboardText(subj, items) {
+        if (!subj || !items || !items.length) return "";
+        const head = items.length > 1
+          ? `${subj.shortName} (${subj.attestation}) — билет:`
+          : `${subj.shortName} (${subj.attestation}):`;
+        const lines = items.map((it) => {
+          const tag = it.topic ? ` [${it.topic}]` : "";
+          const ans = it.answer ? ` — ${it.answer}` : "";
+          return `№ ${it.num}${tag}. ${it.text}${ans}`;
+        });
+        return `${head}\n${lines.join("\n")}`;
+      }
+
+      function initExamControls() {
+        const sel = document.getElementById("examSubjectSelect");
+        const pendingEl = document.getElementById("examPendingNote");
+        const subjects = getExamSubjects();
+        if (sel && sel.options.length === 0) {
+          subjects.forEach((s) => {
+            const opt = document.createElement("option");
+            opt.value = s.subjectId;
+            const cnt = Array.isArray(s.questions) ? s.questions.length : 0;
+            opt.textContent = `${s.shortName} — ${s.attestation} (${cnt} вопр.)`;
+            sel.appendChild(opt);
+          });
+        }
+        if (subjects.length && !subjects.some((s) => s.subjectId === state.examSubjectId)) {
+          state.examSubjectId = subjects[0].subjectId;
+        }
+        if (sel && state.examSubjectId) sel.value = state.examSubjectId;
+        if (pendingEl) {
+          const pending = Array.isArray(window.EXAM_PENDING_SUBJECTS) ? window.EXAM_PENDING_SUBJECTS : [];
+          pendingEl.textContent = pending.length
+            ? `Пока нет выгруженных списков вопросов в локальных РПД: ${pending.join(", ")}. Появятся файлы с кафедры — добавим сюда.`
+            : "";
+        }
+      }
+
+      function renderExamRandomStage() {
+        const stageEl = document.getElementById("examRandomStage");
+        const copyBtn = document.getElementById("examCopyRandomBtn");
+        if (!stageEl) return;
+        const subj = getSelectedExamSubject();
+        const items = Array.isArray(state.examRandomItems) ? state.examRandomItems : [];
+        if (!subj || !items.length) {
+          stageEl.className = "exam-random-stage empty";
+          stageEl.textContent = "Нажмите «Случайный вопрос» или «Случайный билет», чтобы проверить себя по выбранной дисциплине.";
+          if (copyBtn) copyBtn.classList.add("section-hidden");
+          return;
+        }
+        stageEl.className = "exam-random-stage";
+        stageEl.innerHTML = items.map((item, idx) => {
+          const ticketLabel = items.length > 1 ? `<span class="exam-q-tag">Вопрос ${idx + 1}</span>` : "";
+          const topicTag = item.topic ? `<span class="exam-q-tag">${escapeHtml(item.topic)}</span>` : "";
+          const ansBlock = item.answer
+            ? `<div style="margin-top:8px;">
+                 <button type="button" class="small exam-reveal-btn">👁 Показать перевод</button>
+                 <div class="exam-q-answer section-hidden"><strong>Перевод / значение:</strong> ${escapeHtml(item.answer)}</div>
+               </div>`
+            : "";
+          return `
+            <div class="exam-ticket-item">
+              <div class="exam-q-head">
+                <span class="exam-q-num">№ ${escapeHtml(item.num)}</span>
+                ${ticketLabel}
+                ${topicTag}
+              </div>
+              <div class="exam-q-text">${escapeHtml(item.text)}</div>
+              ${ansBlock}
+            </div>`;
+        }).join("");
+        if (copyBtn) {
+          copyBtn.dataset.examCopy = formatExamRandomClipboardText(subj, items);
+          copyBtn.classList.remove("section-hidden");
+        }
+      }
+
+      function drawRandomExamQuestion(mode) {
+        const drawMode = mode === "ticket" ? "ticket" : "single";
+        const subj = getSelectedExamSubject();
+        if (!subj) return [];
+
+        let drawn = [];
+        let drawKey = "";
+        if (drawMode === "ticket" && subj.ticketMode === "latin_pair") {
+          const terms = subj.questions.filter((q) => q.section === "terms");
+          const grammar = subj.questions.filter((q) => q.section === "grammar");
+          const pickFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+          let tItem = terms.length ? pickFrom(terms) : null;
+          let gItem = grammar.length ? pickFrom(grammar) : null;
+          for (let tries = 0; tries < 5 && terms.length > 1 && grammar.length > 1; tries++) {
+            const candidateKey = `${subj.subjectId}:pair:${tItem.num}:${gItem.num}`;
+            if (candidateKey !== state.examLastRandomKey) break;
+            tItem = pickFrom(terms);
+            gItem = pickFrom(grammar);
+          }
+          if (tItem) drawn.push(tItem);
+          if (gItem) drawn.push(gItem);
+          drawKey = `${subj.subjectId}:pair:${tItem ? tItem.num : 0}:${gItem ? gItem.num : 0}`;
+        } else {
+          const pool = getFilteredExamPool(subj, state.examSection);
+          if (!pool.length) {
+            state.examRandomItems = [];
+            renderExamRandomStage();
+            return [];
+          }
+          if (drawMode === "ticket") {
+            if (pool.length === 1) {
+              drawn = [pool[0]];
+              drawKey = `${subj.subjectId}:single:${pool[0].section}:${pool[0].num}`;
+            } else {
+              let firstIdx = Math.floor(Math.random() * pool.length);
+              let secondIdx = Math.floor(Math.random() * (pool.length - 1));
+              if (secondIdx >= firstIdx) secondIdx += 1;
+              if (pool.length > 2) {
+                for (let tries = 0; tries < 5; tries++) {
+                  const candidateKey = `${subj.subjectId}:ticket:${pool[firstIdx].num}:${pool[secondIdx].num}`;
+                  if (candidateKey !== state.examLastRandomKey) break;
+                  firstIdx = Math.floor(Math.random() * pool.length);
+                  secondIdx = Math.floor(Math.random() * (pool.length - 1));
+                  if (secondIdx >= firstIdx) secondIdx += 1;
+                }
+              }
+              drawn = [pool[firstIdx], pool[secondIdx]];
+              drawKey = `${subj.subjectId}:ticket:${pool[firstIdx].num}:${pool[secondIdx].num}`;
+            }
+          } else {
+            let idx = Math.floor(Math.random() * pool.length);
+            if (pool.length > 1) {
+              for (let tries = 0; tries < 8; tries++) {
+                const candidate = pool[idx];
+                const candidateKey = `${subj.subjectId}:single:${candidate.section}:${candidate.num}`;
+                if (candidateKey !== state.examLastRandomKey) break;
+                idx = (idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+              }
+            }
+            const item = pool[idx];
+            drawn = [item];
+            drawKey = `${subj.subjectId}:single:${item.section}:${item.num}`;
+          }
+        }
+
+        state.examRandomItems = drawn;
+        state.examRandomMode = drawMode;
+        state.examLastRandomKey = drawKey;
+        renderExamRandomStage();
+        trackMetrikaGoal("exam_random_question", { subject: subj.subjectId, mode: drawMode });
+        return drawn;
+      }
+
+      function renderExamQuestionsList() {
+        const listEl = document.getElementById("examQuestionsList");
+        const titleEl = document.getElementById("examListTitle");
+        const countEl = document.getElementById("examListCount");
+        const toggleAnsBtn = document.getElementById("examToggleAnswersBtn");
+        if (!listEl) return;
+
+        const subj = getSelectedExamSubject();
+        if (!subj) {
+          listEl.innerHTML = `<div class="empty-notice">Список вопросов пока не загружен.</div>`;
+          return;
+        }
+        const pool = getFilteredExamPool(subj, state.examSection);
+        const q = normalizeSearch(document.getElementById("examQuestionSearch")?.value || "");
+        const filtered = pool.filter((item) => {
+          if (!q) return true;
+          const hay = normalizeSearch(`${item.num} ${item.topic || ""} ${item.text} ${item.answer || ""}`);
+          return hay.includes(q);
+        });
+
+        const hasAnswers = (subj.questions || []).some((item) => Boolean(item.answer));
+        if (toggleAnsBtn) {
+          toggleAnsBtn.classList.toggle("section-hidden", !hasAnswers);
+          toggleAnsBtn.textContent = state.examShowListAnswers ? "🙈 Скрыть переводы" : "👁 Показать переводы";
+        }
+
+        if (titleEl) titleEl.textContent = `Полный список вопросов — ${subj.shortName}`;
+        if (countEl) countEl.textContent = `Показано ${filtered.length} из ${pool.length}`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="empty-notice">По вашему запросу вопросы не найдены.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((item) => {
+          const topicHtml = item.topic ? `<span class="exam-q-tag" style="margin-right:6px;">${escapeHtml(item.topic)}</span>` : "";
+          const ansHtml = item.answer && state.examShowListAnswers
+            ? `<div class="exam-q-row-sub">— ${escapeHtml(item.answer)}</div>`
+            : "";
+          return `
+            <div class="exam-q-row">
+              <span class="exam-q-num">№ ${escapeHtml(item.num)}</span>
+              <div class="exam-q-row-body">
+                <div>${topicHtml}${escapeHtml(item.text)}</div>
+                ${ansHtml}
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      function renderExamTab() {
+        initExamControls();
+        const subj = getSelectedExamSubject();
+        const sel = document.getElementById("examSubjectSelect");
+        const pillsEl = document.getElementById("examSectionPills");
+        const metaEl = document.getElementById("examMetaBar");
+        const ticketBtn = document.getElementById("examRandomTicketBtn");
+
+        if (!subj) {
+          if (metaEl) metaEl.innerHTML = "";
+          renderExamRandomStage();
+          renderExamQuestionsList();
+          return;
+        }
+        if (sel && sel.value !== subj.subjectId) sel.value = subj.subjectId;
+
+        const sections = Array.isArray(subj.sections) ? subj.sections : [];
+        if (sections.length > 1) {
+          if (state.examSection !== "all" && !sections.some((sec) => sec.id === state.examSection)) {
+            state.examSection = "all";
+          }
+          if (pillsEl) {
+            pillsEl.classList.remove("section-hidden");
+            const allBtn = `<button type="button" class="exam-pill${state.examSection === "all" ? " active" : ""}" data-exam-section="all">Все (${subj.questions.length})</button>`;
+            const secBtns = sections.map((sec) => {
+              const cnt = subj.questions.filter((item) => item.section === sec.id).length;
+              const act = state.examSection === sec.id ? " active" : "";
+              return `<button type="button" class="exam-pill${act}" data-exam-section="${escapeHtml(sec.id)}">${escapeHtml(sec.label)} (${cnt})</button>`;
+            }).join("");
+            pillsEl.innerHTML = allBtn + secBtns;
+          }
+        } else {
+          state.examSection = "all";
+          if (pillsEl) {
+            pillsEl.classList.add("section-hidden");
+            pillsEl.innerHTML = "";
+          }
+        }
+
+        if (metaEl) {
+          const attBadgeCls = subj.attestation === "Экзамен" ? "warn" : "info";
+          metaEl.innerHTML = `
+            <span class="badge ${attBadgeCls}">${escapeHtml(subj.attestation)}</span>
+            <span><strong>${escapeHtml(subj.name)}</strong> · ${escapeHtml(subj.teacher)}</span>
+            ${subj.formatNote ? `<span style="flex-basis:100%;">${escapeHtml(subj.formatNote)}</span>` : ""}
+          `;
+        }
+
+        if (ticketBtn) {
+          ticketBtn.textContent = subj.ticketMode === "latin_pair"
+            ? "🎫 Случайный билет (термин + грамматика)"
+            : "🎫 Случайный билет (2 вопроса)";
+        }
+
+        renderExamRandomStage();
+        renderExamQuestionsList();
+      }
+
       function rerenderAll() {
         renderProfileSummary();
         renderNextUpWidget();
@@ -3044,6 +3494,7 @@
         renderTeachersTab();
         renderCalendarTab();
         syncTitleGenFields();
+        renderExamTab();
       }
 
       function switchTab(tabName) {
@@ -3058,6 +3509,7 @@
         document.getElementById("tabTeachers").classList.toggle("section-hidden", tabName !== "teachers");
         document.getElementById("tabCalendar").classList.toggle("section-hidden", tabName !== "calendar");
         document.getElementById("tabUseful").classList.toggle("section-hidden", tabName !== "useful");
+        document.getElementById("tabExams").classList.toggle("section-hidden", tabName !== "exams");
       }
 
       // --- Event Listeners ---
@@ -3094,6 +3546,37 @@
       document.getElementById("titleSubjectSelect").addEventListener("change", () => syncTitleGenFields());
       document.getElementById("downloadDocxBtn").addEventListener("click", downloadTitlePageDocx);
       document.getElementById("allWorksStatusFilter").addEventListener("change", renderAllWorksMode);
+
+      document.getElementById("examSubjectSelect").addEventListener("change", (e) => {
+        state.examSubjectId = e.target.value;
+        state.examSection = "all";
+        state.examRandomItems = [];
+        state.examRandomMode = "";
+        state.examLastRandomKey = "";
+        const searchEl = document.getElementById("examQuestionSearch");
+        if (searchEl) searchEl.value = "";
+        renderExamTab();
+      });
+      document.getElementById("examQuestionSearch").addEventListener("input", renderExamQuestionsList);
+      document.getElementById("examRandomOneBtn").addEventListener("click", () => drawRandomExamQuestion("single"));
+      document.getElementById("examRandomTicketBtn").addEventListener("click", () => drawRandomExamQuestion("ticket"));
+      document.getElementById("examCopyRandomBtn").addEventListener("click", () => {
+        const btn = document.getElementById("examCopyRandomBtn");
+        const text = (btn && btn.dataset.examCopy) || "";
+        if (!text) return;
+        trackMetrikaGoal("copy_click", { kind: "exam_question" });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            const old = btn.textContent;
+            btn.textContent = "Скопировано ✓";
+            setTimeout(() => { btn.textContent = old; }, 1400);
+          }).catch(() => {});
+        }
+      });
+      document.getElementById("examToggleAnswersBtn").addEventListener("click", () => {
+        state.examShowListAnswers = !state.examShowListAnswers;
+        renderExamQuestionsList();
+      });
 
       document.getElementById("calResetDayBtn").addEventListener("click", () => {
         state.selectedCalDate = null;
@@ -3281,6 +3764,24 @@
           return;
         }
 
+        const examPillBtn = e.target.closest(".exam-pill[data-exam-section]");
+        if (examPillBtn) {
+          state.examSection = examPillBtn.dataset.examSection || "all";
+          state.examLastRandomKey = "";
+          renderExamTab();
+          return;
+        }
+
+        const examRevealBtn = e.target.closest(".exam-reveal-btn");
+        if (examRevealBtn) {
+          const ansEl = examRevealBtn.parentElement && examRevealBtn.parentElement.querySelector(".exam-q-answer");
+          if (ansEl) {
+            const isHidden = ansEl.classList.toggle("section-hidden");
+            examRevealBtn.textContent = isHidden ? "👁 Показать перевод" : "🙈 Скрыть перевод";
+          }
+          return;
+        }
+
         const pickBtn = e.target.closest(".pick-student-btn");
         if (pickBtn) {
           const num = Number(pickBtn.dataset.num);
@@ -3367,12 +3868,15 @@
         getNextScheduleLesson,
         setWorkStatus,
         toggleTopicBooking,
+        drawRandomExamQuestion,
+        getExamSubjects,
         pluralRu,
         toTitleCase,
         normalizeRuKey
       }; // exposed for automated verification
       initTheme();
       applyRandomExamplePlaceholders();
+      initExamControls();
       try {
         const savedProfile = localStorage.getItem(STORAGE_PROFILE);
         if (savedProfile) state.profile = JSON.parse(savedProfile);
