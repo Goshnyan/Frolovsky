@@ -1,4 +1,4 @@
-const CACHE_NAME = "frolovsky-102-v6";
+const CACHE_NAME = "frolovsky-102-v7";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

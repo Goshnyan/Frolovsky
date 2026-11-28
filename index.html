@@ -103,6 +103,7 @@
       color: var(--text);
       line-height: 1.5;
       font-variant-numeric: tabular-nums;
+      overscroll-behavior-y: none;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -122,10 +123,10 @@
     .container {
       max-width: 1060px;
       margin: 0 auto;
-      padding: 16px 16px 48px;
+      padding: calc(16px + var(--tg-content-safe-area-inset-top, 0px)) 16px calc(48px + env(safe-area-inset-bottom, 0px) + var(--tg-safe-area-inset-bottom, 0px));
     }
     @media (max-width: 600px) {
-      .container { padding: 12px 12px 40px; }
+      .container { padding: calc(12px + var(--tg-content-safe-area-inset-top, 0px)) 12px calc(40px + env(safe-area-inset-bottom, 0px) + var(--tg-safe-area-inset-bottom, 0px)); }
     }
 
     /* Header */
@@ -578,7 +579,7 @@
         border-left: none;
         border-right: none;
         border-bottom: none;
-        padding: 16px 16px 24px;
+        padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px) + var(--tg-safe-area-inset-bottom, 0px));
       }
     }
 
@@ -997,7 +998,7 @@
     .lesson-row:last-child { border-bottom: none; }
     @media (max-width: 560px) { .lesson-row { grid-template-columns: 1fr; gap: 4px; } }
     .lesson-time { font-weight: 600; color: var(--accent); }
-    .lesson-room { display: block; color: var(--text-muted); margin-top: 2px; }
+    .lesson-room { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
     .lesson-type {
       display: inline-block;
       padding: 2px 7px;
@@ -1135,7 +1136,8 @@
       margin-bottom: 6px;
     }
     .exam-q-num {
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 500;
       padding: 2px 6px;
       border-radius: var(--radius-badge);
       background: var(--surface-alt);
@@ -1813,15 +1815,97 @@
         el.textContent = text;
       }
 
+      const VALID_TABS = new Set(["subjects", "allworks", "group", "teachers", "calendar", "useful", "exams"]);
+
+      function getTgWebApp() {
+        return (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      }
+
+      function tgHaptic(kind) {
+        const tg = getTgWebApp();
+        const hf = tg && tg.HapticFeedback;
+        if (!hf) return;
+        try {
+          if (kind === "select" && typeof hf.selectionChanged === "function") hf.selectionChanged();
+          else if (kind === "ok" && typeof hf.notificationOccurred === "function") hf.notificationOccurred("success");
+          else if (kind === "err" && typeof hf.notificationOccurred === "function") hf.notificationOccurred("error");
+          else if (typeof hf.impactOccurred === "function") hf.impactOccurred("light");
+        } catch (_) {}
+      }
+
+      function syncTgBackButton() {
+        const tg = getTgWebApp();
+        const bb = tg && tg.BackButton;
+        if (!bb) return;
+        try {
+          const modal = document.getElementById("profileModal");
+          const modalOpen = modal && !modal.classList.contains("section-hidden");
+          const needBack = Boolean(modalOpen || state.activeTab !== "subjects");
+          if (needBack && typeof bb.show === "function") bb.show();
+          else if (!needBack && typeof bb.hide === "function") bb.hide();
+        } catch (_) {}
+      }
+
+      function resolveInitialTab(paramOverride) {
+        let raw = typeof paramOverride === "string" ? paramOverride : "";
+        if (!raw) {
+          const tg = getTgWebApp();
+          if (tg && tg.initDataUnsafe && typeof tg.initDataUnsafe.start_param === "string") {
+            raw = tg.initDataUnsafe.start_param;
+          }
+        }
+        if (!raw) {
+          try {
+            const sp = new URLSearchParams(window.location.search || "");
+            raw = sp.get("tab") || sp.get("startapp") || "";
+          } catch (_) {}
+        }
+        const clean = String(raw || "").trim().toLowerCase();
+        return VALID_TABS.has(clean) ? clean : "";
+      }
+
+      function prefillProfileFromTelegram() {
+        if (state.profile) return;
+        const tg = getTgWebApp();
+        const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (!user) return;
+        const lnEl = document.getElementById("inputLastName");
+        const fnEl = document.getElementById("inputFirstName");
+        if (!lnEl || !fnEl || lnEl.value.trim() || fnEl.value.trim()) return;
+        const tgLast = toTitleCase(user.last_name || "");
+        const tgFirst = toTitleCase(user.first_name || "");
+        const hasRu = (s) => /^[А-ЯЁа-яё\-]+$/.test(s);
+        if (hasRu(tgLast)) lnEl.value = tgLast;
+        if (hasRu(tgFirst)) fnEl.value = tgFirst;
+        if (lnEl.value) tryAutoMatchGroupNum();
+      }
       // --- Theme ---
       function initTheme() {
-        const tg = window.Telegram && window.Telegram.WebApp;
+        const tg = getTgWebApp();
         if (tg) {
-          try { tg.ready(); tg.expand(); } catch (_) {}
+          try {
+            if (typeof tg.ready === "function") tg.ready();
+            if (typeof tg.expand === "function") tg.expand();
+            if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes();
+            if (tg.BackButton && typeof tg.BackButton.onClick === "function") {
+              tg.BackButton.onClick(() => {
+                const modal = document.getElementById("profileModal");
+                if (modal && !modal.classList.contains("section-hidden")) {
+                  closeProfileModal();
+                } else if (state.activeTab !== "subjects") {
+                  switchTab("subjects");
+                }
+              });
+            }
+            if (tg.initData || (tg.platform && tg.platform !== "unknown")) {
+              trackMetrikaGoal("tg_miniapp_open");
+            }
+          } catch (_) {}
         }
         const saved = localStorage.getItem(STORAGE_THEME);
         const theme = saved === "light" ? "light" : "dark";
         applyTheme(theme, false);
+        syncTgBackButton();
       }
 
       function applyTheme(theme, persist = true) {
@@ -1836,6 +1920,15 @@
           btn.setAttribute("aria-label", btn.title);
         }
         if (persist) localStorage.setItem(STORAGE_THEME, resolved);
+        const tg = getTgWebApp();
+        if (tg) {
+          const bgHex = resolved === "dark" ? "#111110" : "#F3F2ED";
+          try {
+            if (typeof tg.setHeaderColor === "function") tg.setHeaderColor(bgHex);
+            if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor(bgHex);
+            if (typeof tg.setBottomBarColor === "function") tg.setBottomBarColor(bgHex);
+          } catch (_) {}
+        }
       }
 
       // --- Modal ---
@@ -1848,6 +1941,7 @@
         if (target && typeof target.focus === "function") {
           setTimeout(() => target.focus(), 40);
         }
+        syncTgBackButton();
       }
 
       function closeProfileModal() {
@@ -1855,6 +1949,7 @@
         if (!modal) return;
         modal.classList.add("section-hidden");
         document.body.style.overflow = "";
+        syncTgBackButton();
       }
 
       // --- Calculation Engine ---
@@ -2618,9 +2713,9 @@
               <div class="hp-info">
                 <span class="hp-name">${escapeHtml(p.lastName)} ${escapeHtml(p.firstName)}</span>
                 <span class="hp-dot">·</span>
-                <span class="mono">№ ${escapeHtml(p.recordBook)}</span>
+                <span>№&nbsp;<span class="mono">${escapeHtml(p.recordBook)}</span></span>
                 <span class="hp-dot">·</span>
-                <span class="mono">Список ${escapeHtml(p.groupNumber)}</span>
+                <span>Список <span class="mono">${escapeHtml(p.groupNumber)}</span></span>
               </div>
               <div class="hp-div"></div>
               <button type="button" id="openProfileModalBtn" class="hp-btn">Изменить</button>
@@ -2798,7 +2893,7 @@
               <div class="lesson-row">
                 <div>
                   <div class="lesson-time mono">${escapeHtml(r.time)}</div>
-                  <span class="lesson-room mono">Пара № ${r.pair} · Ауд. ${escapeHtml(r.room)}</span>
+                  <span class="lesson-room">Пара №&nbsp;<span class="mono">${r.pair}</span> · Ауд.&nbsp;<span class="mono">${escapeHtml(r.room)}</span></span>
                 </div>
                 <div>
                   <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
@@ -2889,6 +2984,7 @@
         const valid = WORK_STATUS_OPTIONS.some((x) => x.id === status);
         state.workStatus[workId] = valid ? status : "not_started";
         localStorage.setItem(STORAGE_WORK_STATUS, JSON.stringify(state.workStatus));
+        tgHaptic("select");
         trackMetrikaGoal("work_status_change", { work_id: workId, status: state.workStatus[workId] });
         renderNextUpWidget();
         renderSubjectsMode();
@@ -2958,6 +3054,7 @@
               const resp = await fetch(endpoint, { method: "DELETE", headers: supabaseHeaders(cfg) });
               if (!resp.ok) throw new Error("HTTP " + resp.status);
               await syncBookingsFromSupabase();
+              tgHaptic("select");
               return;
             } catch (_) {
               return;
@@ -2967,6 +3064,7 @@
           localStorage.setItem(STORAGE_LIVE_BOOKINGS, JSON.stringify(state.liveBookings));
           renderSubjectsMode();
           renderAllWorksMode();
+          tgHaptic("select");
           return;
         }
 
@@ -2991,6 +3089,7 @@
             });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             await syncBookingsFromSupabase();
+            tgHaptic("select");
             return;
           } catch (_) {
             return;
@@ -3007,6 +3106,7 @@
         localStorage.setItem(STORAGE_LIVE_BOOKINGS, JSON.stringify(state.liveBookings));
         renderSubjectsMode();
         renderAllWorksMode();
+        tgHaptic("select");
       }
 
       function getNextScheduleLesson(nowDate) {
@@ -3588,7 +3688,7 @@
           return `
             <div class="exam-ticket-item">
               <div class="exam-q-head">
-                <span class="exam-q-num mono">№ ${escapeHtml(item.num)}</span>
+                <span class="exam-q-num">№&nbsp;<span class="mono">${escapeHtml(item.num)}</span></span>
                 ${ticketLabel}
                 ${topicTag}
               </div>
@@ -3671,6 +3771,7 @@
         state.examRandomMode = drawMode;
         state.examLastRandomKey = drawKey;
         renderExamRandomStage();
+        tgHaptic("light");
         trackMetrikaGoal("exam_random_question", { subject: subj.subjectId, mode: drawMode });
         return drawn;
       }
@@ -3718,7 +3819,7 @@
             : "";
           return `
             <div class="exam-q-row">
-              <span class="exam-q-num mono">№ ${escapeHtml(item.num)}</span>
+              <span class="exam-q-num">№&nbsp;<span class="mono">${escapeHtml(item.num)}</span></span>
               <div class="exam-q-row-body">
                 <div>${topicHtml}${escapeHtml(item.text)}</div>
                 ${ansHtml}
@@ -3809,6 +3910,8 @@
         document.getElementById("tabCalendar").classList.toggle("section-hidden", tabName !== "calendar");
         document.getElementById("tabUseful").classList.toggle("section-hidden", tabName !== "useful");
         document.getElementById("tabExams").classList.toggle("section-hidden", tabName !== "exams");
+        syncTgBackButton();
+        tgHaptic("select");
         trackMetrikaGoal("tab_" + tabName);
       }
 
@@ -3921,18 +4024,22 @@
 
         if (!lastName || !/^[А-ЯЁа-яё\-]+$/.test(lastName)) {
           showMsg(msgEl, "Укажите корректную фамилию русскими буквами (без лишних символов).", "err");
+          tgHaptic("err");
           return;
         }
         if (!firstName || !/^[А-ЯЁа-яё\-]+$/.test(firstName)) {
           showMsg(msgEl, "Укажите корректное имя русскими буквами.", "err");
+          tgHaptic("err");
           return;
         }
         if (!/^\d+$/.test(recordBook)) {
           showMsg(msgEl, "Номер зачётной книжки должен содержать только цифры (например: 105).", "err");
+          tgHaptic("err");
           return;
         }
         if (!/^\d+$/.test(groupNumRaw) || Number(groupNumRaw) < 1 || Number(groupNumRaw) > 99) {
           showMsg(msgEl, "Укажите корректный номер по списку группы (целое число от 1 до 99).", "err");
+          tgHaptic("err");
           return;
         }
 
@@ -3949,6 +4056,7 @@
         showMsg(msgEl, "", "");
         closeProfileModal();
         rerenderAll();
+        tgHaptic("ok");
         if (document.activeElement && typeof document.activeElement.blur === "function") {
           document.activeElement.blur();
         }
@@ -4160,6 +4268,7 @@
         getExamSubjects,
         openProfileModal,
         closeProfileModal,
+        resolveInitialTab,
         pluralRu,
         toTitleCase,
         normalizeRuKey
@@ -4178,9 +4287,16 @@
       loadLocalGroupList();
       loadLocalBookings();
       fillProfileInputs(state.profile);
+      prefillProfileFromTelegram();
       syncGroupFromSupabase();
       syncBookingsFromSupabase();
       rerenderAll();
+      const initialTab = resolveInitialTab();
+      if (initialTab && initialTab !== "subjects") {
+        switchTab(initialTab);
+      } else {
+        syncTgBackButton();
+      }
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
