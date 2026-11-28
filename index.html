@@ -1029,8 +1029,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Календарь сессии: 01.12 – 29.12.2026</h2>
-            <div class="work-sub">Все 86 пар группы 102 по официальному расписанию. Даты экзаменов и зачётов после 29.12 уточняйте в деканате или у старосты.</div>
+            <h2 class="card-title">Календарь сессии: 30.11 – 29.12.2026</h2>
+            <div class="work-sub">Все 90 пар группы 102 по официальному расписанию. Даты экзаменов и зачётов после 29.12 уточняйте в деканате или у старосты.</div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <button type="button" id="calResetDayBtn" class="small">Показать все дни</button>
@@ -2129,7 +2129,7 @@
                 <div class="work-details" style="margin-top:8px;">
                   <div><strong>Аттестация:</strong> ${escapeHtml(subj.attestation)}</div>
                   ${contact ? `<div><strong>Сдача / контакты:</strong> ${escapeHtml(contact)}</div>` : ""}
-                  <div><strong>Пар в декабре:</strong> ${pairs.length}${first ? ` (ближайшая: ${escapeHtml(first.date)} ${escapeHtml(first.startTime)}, ауд. ${escapeHtml(first.room)}, ${escapeHtml(first.type)})` : ""}</div>
+                  <div><strong>Пар в сессии:</strong> ${pairs.length}${first ? ` (ближайшая: ${escapeHtml(first.date)} ${escapeHtml(first.startTime)}, ауд. ${escapeHtml(first.room)}, ${escapeHtml(first.type)})` : ""}</div>
                 </div>
               </div>
               <div class="teacher-actions">
@@ -2166,28 +2166,29 @@
           byDateAll.get(item.isoDate).push(item);
         });
 
-        // Build December 2026 calendar grid (Mon..Sun; 2026-12-01 is Tuesday -> 1 leading empty slot)
+        // Build session calendar grid (Mon..Sun; starts Mon 30.11.2026 before Tue 01.12.2026)
         const dows = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
         let gridHtml = dows.map((d) => `<div class="cal-head">${d}</div>`).join("");
-        const firstDow = new Date(2026, 11, 1).getDay();
-        const leadingEmpty = (firstDow + 6) % 7;
-        for (let i = 0; i < leadingEmpty; i++) {
-          gridHtml += `<div class="cal-empty"></div>`;
-        }
+        const calCells = [{
+          iso: "2026-11-30",
+          labelHtml: `30 <small style="font-weight:500;font-size:0.68em;opacity:0.85;">ноя</small>`
+        }];
         for (let day = 1; day <= 31; day++) {
           const dd = String(day).padStart(2, "0");
-          const iso = `2026-12-${dd}`;
-          const dayItems = byDateAll.get(iso) || [];
+          calCells.push({ iso: `2026-12-${dd}`, labelHtml: String(day) });
+        }
+        calCells.forEach((cell) => {
+          const dayItems = byDateAll.get(cell.iso) || [];
           const hasCls = dayItems.length > 0;
           const hasCons = dayItems.some((x) => x.type === "Консультация");
-          const isSel = state.selectedCalDate === iso;
+          const isSel = state.selectedCalDate === cell.iso;
           const cls = `cal-day${hasCls ? " has-classes" : ""}${hasCons ? " has-consult" : ""}${isSel ? " selected" : ""}`;
           gridHtml += `
-            <button type="button" class="${cls}" data-date="${iso}" ${hasCls ? "" : "disabled"}>
-              <span class="cal-num">${day}</span>
+            <button type="button" class="${cls}" data-date="${cell.iso}" ${hasCls ? "" : "disabled"}>
+              <span class="cal-num">${cell.labelHtml}</span>
               ${hasCls ? `<span class="cal-badge">${dayItems.length} ${pluralRu(dayItems.length, "пара", "пары", "пар")}</span>` : `<span style="font-size:0.68rem;opacity:0.45;">—</span>`}
             </button>`;
-        }
+        });
         gridEl.innerHTML = gridHtml;
 
         const subjFilter = subjSelect.value;
@@ -2274,7 +2275,7 @@
           "VERSION:2.0",
           "PRODID:-//RGUP//Group 102 Session Schedule//RU",
           "CALSCALE:GREGORIAN",
-          "X-WR-CALNAME:СКФ РГУП Группа 102 — Сессия декабрь 2026"
+          "X-WR-CALNAME:СКФ РГУП Группа 102 — Сессия 30.11–29.12.2026"
         ];
         list.forEach((it, idx) => {
           const ymd = String(it.isoDate).replace(/-/g, "");
@@ -2519,7 +2520,7 @@
             <div class="dash-card">
               <div>
                 <div class="dash-label">${escapeHtml(nextInfo.label)}</div>
-                <div class="dash-main">Все 86 пар по графику 01.12–29.12 прошли</div>
+                <div class="dash-main">Все 90 пар по графику 30.11–29.12 прошли</div>
                 <div class="dash-sub" style="margin-top:4px;">Даты экзаменов и зачётов после 29.12.2026 уточняйте в деканате или у старосты группы.</div>
               </div>
             </div>`;

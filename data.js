@@ -2844,7 +2844,7 @@ window.SUBJECTS_DATA = [
                                        ]
                       }
                   ],
-        "firstPair":  "Лекции: 01.12, 05.12; 1-й семинар: 11.12 (+16, 21.12)"
+        "firstPair":  "Лекции: 30.11, 01.12, 05.12; 1-й семинар: 11.12 (+16, 21.12)"
     },
     {
         "id":  "ethics",
@@ -2861,6 +2861,70 @@ window.SUBJECTS_DATA = [
 ];
 
 window.SCHEDULE_DATA = [
+    {
+        "week":  14,
+        "dow":  "Понедельник",
+        "date":  "30.11.2026",
+        "isoDate":  "2026-11-30",
+        "pair":  2,
+        "time":  "13:20–14:40",
+        "startTime":  "13:20",
+        "endTime":  "14:40",
+        "subjectId":  "bzd",
+        "subjectName":  "Безопасность жизнедеятельности (БЖД)",
+        "type":  "Лекция",
+        "teacher":  "Бирюков Сергей Алексеевич",
+        "room":  "806",
+        "isStream":  true
+    },
+    {
+        "week":  14,
+        "dow":  "Понедельник",
+        "date":  "30.11.2026",
+        "isoDate":  "2026-11-30",
+        "pair":  1,
+        "time":  "15:20–16:40",
+        "startTime":  "15:20",
+        "endTime":  "16:40",
+        "subjectId":  "history_rf",
+        "subjectName":  "История России",
+        "type":  "Лекция",
+        "teacher":  "Бочко Владимир Юрьевич",
+        "room":  "417",
+        "isStream":  true
+    },
+    {
+        "week":  14,
+        "dow":  "Понедельник",
+        "date":  "30.11.2026",
+        "isoDate":  "2026-11-30",
+        "pair":  3,
+        "time":  "17:00–18:20",
+        "startTime":  "17:00",
+        "endTime":  "18:20",
+        "subjectId":  "org",
+        "subjectName":  "Основы российской государственности (ОРГ)",
+        "type":  "Лекция",
+        "teacher":  "Мартыненко Борис Константинович",
+        "room":  "417",
+        "isStream":  true
+    },
+    {
+        "week":  14,
+        "dow":  "Понедельник",
+        "date":  "30.11.2026",
+        "isoDate":  "2026-11-30",
+        "pair":  4,
+        "time":  "18:30–19:50",
+        "startTime":  "18:30",
+        "endTime":  "19:50",
+        "subjectId":  "tgp",
+        "subjectName":  "Теория государства и права (ТГП)",
+        "type":  "Лекция",
+        "teacher":  "Савченко Марина Станиславовна",
+        "room":  "417",
+        "isStream":  true
+    },
     {
         "week":  14,
         "dow":  "Вторник",

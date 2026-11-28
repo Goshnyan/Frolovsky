@@ -126,7 +126,7 @@ async def cmd_next(message: Message) -> None:
             status = "Сейчас идёт пара" if start_dt <= now else "Ближайшая пара"
             await message.answer(format_day_schedule([it], status), parse_mode="HTML")
             return
-    await message.answer("Все занятия декабрьской сессии (01.12–29.12.2026) завершены. Даты экзаменов после 29.12 уточняйте в деканате.")
+    await message.answer("Все занятия декабрьской сессии (30.11–29.12.2026) завершены. Даты экзаменов после 29.12 уточняйте в деканате.")
 
 
 @dp.message(Command("notify_on"))

@@ -1,4 +1,4 @@
-const CACHE_NAME = "frolovsky-102-v1";
+const CACHE_NAME = "frolovsky-102-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -36,15 +36,14 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((resp) => {
+    fetch(req)
+      .then((resp) => {
         if (resp && resp.status === 200) {
           const copy = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
         return resp;
-      });
-    })
+      })
+      .catch(() => caches.match(req))
   );
 });
