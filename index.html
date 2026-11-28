@@ -2,9 +2,9 @@
 <html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Frolovsky — справочник 102 группы | СКФ РГУП</title>
-  <meta name="theme-color" content="#141416" />
+  <meta name="theme-color" content="#111110" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -25,99 +25,119 @@
     });
   </script>
   <!-- /Yandex.Metrika counter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root, [data-theme="dark"] {
-      --bg: #111113;
-      --surface: #1a1a1d;
-      --surface-alt: #232327;
-      --border: #323238;
-      --text: #f2f2f4;
-      --text-muted: #9e9ea7;
-      --primary: #e4e4e7;
-      --primary-hover: #ffffff;
-      --primary-contrast: #141416;
-      --primary-soft: rgba(228, 228, 231, 0.11);
-      --primary-shadow: rgba(0, 0, 0, 0.36);
-      --accent-gold: #e8be5a;
-      --accent-gold-soft: rgba(232, 190, 90, 0.12);
-      --ok-bg: rgba(24, 169, 87, 0.16);
-      --ok-text: #6ee79c;
-      --ok-border: rgba(110, 231, 156, 0.32);
-      --warn-bg: rgba(245, 166, 35, 0.16);
-      --warn-text: #ffd074;
-      --warn-border: rgba(255, 208, 116, 0.32);
-      --info-bg: rgba(228, 228, 231, 0.08);
-      --info-text: #d4d4d8;
-      --info-border: #3f3f46;
-      --err-bg: rgba(235, 87, 87, 0.16);
-      --err-text: #ff9a9a;
-      --err-border: rgba(255, 154, 154, 0.32);
-      --shadow: 0 2px 6px rgba(0, 0, 0, 0.42), 0 10px 26px rgba(0, 0, 0, 0.34);
-      --radius: 16px;
+      --bg: #111110;
+      --surface: #181816;
+      --surface-alt: #21211E;
+      --surface-hover: #282824;
+      --text: #ECEBE6;
+      --text-muted: #9E9D96;
+      --text-subtle: #8A8880;
+      --accent: #D4A359;
+      --accent-hover: #DFB16B;
+      --accent-contrast: #111110;
+      --accent-soft: rgba(212, 163, 89, 0.12);
+      --accent-border: rgba(212, 163, 89, 0.28);
+      --border: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --ok-bg: rgba(74, 175, 114, 0.12);
+      --ok-text: #7ED4A2;
+      --ok-border: rgba(126, 212, 162, 0.26);
+      --warn-bg: rgba(212, 163, 89, 0.12);
+      --warn-text: #E2B873;
+      --warn-border: rgba(212, 163, 89, 0.28);
+      --info-bg: rgba(255, 255, 255, 0.04);
+      --info-text: #C8C7C0;
+      --info-border: rgba(255, 255, 255, 0.10);
+      --err-bg: rgba(214, 92, 92, 0.13);
+      --err-text: #E79494;
+      --err-border: rgba(231, 148, 148, 0.28);
+      --radius-badge: 2px;
+      --radius-control: 4px;
+      --radius-card: 6px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 150ms;
     }
 
     [data-theme="light"] {
-      --bg: #f2f2f3;
-      --surface: #ffffff;
-      --surface-alt: #f7f7f8;
-      --border: #dfdfe3;
-      --text: #18181b;
-      --text-muted: #64646c;
-      --primary: #27272a;
-      --primary-hover: #18181b;
-      --primary-contrast: #ffffff;
-      --primary-soft: rgba(39, 39, 42, 0.08);
-      --primary-shadow: rgba(24, 24, 27, 0.22);
-      --accent-gold: #b5861e;
-      --accent-gold-soft: rgba(181, 134, 30, 0.11);
-      --ok-bg: #e7f6ed;
-      --ok-text: #126b37;
-      --ok-border: #b6e3c7;
-      --warn-bg: #fff6e0;
-      --warn-text: #8c5a00;
-      --warn-border: #f3d796;
-      --info-bg: #ececef;
-      --info-text: #2e2e33;
-      --info-border: #d4d4d8;
-      --err-bg: #fdecec;
-      --err-text: #a51d24;
-      --err-border: #f5bcbc;
-      --shadow: 0 1px 2px rgba(24, 24, 27, 0.05), 0 6px 20px rgba(24, 24, 27, 0.05);
-      --radius: 16px;
+      --bg: #F3F2ED;
+      --surface: #FFFFFF;
+      --surface-alt: #EBE9E2;
+      --surface-hover: #E2DFD6;
+      --text: #1B1B18;
+      --text-muted: #62615B;
+      --text-subtle: #6E6D66;
+      --accent: #A97932;
+      --accent-hover: #926625;
+      --accent-contrast: #FAF9F6;
+      --accent-soft: rgba(169, 121, 50, 0.11);
+      --accent-border: rgba(169, 121, 50, 0.30);
+      --border: rgba(24, 24, 22, 0.09);
+      --border-strong: rgba(24, 24, 22, 0.18);
+      --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --ok-bg: #E7F4EC;
+      --ok-text: #17663A;
+      --ok-border: #B6DEC6;
+      --warn-bg: #FBF3E4;
+      --warn-text: #845916;
+      --warn-border: #E8CFA2;
+      --info-bg: #EFECE5;
+      --info-text: #3F3E39;
+      --info-border: rgba(24, 24, 22, 0.12);
+      --err-bg: #FBEAEA;
+      --err-text: #9C2B2B;
+      --err-border: #EBBBBB;
     }
 
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background:
-        radial-gradient(880px 360px at 12% -6%, var(--primary-soft), transparent 65%),
-        radial-gradient(760px 320px at 90% -8%, var(--accent-gold-soft), transparent 60%),
-        var(--bg);
-      background-attachment: fixed;
+      font-family: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lucide {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 14px 12px 48px;
+      padding: 16px 16px 48px;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 12px 12px 40px; }
     }
 
+    /* Header */
     header.topbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--card-inset);
+      border-radius: var(--radius-card);
+      padding: 12px 16px;
       margin-bottom: 12px;
     }
 
@@ -126,152 +146,327 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
+      margin-right: auto;
     }
     .brand-mark {
       position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-control);
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 1.24rem;
+      font-weight: 600;
+      font-size: 1.05rem;
       letter-spacing: -0.04em;
-      color: #f4f4f5;
-      background: linear-gradient(135deg, #2d2d33 0%, #1c1c20 100%);
-      border: 1px solid #3f3f46;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
-    }
-    [data-theme="light"] .brand-mark {
-      color: #fff;
-      border-color: transparent;
-      background: linear-gradient(135deg, #2e2e33 0%, #18181b 100%);
-      box-shadow: 0 4px 12px rgba(24, 24, 27, 0.22);
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--card-inset);
     }
     .brand-mark::after {
       content: "";
       position: absolute;
-      right: 5px;
-      bottom: 5px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-gold);
+      right: 4px;
+      bottom: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 0;
+      background: var(--accent);
     }
-    .brand {
-      min-width: 0;
-      overflow-wrap: break-word;
-    }
-    .brand-accent {
-      color: var(--accent-gold);
-    }
-    .brand-uni {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #a1a1aa;
-      letter-spacing: 0.03em;
-      margin-top: 3px;
-    }
-    [data-theme="light"] .brand-uni {
-      color: #4b4b52;
-    }
-    .brand-uni-sub {
-      font-weight: 500;
-      opacity: 0.82;
-    }
+    .brand { min-width: 0; }
     .brand h1 {
       margin: 0;
-      font-size: 1.18rem;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      line-height: 1.22;
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
     }
-
-    .topbar-actions {
+    .brand-accent { color: var(--accent); }
+    .brand-uni {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .pill {
-      display: inline-flex;
+    .topbar-profile {
+      display: flex;
       align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-control);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      min-width: 0;
+      font-size: 0.84rem;
+    }
+    .hp-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
-      font-size: 0.78rem;
+      min-width: 0;
+      color: var(--text-muted);
+    }
+    .hp-name {
       font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+    .hp-dot { color: var(--text-subtle); }
+    .hp-div {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+    .hp-empty { color: var(--text-muted); font-size: 0.82rem; }
+    .hp-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      min-height: 28px;
+      border-radius: var(--radius-control);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hp-btn:hover {
+      background: var(--accent-soft);
+      border-color: transparent;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: var(--radius-control);
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text-muted);
-    }
-    .pill.live {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border-color: var(--ok-border);
-    }
-
-    button, .btn {
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 9px 14px;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.05s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    @media (max-width: 760px) {
+      header.topbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        padding: 12px;
+      }
+      .brand-wrap { grid-column: 1; grid-row: 1; margin-right: 0; }
+      #themeToggle { grid-column: 2; grid-row: 1; justify-self: end; }
+      .topbar-profile {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: space-between;
+        padding: 6px 10px;
+      }
+      .hp-name { max-width: 170px; }
+      .hp-btn { min-height: 34px; padding: 6px 8px; }
+    }
+
+    /* Navigation Bar (desktop single row, mobile multi-row wrap) */
+    .nav-shell {
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      scroll-margin-top: 8px;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 7px;
+      margin-bottom: -1px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: transparent;
+      border-bottom-color: var(--border-strong);
+      background: transparent;
+    }
+    .tab-btn:active { transform: none; }
+    .tab-btn.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+      background: transparent;
+    }
+    .tab-btn.active .lucide {
+      color: var(--accent);
+    }
+    .tab-count {
+      color: var(--text-subtle);
+    }
+    .tab-btn.active .tab-count {
+      color: var(--text-muted);
+    }
+
+    .nav-download-link {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      border-left: 1px solid var(--border);
+      border-radius: 0;
+      color: var(--text-muted);
+      padding: 8px 8px 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .nav-download-link:hover {
+      color: var(--accent);
+      background: var(--surface-alt);
+      border-color: transparent;
+      border-left-color: var(--border);
+    }
+    @media (max-width: 900px) {
+      .tabs {
+        gap: 4px;
+        padding-bottom: 8px;
+      }
+      .tab-btn {
+        padding: 6px 7px;
+        margin-bottom: 0;
+        font-size: 12.5px;
+        gap: 5px;
+      }
+      .nav-download-link {
+        margin-left: 0;
+        border-left: none;
+        border-radius: var(--radius-control);
+        padding: 6px 7px;
+        font-size: 12.5px;
+        gap: 5px;
+      }
+      .nav-download-link:hover { border-left-color: transparent; }
+    }
+
+    /* Buttons & Inputs */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
     button:active { transform: scale(0.98); }
-    button:hover { border-color: var(--primary); }
-    button.primary {
-      background: var(--primary);
-      color: var(--primary-contrast);
-      border-color: var(--primary);
+    button:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
     }
-    button.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
-    button.small { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
-    button.ghost { background: transparent; }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    button.primary:hover {
+      background: var(--accent-hover);
+      border-color: transparent;
+    }
+    button.small {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-control);
+      min-height: 32px;
+      gap: 6px;
+    }
+    button.ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+    button.ghost:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    button:focus-visible, .btn:focus-visible, .tab-btn:focus-visible, .cal-day.has-classes:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      box-shadow: var(--card-inset);
+      border-radius: var(--radius-card);
       padding: 16px;
-      box-shadow: var(--shadow);
       margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 12px; }
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-bottom: 12px;
     }
-
     .card-title {
       margin: 0;
-      font-size: 1.02rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .profile-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
-    @media (max-width: 760px) {
-      .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 440px) {
+    @media (max-width: 480px) {
       .profile-grid { grid-template-columns: 1fr; }
     }
 
@@ -280,24 +475,33 @@
       flex-direction: column;
       gap: 4px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text-muted);
     }
 
     input[type="text"], input[type="number"], input[type="search"], select {
       width: 100%;
       font-family: inherit;
-      font-size: 0.94rem;
-      padding: 9px 11px;
-      border-radius: 10px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: var(--radius-control);
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
       outline: none;
+      transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
     }
     input:focus, select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    input::placeholder { color: var(--text-subtle); }
+    @media (max-width: 640px) {
+      input[type="text"], input[type="number"], input[type="search"], select {
+        font-size: 16px;
+        min-height: 42px;
+      }
     }
 
     .profile-actions {
@@ -305,268 +509,189 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 16px;
     }
 
     .form-msg {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: var(--radius-control);
       margin-top: 10px;
       display: none;
+      border-left: 2px solid transparent;
     }
     .form-msg.show { display: block; }
-    .form-msg.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-border); }
-    .form-msg.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
-    .form-msg.info { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
+    .form-msg.err { background: var(--err-bg); color: var(--err-text); border-left-color: var(--err-text); }
+    .form-msg.ok { background: var(--ok-bg); color: var(--ok-text); border-left-color: var(--ok-text); }
+    .form-msg.info { background: var(--info-bg); color: var(--info-text); border-left-color: var(--border-strong); }
 
-    .profile-summary {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      border: 1px solid var(--info-border);
-      font-size: 0.86rem;
+    /* Modal Dialog / Mobile Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 10, 9, 0.72);
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
       align-items: center;
-      font-variant-numeric: tabular-nums;
+      justify-content: center;
+      padding: 16px;
     }
-    .profile-summary strong { color: var(--primary); }
-
-    .nuances-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-    .nuance-item {
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 0.82rem;
-      line-height: 1.42;
-      border: 1px solid var(--border);
+    .modal-panel {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--card-inset), 0 24px 48px rgba(0, 0, 0, 0.55);
+      border-radius: var(--radius-card);
+      padding: 20px;
     }
-    .nuance-item.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
-    .nuance-item.info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
-    .nuances-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-muted);
-      margin-top: 8px;
-    }
-
-    .quick-bar {
+    .modal-head {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
       margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
-    .quick-btn {
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.04rem;
       font-weight: 600;
-      background: var(--surface);
-      border: 1px solid var(--border);
       color: var(--text);
-      box-shadow: var(--shadow);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
     }
-    .quick-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-      transform: translateY(-1px);
+    .modal-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    @media (max-width: 600px) {
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-panel {
+        max-width: 100%;
+        border-radius: 6px 6px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 16px 16px 24px;
+      }
     }
 
-    .cal-grid {
+    /* Dashboard */
+    .dashboard-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 5px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 700px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-inset);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dash-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-subtle);
+    }
+    .dash-figure {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.15;
       font-variant-numeric: tabular-nums;
-    }
-    .cal-head {
-      text-align: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding: 4px 0;
-    }
-    .cal-day {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 4px;
-      min-width: 0;
-      min-height: 52px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      cursor: default;
-    }
-    .cal-empty { border: 1px solid transparent; }
-    .cal-day.has-classes {
-      background: var(--surface);
       color: var(--text);
-      border-color: var(--info-border);
-      cursor: pointer;
+      margin-top: 2px;
     }
-    .cal-day.has-classes:hover { border-color: var(--primary); }
-    .cal-day.has-consult { background: var(--warn-bg); border-color: var(--warn-border); }
-    .cal-day.selected {
-      background: var(--primary);
-      color: var(--primary-contrast);
-      border-color: var(--primary);
+    .dash-figure-pct {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: 8px;
     }
-    .cal-day.selected .cal-badge { background: rgba(128, 128, 136, 0.24); color: var(--primary-contrast); }
-    .cal-num { font-weight: 700; line-height: 1.1; }
-    .cal-badge {
-      font-size: 0.68rem;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      white-space: nowrap;
+    .dash-main {
+      font-weight: 600;
+      font-size: 0.94rem;
+      line-height: 1.35;
+      color: var(--text);
     }
-
-    .day-group {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      margin-bottom: 10px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+    .dash-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
-    .day-group-head {
-      padding: 9px 14px;
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.92rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .lesson-row {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 118px 1fr;
-      gap: 10px;
-      align-items: start;
-    }
-    .lesson-row:last-child { border-bottom: none; }
-    @media (max-width: 560px) { .lesson-row { grid-template-columns: 1fr; gap: 4px; } }
-    .lesson-time { font-size: 0.84rem; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
-    .lesson-room { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
-    .lesson-type {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .lesson-type.lec { background: var(--info-bg); color: var(--info-text); }
-    .lesson-type.sem { background: var(--ok-bg); color: var(--ok-text); }
-    .lesson-type.cons { background: var(--warn-bg); color: var(--warn-text); }
-
-    .teacher-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 10px;
-    }
-    .teacher-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: var(--shadow);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .teacher-card:hover {
-      transform: translateY(-1px);
-      border-color: var(--primary);
-    }
-    .teacher-name { font-weight: 700; font-size: 0.98rem; }
-    .teacher-deg { font-size: 0.8rem; color: var(--text-muted); }
-    .teacher-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
     .progress-bar-wrap {
-      height: 8px;
-      border-radius: 999px;
+      height: 4px;
+      border-radius: var(--radius-badge);
       background: var(--surface-alt);
-      border: 1px solid var(--border);
       overflow: hidden;
-      margin: 8px 0 12px;
+      margin: 8px 0;
     }
     .progress-bar-fill {
+      width: 100%;
       height: 100%;
-      background: var(--primary);
-      width: 0%;
-      transition: width 0.2s ease;
-    }
-    .gost-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      white-space: pre-wrap;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      border-radius: var(--radius-badge);
+      transition: transform 200ms var(--ease);
     }
 
-    .tabs {
+    /* Nuances & Notices (flat, non-carded) */
+    .nuances-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px;
-      border-radius: var(--radius);
+      flex-direction: column;
+      gap: 8px;
       margin-bottom: 12px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 10px;
     }
-    .tab-btn {
-      flex: 1 1 auto;
-      white-space: nowrap;
-      border: none;
+    .work-block .nuances-list { margin: 8px 0 0; }
+    .nuance-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 0;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      border-left: 2px solid var(--border);
       background: transparent;
       color: var(--text-muted);
-      padding: 8px 11px;
-      border-radius: 10px;
-      font-size: 0.86rem;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: var(--primary-contrast);
-      box-shadow: 0 2px 8px var(--primary-shadow);
+    .nuance-item.warn {
+      padding: 8px 12px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-left-color: var(--accent);
     }
-    .work-top > div, .variant-item-head > span {
-      min-width: 0;
-      overflow-wrap: break-word;
-    }
-    @media (max-width: 520px) {
-      .cal-day { padding: 4px 2px; min-height: 46px; }
-      .cal-badge { font-size: 0.62rem; padding: 1px 4px; }
-      .tabs { gap: 4px; padding: 5px; }
-      .tab-btn { padding: 7px 9px; font-size: 0.8rem; }
-    }
+    .nuance-item .lucide { margin-top: 2px; }
 
+    .empty-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 0;
+      border-left: 2px solid var(--border-strong);
+      background: var(--info-bg);
+      color: var(--info-text);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .empty-notice .lucide { margin-top: 2px; color: var(--text-muted); }
+
+    /* Filters Bar */
     .filters-bar {
       display: flex;
       flex-wrap: wrap;
@@ -576,43 +701,45 @@
     .filters-bar input[type="search"] { flex: 2 1 220px; }
     .filters-bar select { flex: 1 1 180px; }
 
+    /* Subject & Work Blocks (zero nested card-inside-card) */
     .subject-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      box-shadow: var(--card-inset);
+      border-radius: var(--radius-card);
       margin-bottom: 12px;
-      box-shadow: var(--shadow);
       overflow: hidden;
     }
     .subject-head {
-      padding: 14px 16px;
+      padding: 16px;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      background: var(--surface-alt);
+      background: var(--surface);
     }
     .subject-head h2 {
       margin: 0;
-      font-size: 1.04rem;
-      font-weight: 700;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
     }
     .subject-meta {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
-    .subject-body { padding: 14px 16px; }
+    .subject-body { padding: 4px 16px 16px; }
+    @media (max-width: 600px) {
+      .subject-head { padding: 12px; }
+      .subject-body { padding: 4px 12px 12px; }
+    }
 
     .work-block {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: var(--surface);
+      padding: 12px 0 4px;
     }
-    .work-block + .work-block { margin-top: 12px; }
+    .work-block + .work-block {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .card > .work-block { padding: 0; }
 
     .work-top {
       display: flex;
@@ -622,9 +749,14 @@
       gap: 8px;
       margin-bottom: 8px;
     }
+    .work-top > div, .variant-item-head > span {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
     .work-title {
-      font-weight: 700;
-      font-size: 0.96rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
     }
     .work-sub {
       font-size: 0.8rem;
@@ -635,11 +767,11 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-badge);
+      font-size: 0.74rem;
+      font-weight: 500;
       border: 1px solid transparent;
     }
     .badge.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
@@ -649,202 +781,299 @@
     .badge.neutral { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
 
     .calc-box {
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 0;
+      font-size: 0.84rem;
       margin: 8px 0;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--primary);
+      border-left: 2px solid var(--border-strong);
       background: var(--surface-alt);
+      color: var(--info-text);
     }
-    .calc-box.ok { background: var(--ok-bg); border-color: var(--ok-border); border-left-color: var(--ok-text); color: var(--ok-text); }
-    .calc-box.warn { background: var(--warn-bg); border-color: var(--warn-border); border-left-color: var(--accent-gold); color: var(--warn-text); }
-    .calc-box.info { background: var(--info-bg); border-color: var(--info-border); border-left-color: var(--primary); color: var(--info-text); }
+    .calc-box.ok { background: var(--ok-bg); border-left-color: var(--ok-text); color: var(--ok-text); }
+    .calc-box.warn { background: var(--warn-bg); border-left-color: var(--accent); color: var(--warn-text); }
+    .calc-box.info { background: var(--surface-alt); border-left-color: var(--border-strong); color: var(--info-text); }
 
     .task-box {
       margin-top: 8px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--primary);
-      font-size: 0.88rem;
-      white-space: pre-wrap;
-      word-break: break-word;
+      padding: 4px 0 4px 12px;
+      border-left: 2px solid var(--accent);
+      font-size: 0.86rem;
+      color: var(--text);
     }
     .task-box-title {
-      font-weight: 700;
-      margin-bottom: 5px;
+      font-weight: 600;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      color: var(--text);
+    }
+    .task-box-body {
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
     }
 
     .work-details {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
       margin-top: 8px;
     }
-    .work-details div + div { margin-top: 3px; }
+    .work-details div + div { margin-top: 4px; }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .status-pill {
+      padding: 5px 9px;
+      border-radius: var(--radius-control);
+      font-size: 0.76rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .status-pill:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .status-pill.active-not_started { background: var(--surface-alt); color: var(--text); border-color: var(--border-strong); }
+    .status-pill.active-in_progress { background: var(--info-bg); color: var(--text); border-color: var(--border-strong); }
+    .status-pill.active-uploaded { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .status-pill.active-passed { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
 
     .work-footer {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .all-variants {
       margin-top: 10px;
-      border-top: 1px dashed var(--border);
-      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
       display: none;
     }
     .all-variants.open { display: block; }
 
     .variant-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 7px;
-      font-size: 0.85rem;
-      background: var(--surface-alt);
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
     }
+    .variant-item:last-child { border-bottom: none; }
     .variant-item.mine {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+      padding: 8px 12px;
+      border-left: 2px solid var(--accent);
+      background: var(--accent-soft);
     }
-    .variant-item.booked { opacity: 0.88; }
+    .variant-item.booked { opacity: 0.82; }
     .variant-item-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      font-weight: 600;
+      font-weight: 500;
+      color: var(--text);
     }
     .variant-item-body {
-      margin-top: 5px;
+      margin-top: 4px;
       white-space: pre-wrap;
-      color: var(--text);
+      color: var(--text-muted);
       font-weight: 400;
     }
 
-    .empty-notice {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
-      color: var(--info-text);
-      font-size: 0.88rem;
+    .booking-btn {
+      padding: 3px 8px;
+      min-height: 26px;
+      font-size: 0.74rem;
+      border-radius: var(--radius-badge);
     }
 
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    /* Calendar */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .cal-head {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-subtle);
+      padding: 4px 0;
+    }
+    .cal-day {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-badge);
+      padding: 6px 4px;
+      min-width: 0;
+      min-height: 50px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      color: var(--text-subtle);
+      cursor: default;
+    }
+    .cal-day.has-classes {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+      cursor: pointer;
+    }
+    .cal-day.has-classes:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+    .cal-day.has-consult {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .cal-day.selected {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+    .cal-day.selected .cal-badge {
+      background: rgba(17, 17, 16, 0.18);
+      color: var(--accent-contrast);
+    }
+    .cal-num { font-weight: 600; line-height: 1.1; }
+    .cal-badge {
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: var(--radius-badge);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    @media (max-width: 520px) {
+      .cal-day { padding: 4px 2px; min-height: 44px; }
+      .cal-badge { font-size: 9.5px; padding: 1px 3px; }
+    }
+    @media (max-width: 400px) {
+      .cal-badge { font-size: 10px; padding: 1px 2px; }
+    }
+
+    .day-group {
+      border: 1px solid var(--border);
+      box-shadow: var(--card-inset);
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .day-group-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lesson-row {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .lesson-row:last-child { border-bottom: none; }
+    @media (max-width: 560px) { .lesson-row { grid-template-columns: 1fr; gap: 4px; } }
+    .lesson-time { font-weight: 600; color: var(--accent); }
+    .lesson-room { display: block; color: var(--text-muted); margin-top: 2px; }
+    .lesson-type {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: var(--radius-badge);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .lesson-type.lec { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--border); }
+    .lesson-type.sem { background: var(--ok-bg); color: var(--ok-text); }
+    .lesson-type.cons { background: var(--warn-bg); color: var(--warn-text); }
+
+    /* Teachers Grid (directly on canvas) */
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 12px;
+    }
+    .teacher-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-inset);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color var(--dur) var(--ease);
+    }
+    .teacher-card:hover { border-color: var(--border-strong); }
+    .teacher-name { font-weight: 600; font-size: 0.96rem; color: var(--text); }
+    .teacher-deg { font-size: 0.8rem; color: var(--text-muted); margin-top: 1px; }
+    .teacher-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+
+    /* Group Table */
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
     table.group-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
-      font-variant-numeric: tabular-nums;
+      font-size: 0.87rem;
     }
     table.group-table th, table.group-table td {
-      padding: 9px 10px;
+      padding: 9px 8px;
       border-bottom: 1px solid var(--border);
       text-align: left;
     }
     table.group-table th {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background: var(--surface-alt);
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-weight: 500;
     }
-    table.group-table tr.is-me { background: var(--primary-soft); }
-
-    .section-hidden { display: none !important; }
-    code.inline {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 1px 5px;
-      border-radius: 5px;
-      font-size: 0.82em;
+    table.group-table tr.is-me {
+      background: var(--accent-soft);
     }
 
-    .site-footer {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 700px) { .dashboard-grid { grid-template-columns: 1fr; } }
-    .dash-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px 15px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .dash-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-    .dash-main {
-      font-weight: 700;
-      font-size: 0.95rem;
-      line-height: 1.32;
-    }
-    .dash-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .status-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 10px;
-    }
-    .status-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-muted);
-    }
-    .status-pill.active-not_started { background: var(--surface); color: var(--text); border-color: var(--text-muted); }
-    .status-pill.active-in_progress { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
-    .status-pill.active-uploaded { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
-    .status-pill.active-passed { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
-
+    /* Title Gen & GOST */
     .title-gen-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
     @media (max-width: 640px) { .title-gen-grid { grid-template-columns: 1fr; } }
 
-    .booking-btn {
-      padding: 3px 9px;
-      font-size: 0.74rem;
-      border-radius: 999px;
+    .gost-list {
+      display: flex;
+      flex-direction: column;
     }
+    .gost-row {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .gost-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .gost-row strong { color: var(--text); font-weight: 600; }
 
+    /* Exam Trainer */
     .exam-section-pills {
       display: flex;
       flex-wrap: wrap;
@@ -852,18 +1081,19 @@
       margin-top: 10px;
     }
     .exam-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
+      padding: 5px 10px;
+      border-radius: var(--radius-control);
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 500;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text-muted);
     }
     .exam-pill.active {
-      background: var(--primary);
-      color: var(--primary-contrast);
-      border-color: var(--primary);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 600;
     }
     .exam-meta-bar {
       display: flex;
@@ -871,7 +1101,7 @@
       align-items: center;
       gap: 8px;
       margin-top: 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
     .exam-random-actions {
@@ -881,20 +1111,17 @@
       margin-top: 12px;
     }
     .exam-random-stage {
-      margin-top: 12px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent-gold);
+      margin-top: 14px;
+      padding: 6px 0 6px 14px;
+      border-left: 2px solid var(--accent);
     }
     .exam-random-stage.empty {
-      border-left-color: var(--border);
+      border-left-color: var(--border-strong);
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
     .exam-ticket-item + .exam-ticket-item {
-      border-top: 1px dashed var(--border);
+      border-top: 1px solid var(--border);
       padding-top: 12px;
       margin-top: 12px;
     }
@@ -902,29 +1129,28 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 6px;
     }
     .exam-q-num {
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--primary-soft);
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--radius-badge);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       color: var(--text);
-      font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
     .exam-q-tag {
       font-size: 0.74rem;
-      padding: 2px 8px;
-      border-radius: 999px;
+      padding: 2px 7px;
+      border-radius: var(--radius-badge);
       border: 1px solid var(--border);
       color: var(--text-muted);
       flex-shrink: 0;
     }
     .exam-q-text {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 600;
       line-height: 1.45;
       color: var(--text);
@@ -932,145 +1158,135 @@
     }
     .exam-q-answer {
       margin-top: 8px;
-      padding: 8px 11px;
-      border-radius: 9px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
+      padding: 7px 11px;
+      border-left: 2px solid var(--ok-text);
+      background: var(--ok-bg);
       color: var(--text);
+      border-radius: 0;
+      font-size: 0.88rem;
     }
     .exam-q-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 10px;
+      margin-top: 4px;
     }
     .exam-q-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--border);
     }
+    .exam-q-row:last-child { border-bottom: none; padding-bottom: 2px; }
     .exam-q-row-body {
       flex: 1;
       min-width: 0;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       line-height: 1.45;
       word-break: break-word;
+      color: var(--text);
     }
     .exam-q-row-sub {
-      margin-top: 4px;
-      font-size: 0.84rem;
+      margin-top: 3px;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
     .exam-pending-note {
       margin-top: 12px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 0.79rem;
+      color: var(--text-subtle);
+      line-height: 1.45;
+    }
+
+    .section-hidden { display: none !important; }
+
+    .site-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.77rem;
+      color: var(--text-subtle);
     }
   </style>
 </head>
 <body>
-  <noscript><div><img src="https://mc.yandex.ru/watch/114731279" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <div class="container">
+    <!-- Компактная шапка -->
     <header class="topbar">
       <div class="brand-wrap">
         <div class="brand-mark" aria-hidden="true">F</div>
         <div class="brand">
           <h1><span class="brand-accent">Frolovsky</span> — справочник 102 группы</h1>
-          <div class="brand-uni">СКФ РГУП <span class="brand-uni-sub">· 1 курс ЗФО</span></div>
+          <div class="brand-uni">СКФ РГУП · <span class="mono">1</span> курс ЗФО</div>
         </div>
       </div>
-      <div class="topbar-actions">
-        <button id="themeToggle" type="button" class="small" title="Переключить тему">☀️ Светлая</button>
-      </div>
+
+      <div class="topbar-profile" id="headerProfileBar"></div>
+
+      <button id="themeToggle" type="button" class="icon-btn" title="Переключить тему" aria-label="Переключить тему">
+        <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
     </header>
 
-    <!-- Панель быстрых полезных кнопок -->
-    <div class="quick-bar" aria-label="Полезные разделы">
-      <button type="button" class="quick-btn" data-jump-tab="calendar">📅 Календарь сессии</button>
-      <button type="button" class="quick-btn" data-jump-tab="teachers">👩‍🏫 Преподаватели (14)</button>
-      <button type="button" class="quick-btn" id="jumpTitleGenBtn">📄 Титульник и ГОСТ</button>
-      <button type="button" class="quick-btn" data-jump-tab="exams">🎓 Тренажёр экзаменов</button>
-      <button type="button" class="quick-btn" id="exportXlsxTopBtn">📊 Скачать расписание (.xlsx)</button>
+    <!-- Единая компактная строка навигации -->
+    <div class="nav-shell">
+      <nav class="tabs" role="tablist" aria-label="Разделы справочника">
+        <button type="button" class="tab-btn active" data-tab="subjects">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+          <span>Предметы</span>
+          <span class="mono tab-count">14</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="allworks">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+          <span>Все работы</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="group">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Группа</span>
+          <span class="mono tab-count" id="groupCountBadge">30</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="teachers">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+          <span>Преподаватели</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="calendar">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+          <span>Календарь</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="useful">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          <span>Титульник</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="exams">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+          <span>Экзамены</span>
+        </button>
+        <button type="button" id="exportXlsxTopBtn" class="nav-download-link" title="Скачать расписание в Excel (.xlsx)">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>Расписание <span class="mono">.xlsx</span></span>
+        </button>
+      </nav>
     </div>
-
-    <!-- Блок 1: Профиль студента -->
-    <section class="card" id="profileSection">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">1. Профиль студента</h2>
-          <div class="work-sub">Данные сохраняются в браузере (<code class="inline">localStorage</code>), вводить заново не нужно</div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button type="button" id="toggleProfileEditBtn" class="small ghost">Свернуть</button>
-          <button type="button" id="openGroupPickBtn" class="small">Выбрать из списка группы</button>
-        </div>
-      </div>
-
-      <form id="profileForm" novalidate>
-        <div id="profileFormFields">
-          <div class="profile-grid">
-            <label class="field">
-              Фамилия *
-              <input type="text" id="inputLastName" list="surnamesList" placeholder="Например: Спектр" autocomplete="family-name" required />
-              <datalist id="surnamesList"></datalist>
-            </label>
-            <label class="field">
-              Имя *
-              <input type="text" id="inputFirstName" placeholder="Например: Харви" autocomplete="given-name" required />
-            </label>
-            <label class="field">
-              Номер зачётной книжки *
-              <input type="text" id="inputRecordBook" inputmode="numeric" placeholder="Например: 105" required />
-            </label>
-            <label class="field">
-              № по списку группы *
-              <input type="number" id="inputGroupNum" min="1" max="99" inputmode="numeric" placeholder="Например: 15" required />
-            </label>
-          </div>
-
-          <div class="profile-actions">
-            <button type="submit" class="primary">Сохранить и рассчитать мои варианты</button>
-            <button type="button" id="resetProfileBtn" class="ghost">Сбросить</button>
-          </div>
-        </div>
-
-        <div id="profileMsg" class="form-msg"></div>
-        <div id="profileSummary" class="profile-summary section-hidden"></div>
-        <div id="profileNuances" class="nuances-list section-hidden"></div>
-      </form>
-    </section>
 
     <!-- Виджет: ближайшая пара и прогресс подготовки -->
     <section id="nextUpWidget" class="dashboard-grid" aria-label="Ближайшая пара и прогресс"></section>
 
-    <!-- Навигация по режимам -->
-    <nav class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="subjects">📚 <span>Предметы (14)</span></button>
-      <button type="button" class="tab-btn" data-tab="allworks">📋 <span>Все работы</span></button>
-      <button type="button" class="tab-btn" data-tab="group">👥 <span>Группа (<span id="groupCountBadge">30</span>)</span></button>
-      <button type="button" class="tab-btn" data-tab="teachers">👩‍🏫 <span>Преподаватели</span></button>
-      <button type="button" class="tab-btn" data-tab="calendar">📅 <span>Календарь</span></button>
-      <button type="button" class="tab-btn" data-tab="useful">📄 <span>Титульник и ГОСТ</span></button>
-      <button type="button" class="tab-btn" data-tab="exams">🎓 <span>Экзамены</span></button>
-    </nav>
+    <!-- Персональные нюансы профиля -->
+    <div id="profileNuances" class="nuances-list section-hidden"></div>
 
-    <!-- Режим 1: По предметам -->
+    <!-- Вкладка 1: По предметам -->
     <section id="tabSubjects">
       <div class="filters-bar">
-        <input type="search" id="subjectSearch" placeholder="Быстрый фильтр по названию предмета или преподавателя..." />
+        <input type="search" id="subjectSearch" placeholder="Поиск предмета или преподавателя" />
       </div>
       <div id="subjectsContainer"></div>
     </section>
 
-    <!-- Режим 2: Общий список всех работ -->
+    <!-- Вкладка 2: Общий список всех работ -->
     <section id="tabAllWorks" class="section-hidden">
       <div class="filters-bar">
-        <input type="search" id="allWorksSearch" placeholder="Поиск по предмету, теме, заданию, варианту..." />
+        <input type="search" id="allWorksSearch" placeholder="Поиск работы, темы или варианта" />
         <select id="allWorksTypeFilter">
           <option value="all">Все типы работ</option>
           <option value="Контрольная работа">Контрольные работы</option>
@@ -1090,19 +1306,22 @@
       <div id="allWorksContainer"></div>
     </section>
 
-    <!-- Вкладка 3: Общий список группы -->
+    <!-- Вкладка 3: Список группы -->
     <section id="tabGroup" class="section-hidden">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Список группы 102</h2>
+            <h2 class="card-title">Список <span class="mono">102</span> группы</h2>
             <div class="work-sub" id="groupStatusNote">Предустановлено 30 человек по списку группы. Нажмите «Это я», чтобы мгновенно подставить профиль.</div>
           </div>
-          <button type="button" id="syncGroupBtn" class="small section-hidden">↻ Обновить с сервера</button>
+          <button type="button" id="syncGroupBtn" class="small section-hidden">
+            <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            <span>Обновить</span>
+          </button>
         </div>
 
         <div class="filters-bar">
-          <input type="search" id="groupSearch" placeholder="Поиск по фамилии, имени или номеру..." />
+          <input type="search" id="groupSearch" placeholder="Поиск студента" />
           <select id="groupSort">
             <option value="num_asc">Сортировка: № по списку (1 → 30)</option>
             <option value="num_desc">Сортировка: № по списку (30 → 1)</option>
@@ -1127,7 +1346,7 @@
 
         <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
 
-        <h3 style="margin:0 0 8px;font-size:0.96rem;">Добавить себя или обновить номер зачётки в общем списке</h3>
+        <h3 style="margin:0 0 10px;font-size:0.95rem;font-weight:600;">Добавить себя или обновить номер зачётки</h3>
         <form id="addGroupForm">
           <div class="profile-grid">
             <label class="field">Фамилия *<input type="text" id="addLast" required placeholder="Спектр" /></label>
@@ -1147,20 +1366,12 @@
       </div>
     </section>
 
-    <!-- Вкладка 4: Справочник преподавателей -->
+    <!-- Вкладка 4: Преподаватели -->
     <section id="tabTeachers" class="section-hidden">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Преподаватели 102 группы (14 дисциплин)</h2>
-            <div class="work-sub">ФИО для титульного листа, формат аттестации, известные каналы сдачи и статистика пар за декабрь</div>
-          </div>
-        </div>
-        <div class="filters-bar">
-          <input type="search" id="teacherSearch" placeholder="Поиск по фамилии преподавателя, предмету, аттестации или каналу сдачи..." />
-        </div>
-        <div id="teachersContainer" class="teacher-grid"></div>
+      <div class="filters-bar">
+        <input type="search" id="teacherSearch" placeholder="Поиск преподавателя или предмета" />
       </div>
+      <div id="teachersContainer" class="teacher-grid"></div>
     </section>
 
     <!-- Вкладка 5: Календарь сессии -->
@@ -1168,19 +1379,25 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Календарь сессии: 30.11 – 29.12.2026</h2>
+            <h2 class="card-title">Календарь сессии: <span class="mono">30.11 – 29.12.2026</span></h2>
             <div class="work-sub">Все 90 пар группы 102 по официальному расписанию. Даты экзаменов и зачётов после 29.12 уточняйте в деканате или у старосты.</div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <button type="button" id="calResetDayBtn" class="small">Показать все дни</button>
-            <button type="button" id="exportXlsxBtn" class="small">📊 Скачать Excel (.xlsx)</button>
-            <button type="button" id="exportIcsBtn" class="small">📅 В календарь (.ics)</button>
+            <button type="button" id="exportXlsxBtn" class="small">
+              <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>Excel (.xlsx)</span>
+            </button>
+            <button type="button" id="exportIcsBtn" class="small">
+              <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+              <span>В календарь (.ics)</span>
+            </button>
           </div>
         </div>
 
         <div id="calendarGrid" class="cal-grid"></div>
 
-        <div class="filters-bar">
+        <div class="filters-bar" style="margin-bottom:0;">
           <select id="calSubjectFilter">
             <option value="all">Все предметы (14)</option>
           </select>
@@ -1190,11 +1407,11 @@
             <option value="Семинар">Семинары</option>
             <option value="Консультация">Консультации</option>
           </select>
-          <input type="search" id="calSearch" placeholder="Поиск по предмету, преподавателю, аудитории..." />
+          <input type="search" id="calSearch" placeholder="Поиск пары или аудитории" />
         </div>
-
-        <div id="scheduleListContainer"></div>
       </div>
+
+      <div id="scheduleListContainer"></div>
     </section>
 
     <!-- Вкладка 6: Титульник и ГОСТ -->
@@ -1202,8 +1419,8 @@
       <div class="card" id="titleGenCard">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Генератор готового титульного листа (.docx)</h2>
-            <div class="work-sub">Создаёт документ Word с шапкой СКФ РГУП и ГОСТ-полями прямо в браузере (работает офлайн)</div>
+            <h2 class="card-title">Генератор готового титульного листа (<span class="mono">.docx</span>)</h2>
+            <div class="work-sub">Формирует документ Word с шапкой СКФ РГУП и ГОСТ-полями прямо в браузере</div>
           </div>
         </div>
         <div class="title-gen-grid">
@@ -1222,7 +1439,7 @@
           </label>
           <label class="field">
             Кафедра (если требуется)
-            <input type="text" id="titleDeptInput" placeholder="Необязательно — уточните в методичке кафедры" />
+            <input type="text" id="titleDeptInput" placeholder="Уточните в методичке кафедры" />
           </label>
           <label class="field">
             Тема / вариант
@@ -1242,7 +1459,10 @@
           <input type="text" id="titleTeacherInput" placeholder="ФИО, степень, звание" />
         </label>
         <div class="profile-actions">
-          <button type="button" id="downloadDocxBtn" class="primary">⬇️ Скачать титульный лист (.docx)</button>
+          <button type="button" id="downloadDocxBtn" class="primary">
+            <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Скачать титульный лист (.docx)</span>
+          </button>
         </div>
         <div id="titleGenMsg" class="form-msg"></div>
       </div>
@@ -1253,14 +1473,18 @@
             <h2 class="card-title">Памятка по оформлению работ (ГОСТ / РПД РГУП)</h2>
             <div class="work-sub">Основные требования к контрольным, рефератам и титульному листу</div>
           </div>
-          <button type="button" class="small copy-btn" data-copy="Северо-Кавказский филиал ФГБОУВО «Российский государственный университет правосудия имени В.М. Лебедева»">Копировать название вуза</button>
+          <button type="button" class="small copy-btn" data-copy="Северо-Кавказский филиал ФГБОУВО «Российский государственный университет правосудия имени В.М. Лебедева»">
+            <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Копировать название вуза</span>
+          </button>
         </div>
-        <div class="gost-box"><strong>Шрифт и интервал:</strong> Times New Roman, 14 пт (в сносках — 10–12 пт), цвет чёрный, межстрочный интервал 1,5, выравнивание по ширине, абзацный отступ 1,25 см.
-<strong>Поля:</strong> левое 30 мм, правое 10–15 мм (по ряду РПД — 20 мм, уточняйте в методичке предмета), верхнее и нижнее по 20 мм.
-<strong>Нумерация страниц:</strong> сквозная, обычно внизу по центру арабскими цифрами (на титульном листе номер не ставится, отсчёт идёт с него — оглавление со стр. 2 или 3).
-<strong>Структура:</strong> Титульный лист → План / Оглавление → Введение → Основная часть (главы/параграфы или задания по варианту) → Заключение → Список использованных источников (по ГОСТ, от НПА к научной литературе).
-<strong>Шапка титульного листа:</strong>
-«Северо-Кавказский филиал ФГБОУВО «Российский государственный университет правосудия имени В.М. Лебедева»»</div>
+        <div class="gost-list">
+          <div class="gost-row"><strong>Шрифт и интервал:</strong> Times New Roman, <span class="mono">14 пт</span> (в сносках — <span class="mono">10–12 пт</span>), цвет чёрный, межстрочный интервал <span class="mono">1,5</span>, выравнивание по ширине, абзацный отступ <span class="mono">1,25 см</span>.</div>
+          <div class="gost-row"><strong>Поля:</strong> левое <span class="mono">30 мм</span>, правое <span class="mono">10–15 мм</span> (по ряду РПД — <span class="mono">20 мм</span>, уточняйте в методичке предмета), верхнее и нижнее по <span class="mono">20 мм</span>.</div>
+          <div class="gost-row"><strong>Нумерация страниц:</strong> сквозная, обычно внизу по центру арабскими цифрами (на титульном листе номер не ставится, отсчёт идёт с него — оглавление со стр. 2 или 3).</div>
+          <div class="gost-row"><strong>Структура:</strong> Титульный лист → План / Оглавление → Введение → Основная часть → Заключение → Список использованных источников (по ГОСТ).</div>
+          <div class="gost-row"><strong>Шапка титульного листа:</strong> Северо-Кавказский филиал ФГБОУВО «Российский государственный университет правосудия имени В.М. Лебедева»</div>
+        </div>
       </div>
     </section>
 
@@ -1270,7 +1494,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Тренажёр подготовки к экзаменам</h2>
-            <div class="work-sub">Выберите дисциплину, вытяните случайный вопрос или билет, либо откройте весь список вопросов из РПД.</div>
+            <div class="work-sub">Выберите дисциплину, вытяните случайный вопрос или билет, либо просмотрите полный список вопросов из РПД</div>
           </div>
         </div>
         <label class="field">
@@ -1280,9 +1504,18 @@
         <div id="examSectionPills" class="exam-section-pills section-hidden"></div>
         <div id="examMetaBar" class="exam-meta-bar"></div>
         <div class="exam-random-actions">
-          <button type="button" id="examRandomOneBtn" class="primary">🎲 Случайный вопрос</button>
-          <button type="button" id="examRandomTicketBtn">🎫 Случайный билет (2 вопроса)</button>
-          <button type="button" id="examCopyRandomBtn" class="small ghost section-hidden">📋 Скопировать</button>
+          <button type="button" id="examRandomOneBtn" class="primary">
+            <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+            <span>Случайный вопрос</span>
+          </button>
+          <button type="button" id="examRandomTicketBtn">
+            <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+            <span>Случайный билет (2 вопроса)</span>
+          </button>
+          <button type="button" id="examCopyRandomBtn" class="small ghost section-hidden">
+            <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Скопировать</span>
+          </button>
         </div>
         <div id="examRandomStage" class="exam-random-stage empty"></div>
         <div id="examPendingNote" class="exam-pending-note"></div>
@@ -1292,18 +1525,65 @@
         <div class="card-header">
           <div>
             <h2 class="card-title" id="examListTitle">Полный список вопросов</h2>
-            <div class="work-sub" id="examListCount"></div>
+            <div class="work-sub mono" id="examListCount"></div>
           </div>
-          <button type="button" id="examToggleAnswersBtn" class="small ghost section-hidden">🙈 Скрыть переводы</button>
+          <button type="button" id="examToggleAnswersBtn" class="small ghost section-hidden">
+            <span>Скрыть переводы</span>
+          </button>
         </div>
         <div class="filters-bar">
-          <input type="search" id="examQuestionSearch" placeholder="Поиск по тексту вопроса, теме или номеру..." />
+          <input type="search" id="examQuestionSearch" placeholder="Поиск вопроса или номера" />
         </div>
         <div id="examQuestionsList" class="exam-q-list"></div>
       </div>
     </section>
 
-    <footer class="site-footer">Frolovsky — справочник 102 группы · СКФ РГУП · Актуальность базы и выгрузок чатов: 28.11.2026</footer>
+    <footer class="site-footer">Frolovsky — справочник <span class="mono">102</span> группы · СКФ РГУП · <span class="mono">28.11.2026</span></footer>
+  </div>
+
+  <!-- Модальное окно редактирования профиля -->
+  <div id="profileModal" class="modal-backdrop section-hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="profileModalTitle">Профиль студента</h2>
+          <div class="modal-sub">Данные сохраняются на вашем устройстве — повторно вводить не нужно</div>
+        </div>
+        <button type="button" id="closeProfileModalBtn" class="icon-btn" aria-label="Закрыть окно">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="profileForm" novalidate>
+        <div class="profile-grid">
+          <label class="field">
+            Фамилия *
+            <input type="text" id="inputLastName" list="surnamesList" placeholder="Например: Спектр" autocomplete="family-name" required />
+            <datalist id="surnamesList"></datalist>
+          </label>
+          <label class="field">
+            Имя *
+            <input type="text" id="inputFirstName" placeholder="Например: Харви" autocomplete="given-name" required />
+          </label>
+          <label class="field">
+            Номер зачётной книжки *
+            <input type="text" id="inputRecordBook" inputmode="numeric" placeholder="Например: 105" required />
+          </label>
+          <label class="field">
+            № по списку группы *
+            <input type="number" id="inputGroupNum" min="1" max="99" inputmode="numeric" placeholder="Например: 15" required />
+          </label>
+        </div>
+
+        <div id="profileMsg" class="form-msg"></div>
+
+        <div class="profile-actions">
+          <button type="submit" class="primary">Сохранить и рассчитать</button>
+          <button type="button" id="openGroupPickBtn">Выбрать из списка группы</button>
+          <button type="button" id="resetProfileBtn" class="ghost">Сбросить</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="./data.js"></script>
@@ -1315,6 +1595,7 @@
       const STORAGE_GROUP_CUSTOM = "rgup102_group_custom_v1";
       const STORAGE_WORK_STATUS = "rgup102_work_status_v1";
       const STORAGE_LIVE_BOOKINGS = "rgup102_live_bookings_v1";
+
       const METRIKA_ID = 114731279;
 
       function trackMetrikaGoal(goalName, params) {
@@ -1338,6 +1619,27 @@
         const reason = ev && ev.reason;
         reportJsError(reason && reason.message ? reason.message : reason, 0);
       });
+
+      const ICONS = {
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+        info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+        alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+        copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+        check: '<path d="M20 6 9 17l-5-5"/>',
+        fileText: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+        arrowRight: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+        eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+        eyeOff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+        shuffle: '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
+        layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+        user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
+      };
+
+      function ico(name, size = 16) {
+        const body = ICONS[name] || "";
+        return `<svg class="lucide" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+      }
 
       const state = {
         profile: null,
@@ -1364,6 +1666,10 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      function normalizeMultiline(str) {
+        return String(str == null ? "" : str).replace(/\\n/g, "\n");
       }
 
       function normalizeSpaces(s) {
@@ -1422,9 +1728,9 @@
         phil_kr: [{ tone: "warn", text: "Расхождение РПД и чата: по РПД разрешён свободный выбор темы творческой КР (14 примерных тем), но в чате группа разобрала 56 вопросов, подписав их только именами без фамилий (выгрузка от 28.11.2026)." }],
         logic_kr: [{ tone: "warn", text: "Нюанс двойного формата: в ФОС есть и 24 темы рефератов/КР, и 2 варианта практических задач по каждой теме. Формат работы обязательно уточните у Шевченко А.И. (Приказ РГУП № 121 п. 2.2)." }],
         tsis_kr: [{ tone: "info", text: "По РПД (стр. 23) варианты распределяет преподаватель (Куц А.Н.). Ниже для ориентира приведены и 3 практических задания из РПД, и 32 темы рефератов/КР." }],
-        bzd_kr: [{ tone: "warn", text: "Особые требования ФОС БЖД: объём 17–25 стр., ОДИНАРНЫЙ интервал (1,0!), поля 30/15/20/20 мм, не менее 3 источников. Нюанс списка от 29.09: № 23 указана Речмедина А.Ю. (не Румянцева С.Е.); запасные темы ФОС № 31–36 раскрываются в перечне ниже." }],
-        bzd_rep1: [{ tone: "info", text: "Устный доклад на 1-й семинар (2–3 минуты). У студентов № 24–30 по ведомости повторяются темы № 1–7." }],
-        bzd_rep2: [{ tone: "info", text: "25 тем для 2-го семинара выложены в чате без поимённого закрепления — уточните распределение на паре или отметьте бронь ниже на сайте." }]
+        bzd_kr: [{ tone: "warn", text: "Особые требования ФОС БЖД: объём 17–25 стр., ОДИНАРНЫЙ интервал (1,0), поля 30/15/20/20 мм, не менее 3 источников. Нюанс списка от 29.09: № 23 указана Речмедина А.Ю. (не Румянцева С.Е.); запасные темы ФОС № 31–36 раскрываются в перечне ниже." }],
+        bzd_rep1: [{ tone: "info", text: "Устный доклад к установочному сентябрьскому семинару 30.09 (2–3 минуты). Если уже выступали — повторно делать не нужно." }],
+        bzd_rep2: [{ tone: "info", text: "25 тем для декабрьских семинаров выложены в чате без поимённого закрепления — уточните распределение на паре или отметьте бронь ниже на сайте." }]
       };
 
       function getStaticWorkNuances(work) {
@@ -1450,7 +1756,7 @@
         } else if (sameSurname.length === 0) {
           nuances.push({
             tone: "info",
-            text: `Фамилия «${profile.lastName}» не найдена в предустановленном списке 102 группы (30 чел.). Проверьте орфографию (от неё зависит поиск в чатах и списках) или добавьте себя во вкладке «Список группы».`
+            text: `Фамилия «${profile.lastName}» не найдена в предустановленном списке 102 группы (30 чел.). Проверьте орфографию или добавьте себя во вкладке «Группа».`
           });
         }
 
@@ -1473,7 +1779,7 @@
         if (lastDigit === 0) {
           nuances.push({
             tone: "warn",
-            text: "Номер зачётки заканчивается на 0: по Правоохранительным органам это точно Вариант 1 (диапазон 0–3), а по ТГП правило для цифры 0 в программе не указано (Вариант 10 или Вариант 1) — уточните у Савченко М.С."
+            text: "Номер зачётки заканчивается на 0: по Правоохранительным органам это Вариант 1 (диапазон 0–3), а по ТГП правило для цифры 0 в программе не указано (Вариант 10 или Вариант 1) — уточните у Савченко М.С."
           });
         }
 
@@ -1520,13 +1826,36 @@
         const resolved = theme === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", resolved);
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute("content", resolved === "dark" ? "#141416" : "#f2f2f3");
+        if (metaTheme) metaTheme.setAttribute("content", resolved === "dark" ? "#111110" : "#F3F2ED");
         const btn = document.getElementById("themeToggle");
-        if (btn) btn.textContent = resolved === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
+        if (btn) {
+          btn.innerHTML = resolved === "dark" ? ico("sun", 16) : ico("moon", 16);
+          btn.title = resolved === "dark" ? "Светлая тема" : "Тёмная тема";
+          btn.setAttribute("aria-label", btn.title);
+        }
         if (persist) localStorage.setItem(STORAGE_THEME, resolved);
       }
 
-      // --- Calculation Engine (STRICTLY NO GUESSING) ---
+      // --- Modal ---
+      function openProfileModal(focusSelector) {
+        const modal = document.getElementById("profileModal");
+        if (!modal) return;
+        modal.classList.remove("section-hidden");
+        document.body.style.overflow = "hidden";
+        const target = document.querySelector(focusSelector || "#inputLastName");
+        if (target && typeof target.focus === "function") {
+          setTimeout(() => target.focus(), 40);
+        }
+      }
+
+      function closeProfileModal() {
+        const modal = document.getElementById("profileModal");
+        if (!modal) return;
+        modal.classList.add("section-hidden");
+        document.body.style.overflow = "";
+      }
+
+      // --- Calculation Engine ---
       function calculateWorkResult(work, profile) {
         if (!work) return null;
         const staticNuances = getStaticWorkNuances(work);
@@ -1561,8 +1890,8 @@
           return withNuances({
             status: "no_profile",
             badgeClass: "neutral",
-            badgeText: "Заполните профиль выше",
-            explanation: "Введите фамилию, имя, номер зачётной книжки и номер по списку группы, чтобы рассчитать ваш вариант.",
+            badgeText: "Укажите профиль в шапке",
+            explanation: "Укажите фамилию, имя, номер зачётной книжки и номер по списку группы, чтобы рассчитать ваш вариант.",
             matchedVariants: []
           });
         }
@@ -1576,7 +1905,6 @@
         const sameSurnameStudents = students.filter((s) => normalizeRuKey(s.lastName) === surnameKey);
         const exactStudent = students.find((s) => normalizeRuKey(s.lastName) === surnameKey && normalizeRuKey(s.firstName) === firstNameKey);
 
-        // 1. Latin: by 1st letter of surname
         if (work.ruleType === "first_letter_ru") {
           const ch = normalizeSpaces(profile.lastName).toUpperCase().charAt(0);
           const match = (work.variants || []).find((v) => (v.letters || []).includes(ch));
@@ -1605,7 +1933,6 @@
           }, extra);
         }
 
-        // 2. Law enforcement: by last digit ranges
         if (work.ruleType === "last_digit_ranges") {
           if (lastDigit === null) {
             return withNuances({
@@ -1636,7 +1963,6 @@
           });
         }
 
-        // 3. ITYUD KR: odd/even group number
         if (work.ruleType === "group_num_parity") {
           if (!groupNum) {
             return withNuances({
@@ -1654,7 +1980,7 @@
           if (exactStudent && Number(exactStudent.num) !== groupNum) {
             extra.push({
               tone: "warn",
-              text: `Расхождение номера: в ведомости группы у ${exactStudent.lastName} ${exactStudent.firstName} значится № ${exactStudent.num}, а в профиле указан № ${groupNum} — это влияет на выбор СПС!`
+              text: `Расхождение номера: в ведомости группы у ${exactStudent.lastName} ${exactStudent.firstName} значится № ${exactStudent.num}, а в профиле указан № ${groupNum} — это влияет на выбор СПС.`
             });
           }
           return withNuances({
@@ -1666,7 +1992,6 @@
           }, extra);
         }
 
-        // 4. TGP KR: last digit 1..9 (0 -> needs clarification)
         if (work.ruleType === "last_digit_tgp") {
           if (lastDigit === null) {
             return withNuances({
@@ -1684,7 +2009,7 @@
               status: "needs_check",
               badgeClass: "warn",
               badgeText: "Цифра 0 — уточнить у преподавателя",
-              explanation: "Последняя цифра зачётки: 0. В учебной программе нет точного указания, соответствует ли цифра 0 Варианту 10 или Варианту 1 (и отсутствует полный файл РПД ТГП). Уточните у Савченко М.С.",
+              explanation: "Последняя цифра зачётки: 0. В учебной программе нет точного указания, соответствует ли цифра 0 Варианту 10 или Варианту 1. Уточните у Савченко М.С.",
               matchedVariants: [v10, v1].filter(Boolean)
             }, [{ tone: "warn", text: "Цифра 0 на конце зачётки: в РПД не уточнено, соответствует ли 0 Варианту 10 или Варианту 1." }]);
           }
@@ -1696,12 +2021,11 @@
             explanation: `Ваш вариант: №${lastDigit} — по последней цифре зачётной книжки: ${lastDigit}. ` +
               (lastDigit === 9
                 ? "Текст темы Варианта 9 подтверждён программой."
-                : "Точный текст темы Варианта " + lastDigit + " отсутствует в локальной базе (нет файла РПД ТГП) — обязательно перепроверьте формулировку в «Фемиде» / у преподавателя."),
+                : "Точный текст темы Варианта " + lastDigit + " отсутствует в базе — перепроверьте формулировку в СЭО «Фемида» или у преподавателя."),
             matchedVariants: match ? [match] : []
           });
         }
 
-        // 5. Fixed named list (TGP Coursework 10 spots, BZD KR & BZD Seminar 1)
         if (work.ruleType === "fixed_list") {
           const isTgpCw = work.id === "tgp_coursework";
           const totalSpots = (work.fixedEntries || []).length;
@@ -1718,7 +2042,7 @@
               badgeClass: "ok",
               badgeText: isTgpCw ? `Курсовая закреплена (№ ${m.id} из 10)` : `Закреплено за вами (№ ${m.id} из ${totalSpots})`,
               explanation: isTgpCw
-                ? `Найдено в утверждённом списке 102 группы (фото ведомости кафедры ОПД на 10 человек): ${m.fio}.`
+                ? `Найдено в утверждённом списке 102 группы (ведомость кафедры ОПД на 10 человек): ${m.fio}.`
                 : `Закреплено в ${work.fixedListSource || "официальном поимённом списке группы 102"}: ${m.fio}.`,
               matchedVariants: [m]
             }, extra);
@@ -1757,7 +2081,6 @@
           });
         }
 
-        // 6. History RF (chat bookings by surname + namesake warning + empty fallback)
         if (work.ruleType === "chat_bookings_surname") {
           const matches = (work.variants || []).filter((v) => {
             if (!v.bookedBy) return false;
@@ -1769,11 +2092,11 @@
               status: "needs_check",
               badgeClass: "warn",
               badgeText: `Совпадение фамилии: ${matches.length} ${pluralRu(matches.length, "тема", "темы", "тем")}`,
-              explanation: `В Telegram-чате на фамилию «${profile.lastName}» найдены ${matches.length} ${pluralRu(matches.length, "тема", "темы", "тем")} без указания имени. Не угадываем — выберите свою тему вручную и перепроверьте в чате.`,
+              explanation: `В Telegram-чате на фамилию «${profile.lastName}» найдены ${matches.length} ${pluralRu(matches.length, "тема", "темы", "тем")} без указания имени. Выберите свою тему вручную и перепроверьте в чате.`,
               matchedVariants: matches
             }, [{
               tone: "warn",
-              text: `Возможно совпадение фамилий: на фамилию «${profile.lastName}» в чате найдено ${matches.length} ${pluralRu(matches.length, "работа", "работы", "работ")} (${matches.map((m) => "тема №" + m.id).join(", ")}). ${sameSurnameStudents.length > 1 ? "В группе есть однофамильцы: " + formatStudentNames(sameSurnameStudents) + "." : "Возможно, студент менял тему в переписке."} Сверьте свою тему вручную в чате!`
+              text: `Возможно совпадение фамилий: на фамилию «${profile.lastName}» в чате найдено ${matches.length} ${pluralRu(matches.length, "работа", "работы", "работ")} (${matches.map((m) => "тема №" + m.id).join(", ")}). ${sameSurnameStudents.length > 1 ? "В группе есть однофамильцы: " + formatStudentNames(sameSurnameStudents) + "." : "Возможно, студент менял тему в переписке."} Сверьте тему вручную в чате.`
             }]);
           }
           if (matches.length === 1 && sameSurnameStudents.length > 1) {
@@ -1802,12 +2125,11 @@
             badgeClass: "neutral",
             badgeText: "Нет в списке чата",
             explanation: "Ваша фамилия не найдена среди 26 фамилий, закреплённых в Telegram-чате «История России».",
-            infoBanner: "В базе данных нет информации о вашей теме: работа могла выбираться вручную или сообщение в чате Telegram (например, «17 тему беру» от ника Lisss) не содержало вашей фамилии. Раскройте список из 85 тем ниже, чтобы проверить свободные и занятые темы.",
+            infoBanner: "В выгрузке нет информации о вашей теме: работа могла выбираться вручную или сообщение в чате Telegram (например, «17 тему беру» от ника Lisss) не содержало вашей фамилии. Раскройте список из 85 тем ниже.",
             matchedVariants: []
           });
         }
 
-        // 7. IGPR (mixed nicks/surnames in TG chat)
         if (work.ruleType === "chat_bookings_mixed") {
           const exactEntry = Object.entries(work.exactMap || {}).find(([k]) => normalizeRuKey(k) === surnameKey);
           if (exactEntry) {
@@ -1829,21 +2151,20 @@
               status: "ok",
               badgeClass: "ok",
               badgeText: `Тема № ${tid} (по чату TG)`,
-              explanation: `Однозначно сопоставлено по выгрузке Telegram-чата «История ГиПР» (${topic?.bookedBy || profile.lastName}) — перепроверьте по чату перед сдачей.`,
+              explanation: `Сопоставлено по выгрузке Telegram-чата «История ГиПР» (${topic?.bookedBy || profile.lastName}) — перепроверьте по чату перед сдачей.`,
               matchedVariants: topic ? [topic] : []
             });
           }
           return withNuances({
             status: "not_found",
             badgeClass: "neutral",
-            badgeText: "Требует сверки в чате / вручную",
+            badgeText: "Требует сверки в чате",
             explanation: "В чате «История ГиПР» большинство тем бронировалось по никам или только по имени без фамилии.",
-            infoBanner: "В базе данных нет однозначной информации о вашей работе: тема по ИГПР выбиралась вручную или в Telegram-чате, и даже если вы писали сообщение о выборе темы, ваша фамилия там не была указана (указаны только ники или имена). Нажмите «Показать все варианты», чтобы увидеть все 41 тему и отметки занятых из чата.",
+            infoBanner: "Нет однозначной информации о вашей работе: тема по ИГПР выбиралась вручную или в Telegram-чате без указания фамилии. Нажмите «Показать все варианты», чтобы увидеть все 41 тему и отметки занятых.",
             matchedVariants: []
           });
         }
 
-        // 8. Philosophy (chat bookings by firstName only)
         if (work.ruleType === "chat_bookings_firstname") {
           const sameFirstStudents = students.filter((s) => normalizeRuKey(s.firstName) === firstNameKey);
           const matched = (work.variants || []).filter((v) => v.chatName && normalizeRuKey(v.chatName) === firstNameKey);
@@ -1852,7 +2173,7 @@
               status: "ok",
               badgeClass: "ok",
               badgeText: `Вопрос № ${matched[0].id} (уникальное имя в чате)`,
-              explanation: `В Telegram-чате «Философия» список из 56 вопросов подписан только именами. В вашей группе имя «${profile.firstName}» встречается только у одного человека → Вопрос № ${matched[0].id}. Перепроверьте тему (также учитывайте, что в РПД разрешён свободный выбор темы реферата).`,
+              explanation: `В Telegram-чате «Философия» список из 56 вопросов подписан только именами. В вашей группе имя «${profile.firstName}» встречается только у одного человека → Вопрос № ${matched[0].id}. (Также по РПД разрешён свободный выбор темы реферата.)`,
               matchedVariants: matched
             });
           }
@@ -1865,7 +2186,7 @@
               matchedVariants: matched
             }, [{
               tone: "warn",
-              text: `Несовпадение по имени: в группе только 1 человек с именем «${profile.firstName}», но в чате на это имя отмечено ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}. Возможно, студент менял тему или была ошибка при записи — сверьте актуальную тему вручную.`
+              text: `Несовпадение по имени: в группе 1 человек с именем «${profile.firstName}», но в чате на это имя отмечено ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}. Сверьте актуальную тему вручную.`
             }]);
           }
           if (sameFirstStudents.length > 1 && matched.length === 1) {
@@ -1878,7 +2199,7 @@
               matchedVariants: matched
             }, [{
               tone: "warn",
-              text: `Возможно совпадение имён: в группе ${sameFirstStudents.length} ${pluralRu(sameFirstStudents.length, "студент", "студента", "студентов")} с именем «${profile.firstName}» (${formatStudentNames(sameFirstStudents)}), но в чате на это имя отмечен только 1 вопрос (№ ${matched[0].id}). Возможно, его занял(а) ваш(а) тёзка, а вы тему ещё не отмечали — уточните в чате!`
+              text: `Возможно совпадение имён: в группе ${sameFirstStudents.length} ${pluralRu(sameFirstStudents.length, "студент", "студента", "студентов")} с именем «${profile.firstName}» (${formatStudentNames(sameFirstStudents)}), но в чате на это имя отмечен 1 вопрос (№ ${matched[0].id}). Уточните в чате.`
             }]);
           }
           if (sameFirstStudents.length > 1 && matched.length > sameFirstStudents.length) {
@@ -1891,7 +2212,7 @@
               matchedVariants: matched
             }, [{
               tone: "warn",
-              text: `Несовпадение количества тем и тёзок: в чате на имя «${profile.firstName}» отмечено ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}, хотя в группе ${sameFirstStudents.length} ${pluralRu(sameFirstStudents.length, "студент", "студента", "студентов")} с этим именем (${formatStudentNames(sameFirstStudents)}). Возможно, кто-то менял тему или ошибся при записи — сверьте актуальное сообщение в чате!`
+              text: `Несовпадение количества тем и тёзок: в чате на имя «${profile.firstName}» отмечено ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")} (${formatStudentNames(sameFirstStudents)}). Сверьте актуальное сообщение в чате.`
             }]);
           }
           if (matched.length > 0) {
@@ -1899,12 +2220,12 @@
               status: "needs_check",
               badgeClass: "warn",
               badgeText: `Тёзки: ${matched.length} ${pluralRu(matched.length, "вопрос", "вопроса", "вопросов")}`,
-              explanation: `В чате «Философия» темы подписаны только именем без фамилии, а в группе несколько студентов с именем «${profile.firstName}». Показаны все вопросы с пометкой «${profile.firstName}» — выберите ваш вручную.`,
-              infoBanner: "Фамилия в чате не указана: даже если вы выбирали тему в Telegram, там записано только имя «" + profile.firstName + "». Сверьте подходящие вопросы ниже или возьмите тему из РПД по согласованию с преподавателем.",
+              explanation: `В чате «Философия» темы подписаны только именем без фамилии, а в группе несколько студентов с именем «${profile.firstName}». Выберите ваш вариант вручную.`,
+              infoBanner: "Фамилия в чате не указана: в Telegram записано только имя «" + profile.firstName + "». Сверьте вопросы ниже или возьмите тему из РПД по согласованию с преподавателем.",
               matchedVariants: matched
             }, [{
               tone: "warn",
-              text: `Возможно совпадение имён: в группе ${sameFirstStudents.length} ${pluralRu(sameFirstStudents.length, "студент", "студента", "студентов")} с именем «${profile.firstName}» (${formatStudentNames(sameFirstStudents)}), а в чате фамилии не указаны. Выберите свою тему вручную.`
+              text: `Возможно совпадение имён: в группе ${sameFirstStudents.length} ${pluralRu(sameFirstStudents.length, "студент", "студента", "студентов")} с именем «${profile.firstName}» (${formatStudentNames(sameFirstStudents)}), а в чате фамилии не указаны.`
             }]);
           }
           return withNuances({
@@ -1912,7 +2233,7 @@
             badgeClass: "neutral",
             badgeText: "Нет в списке чата",
             explanation: "Имя «" + profile.firstName + "» не найдено среди подписанных тем в Telegram-чате «Философия».",
-            infoBanner: "В базе данных нет информации о вашей выбранной теме: работа могла выбираться вручную (в РПД тема реферата свободная) либо сообщение в чате Telegram было без фамилии/имени. Все 56 вопросов и 14 примерных тем РПД доступны ниже.",
+            infoBanner: "Нет информации о выбранной теме: работа могла выбираться вручную (по РПД тема свободная). Все 56 вопросов и 14 тем РПД доступны ниже.",
             matchedVariants: []
           });
         }
@@ -1936,43 +2257,45 @@
 
         let matchedHtml = "";
         if (res.commonText) {
+          const commonText = normalizeMultiline(res.commonText);
           matchedHtml += `
             <div class="task-box">
               <div class="task-box-title">
                 <span>Содержание задания</span>
-                <button type="button" class="small copy-btn" data-copy="${escapeHtml(res.commonText)}">Копировать</button>
+                <button type="button" class="small copy-btn" data-copy="${escapeHtml(commonText)}">${ico("copy", 14)} <span>Копировать</span></button>
               </div>
-              <div>${escapeHtml(res.commonText)}</div>
+              <div class="task-box-body">${escapeHtml(commonText)}</div>
             </div>`;
         }
         if (res.matchedVariants && res.matchedVariants.length) {
           res.matchedVariants.forEach((mv) => {
-            const fullCopy = `${mv.title}\n${mv.text || ""}`.trim();
+            const mvText = normalizeMultiline(mv.text || "");
+            const fullCopy = `${mv.title}\n${mvText}`.trim();
             matchedHtml += `
               <div class="task-box">
                 <div class="task-box-title">
                   <span>${escapeHtml(mv.title)}</span>
-                  <button type="button" class="small copy-btn" data-copy="${escapeHtml(fullCopy)}">Копировать</button>
+                  <button type="button" class="small copy-btn" data-copy="${escapeHtml(fullCopy)}">${ico("copy", 14)} <span>Копировать</span></button>
                 </div>
-                ${mv.text && mv.text !== mv.title.replace(/^Тема \d+\.\s*|^Вопрос \d+\.\s*/, "") ? `<div>${escapeHtml(mv.text)}</div>` : ""}
+                ${mvText && mvText !== mv.title.replace(/^Тема \d+\.\s*|^Вопрос \d+\.\s*/, "") ? `<div class="task-box-body">${escapeHtml(mvText)}</div>` : ""}
               </div>`;
           });
         }
 
         let bannerHtml = "";
         if (res.infoBanner) {
-          bannerHtml = `<div class="empty-notice" style="margin-top:8px;">ℹ️ ${escapeHtml(res.infoBanner)}</div>`;
+          bannerHtml = `<div class="empty-notice" style="margin-top:8px;">${ico("info", 16)}<div>${escapeHtml(res.infoBanner)}</div></div>`;
         }
 
         let nuancesHtml = "";
         if (res.nuances && res.nuances.length) {
-          nuancesHtml = `<div class="nuances-list">${res.nuances.map((n) => `<div class="nuance-item ${n.tone === "warn" ? "warn" : "info"}">${n.tone === "warn" ? "⚠️" : "ℹ️"} ${escapeHtml(n.text)}</div>`).join("")}</div>`;
+          nuancesHtml = `<div class="nuances-list">${res.nuances.map((n) => `<div class="nuance-item ${n.tone === "warn" ? "warn" : "info"}">${ico(n.tone === "warn" ? "alert" : "info", 16)}<div>${escapeHtml(n.text)}</div></div>`).join("")}</div>`;
         }
 
         let extraRpdHtml = "";
         if (work.extraRpdTopics && work.extraRpdTopics.length) {
           extraRpdHtml = `
-            <div style="margin-top:10px;font-weight:700;font-size:0.86rem;">Дополнительный перечень тем из РПД (${work.extraRpdTopics.length}):</div>
+            <div style="margin:10px 0 4px;font-weight:600;font-size:0.84rem;color:var(--text-muted);">Дополнительный перечень тем из РПД (<span class="mono">${work.extraRpdTopics.length}</span>):</div>
             ${work.extraRpdTopics.map((t) => `<div class="variant-item"><div class="variant-item-body" style="margin-top:0">${escapeHtml(t)}</div></div>`).join("")}`;
         }
 
@@ -1989,7 +2312,7 @@
             let rightTag = "";
             if (liveBooking) {
               const canUnbook = !state.usingSupabase || (myLastKey && normalizeRuKey(liveBooking.studentFio).includes(myLastKey));
-              rightTag = `<span class="badge warn">Занято (сайт): ${escapeHtml(liveBooking.studentFio)}</span>`;
+              rightTag = `<span class="badge warn">Занято: ${escapeHtml(liveBooking.studentFio)}</span>`;
               if (canUnbook) {
                 rightTag += ` <button type="button" class="small booking-btn book-topic-btn" data-book-work="${escapeHtml(work.id)}" data-book-var="${escapeHtml(it.id)}" data-book-action="unbook">Снять бронь</button>`;
               }
@@ -1999,12 +2322,13 @@
               rightTag = `<span class="badge neutral">Занято: ${escapeHtml(it.bookedBy)}</span>`;
             } else {
               if (isMine) rightTag = `<span class="badge ok">Ваш / кандидат</span>`;
-              else if (work.ruleType && work.ruleType.startsWith("chat_")) rightTag = `<span class="badge info">Не отмечено в чате</span>`;
+              else if (work.ruleType && work.ruleType.startsWith("chat_")) rightTag = `<span class="badge info">Не отмечено</span>`;
               if (isBookableWork) {
                 rightTag += ` <button type="button" class="small booking-btn book-topic-btn" data-book-work="${escapeHtml(work.id)}" data-book-var="${escapeHtml(it.id)}" data-book-action="book">Занять тему</button>`;
               }
             }
-            const bodyText = it.text && !String(it.title).includes(it.text) ? `<div class="variant-item-body">${escapeHtml(it.text)}</div>` : "";
+            const itText = normalizeMultiline(it.text || "");
+            const bodyText = itText && !String(it.title).includes(itText) ? `<div class="variant-item-body">${escapeHtml(itText)}</div>` : "";
             return `
               <div class="variant-item ${isMine ? "mine" : ""} ${isBooked ? "booked" : ""}">
                 <div class="variant-item-head">
@@ -2034,7 +2358,7 @@
           <div class="work-block">
             <div class="work-top">
               <div>
-                ${includeSubjectHeader ? `<div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:2px;">${escapeHtml(subject.name)} • ${escapeHtml(subject.teacher)}</div>` : ""}
+                ${includeSubjectHeader ? `<div style="font-size:0.78rem;font-weight:600;color:var(--accent);margin-bottom:3px;">${escapeHtml(subject.name)} · ${escapeHtml(subject.teacher)}</div>` : ""}
                 <div class="work-title">${escapeHtml(work.title)}</div>
                 <div class="work-sub">${escapeHtml(work.workType)}</div>
               </div>
@@ -2042,7 +2366,7 @@
             </div>
 
             <div class="calc-box ${calcTone}">
-              <strong>Расчёт / статус:</strong> ${escapeHtml(res.explanation)}
+              <strong>Расчёт:</strong> ${escapeHtml(res.explanation)}
             </div>
 
             ${bannerHtml}
@@ -2059,10 +2383,12 @@
             <div class="work-footer">
               ${hasList ? `
                 <button type="button" class="small toggle-variants-btn" data-target="all_${uid}" data-count="${listItems.length || work.extraRpdTopics.length}">
-                  ${state.openPanels.has("all_" + uid) ? "Скрыть список вариантов" : "Показать все варианты / темы"} (${listItems.length || work.extraRpdTopics.length})
+                  <span>${state.openPanels.has("all_" + uid) ? "Скрыть список вариантов" : "Показать все варианты / темы"} (<span class="mono">${listItems.length || work.extraRpdTopics.length}</span>)</span>
                 </button>
               ` : ""}
-              <button type="button" class="small open-title-gen-btn" data-title-subj="${escapeHtml(subject.id)}" data-title-work="${escapeHtml(work.id)}">📄 Титульник</button>
+              <button type="button" class="small open-title-gen-btn" data-title-subj="${escapeHtml(subject.id)}" data-title-work="${escapeHtml(work.id)}">
+                ${ico("fileText", 14)} <span>Титульник</span>
+              </button>
             </div>
             ${allVariantsHtml}
           </div>`;
@@ -2077,7 +2403,7 @@
         });
 
         if (!subjects.length) {
-          container.innerHTML = `<div class="card empty-notice">По запросу ничего не найдено.</div>`;
+          container.innerHTML = `<div class="card"><div class="empty-notice">${ico("info", 16)}<div>По запросу ничего не найдено.</div></div></div>`;
           return;
         }
 
@@ -2085,23 +2411,21 @@
           let bodyHtml = "";
           if (!subj.works || subj.works.length === 0) {
             bodyHtml = `
-              <div class="empty-notice">
-                ℹ️ ${escapeHtml(subj.noControlWorkNote || "В базе данных нет информации о контрольных работах.")}
-                Это может быть связано с тем, что работа выбиралась вручную на паре, либо тема находится в Telegram-чате (и даже если вы выбирали тему и писали сообщение об этом, ваша фамилия там не была указана).
+              <div class="empty-notice" style="margin-top:8px;">
+                ${ico("info", 16)}
+                <div>${escapeHtml(subj.noControlWorkNote || "В базе данных нет информации о контрольных работах.")} Это может быть связано с тем, что работа выбиралась вручную на паре, либо тема находится в Telegram-чате.</div>
               </div>`;
           } else {
-            bodyHtml = (subj.noControlWorkNote ? `<div class="empty-notice" style="margin-bottom:10px;">ℹ️ ${escapeHtml(subj.noControlWorkNote)}</div>` : "")
+            bodyHtml = (subj.noControlWorkNote ? `<div class="empty-notice" style="margin:10px 0 4px;">${ico("info", 16)}<div>${escapeHtml(subj.noControlWorkNote)}</div></div>` : "")
               + subj.works.map((w) => renderWorkCard(subj, w, false)).join("");
           }
 
           return `
             <article class="subject-card">
               <div class="subject-head">
-                <div>
-                  <h2>${escapeHtml(subj.name)}</h2>
-                  <div class="subject-meta">Преподаватель: ${escapeHtml(subj.teacher)}</div>
-                  <div class="subject-meta">Аттестация: ${escapeHtml(subj.attestation)} • ${escapeHtml(subj.firstPair)}</div>
-                </div>
+                <h2>${escapeHtml(subj.name)}</h2>
+                <div class="subject-meta">Преподаватель: ${escapeHtml(subj.teacher)}</div>
+                <div class="subject-meta">Аттестация: ${escapeHtml(subj.attestation)} · <span class="mono">${escapeHtml(subj.firstPair)}</span></div>
               </div>
               <div class="subject-body">${bodyHtml}</div>
             </article>`;
@@ -2135,11 +2459,11 @@
         });
 
         container.innerHTML = cards.length
-          ? cards.map((c) => `<div class="card" style="padding:12px;">${c}</div>`).join("")
-          : `<div class="card empty-notice">По выбранному фильтру или поисковому запросу работы не найдены.</div>`;
+          ? cards.map((c) => `<div class="card">${c}</div>`).join("")
+          : `<div class="card"><div class="empty-notice">${ico("info", 16)}<div>По выбранному фильтру или поисковому запросу работы не найдены.</div></div></div>`;
       }
 
-      // --- Group List & Supabase ---
+      // --- Group List & Sync ---
       function loadLocalGroupList() {
         const base = (window.GROUP_STUDENTS || []).map((s) => ({ ...s, source: "base" }));
         let custom = [];
@@ -2169,9 +2493,7 @@
         }
         try {
           const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${cfg.table || "group_102_students"}?select=*&order=num.asc`;
-          const resp = await fetch(endpoint, {
-            headers: supabaseHeaders(cfg)
-          });
+          const resp = await fetch(endpoint, { headers: supabaseHeaders(cfg) });
           if (!resp.ok) throw new Error("HTTP " + resp.status);
           const rows = await resp.json();
           const map = new Map();
@@ -2182,12 +2504,11 @@
             firstName: r.first_name || r.firstName || "",
             middleName: r.middle_name || r.middleName || "",
             recordBook: r.record_book || r.recordBook || "",
-            source: "supabase"
+            source: "remote"
           }));
           state.groupList = Array.from(map.values());
           state.usingSupabase = true;
         } catch (err) {
-          console.warn("Supabase fallback to localStorage:", err);
           state.usingSupabase = false;
           loadLocalGroupList();
         }
@@ -2196,23 +2517,14 @@
       }
 
       function updateDbModeUI() {
-        const pill = document.getElementById("dbModePill");
         const syncBtn = document.getElementById("syncGroupBtn");
         const note = document.getElementById("groupStatusNote");
         if (state.usingSupabase) {
-          if (pill) {
-            pill.textContent = "Supabase подключён";
-            pill.className = "pill live";
-          }
           if (syncBtn) syncBtn.classList.remove("section-hidden");
-          if (note) note.textContent = "Синхронизировано с общей базой Supabase.";
+          if (note) note.textContent = "Синхронизировано с общим списком группы. Нажмите «Это я», чтобы подставить свой профиль.";
         } else {
-          if (pill) {
-            pill.textContent = "Локальный режим (localStorage)";
-            pill.className = "pill";
-          }
           if (syncBtn) syncBtn.classList.add("section-hidden");
-          if (note) note.textContent = "Предустановлено 30 человек по списку группы (локальный режим до подключения ключей Supabase).";
+          if (note) note.textContent = "Предустановлено 30 человек по списку группы. Нажмите «Это я», чтобы мгновенно подставить профиль.";
         }
       }
 
@@ -2243,14 +2555,13 @@
           const fullFio = `${s.lastName} ${s.firstName}${s.middleName ? " " + s.middleName : ""}`;
           return `
             <tr class="${isMe ? "is-me" : ""}">
-              <td><strong>${s.num}</strong></td>
+              <td class="mono"><strong>${s.num}</strong></td>
               <td>${escapeHtml(fullFio)}</td>
-              <td>${s.recordBook ? escapeHtml(s.recordBook) : '<span style="color:var(--text-muted)">—</span>'}</td>
+              <td class="mono">${s.recordBook ? escapeHtml(s.recordBook) : '<span style="color:var(--text-subtle)">—</span>'}</td>
               <td><button type="button" class="small pick-student-btn" data-num="${s.num}">Это я</button></td>
             </tr>`;
         }).join("") || `<tr><td colspan="4" style="color:var(--text-muted)">Никто не найден</td></tr>`;
 
-        // Update datalist
         const dl = document.getElementById("surnamesList");
         dl.innerHTML = state.groupList
           .slice()
@@ -2282,14 +2593,6 @@
         if (titleFio) titleFio.placeholder = `${pick.lastName} ${pick.firstName}`;
       }
 
-      function setProfileFieldsCollapsed(collapsed) {
-        const fields = document.getElementById("profileFormFields");
-        const btn = document.getElementById("toggleProfileEditBtn");
-        if (!fields || !btn) return;
-        fields.classList.toggle("section-hidden", Boolean(collapsed));
-        btn.textContent = collapsed ? "Изменить профиль" : "Свернуть";
-      }
-
       function fillProfileInputs(p) {
         document.getElementById("inputLastName").value = p?.lastName || "";
         document.getElementById("inputFirstName").value = p?.firstName || "";
@@ -2298,34 +2601,35 @@
       }
 
       function renderProfileSummary() {
-        const box = document.getElementById("profileSummary");
+        const bar = document.getElementById("headerProfileBar");
         const nuancesBox = document.getElementById("profileNuances");
         const p = state.profile;
-        if (!p) {
-          box.classList.add("section-hidden");
-          box.innerHTML = "";
-          if (nuancesBox) {
-            nuancesBox.classList.add("section-hidden");
-            nuancesBox.innerHTML = "";
+        if (bar) {
+          if (!p) {
+            bar.innerHTML = `
+              <div class="hp-info hp-empty">${ico("user", 14)}<span>Профиль не указан</span></div>
+              <div class="hp-div"></div>
+              <button type="button" id="openProfileModalBtn" class="hp-btn">Указать</button>
+            `;
+          } else {
+            bar.innerHTML = `
+              <div class="hp-info">
+                <span class="hp-name">${escapeHtml(p.lastName)} ${escapeHtml(p.firstName)}</span>
+                <span class="hp-dot">·</span>
+                <span class="mono">№ ${escapeHtml(p.recordBook)}</span>
+                <span class="hp-dot">·</span>
+                <span class="mono">Список ${escapeHtml(p.groupNumber)}</span>
+              </div>
+              <div class="hp-div"></div>
+              <button type="button" id="openProfileModalBtn" class="hp-btn">Изменить</button>
+            `;
           }
-          return;
         }
-        const firstLetter = p.lastName.toUpperCase().charAt(0);
-        const lastDigit = String(p.recordBook).slice(-1);
-        const parity = Number(p.groupNumber) % 2 !== 0 ? "нечётный" : "чётный";
-        box.classList.remove("section-hidden");
-        box.innerHTML = `
-          <span><strong>Студент:</strong> ${escapeHtml(p.lastName)} ${escapeHtml(p.firstName)}</span>
-          <span><strong>1-я буква фамилии:</strong> ${escapeHtml(firstLetter)}</span>
-          <span><strong>Зачётка № ${escapeHtml(p.recordBook)}</strong> (последняя цифра: <strong>${escapeHtml(lastDigit)}</strong>)</span>
-          <span><strong>В списке группы: № ${escapeHtml(p.groupNumber)}</strong> (${parity})</span>
-        `;
         if (nuancesBox) {
-          const pNuances = getProfileNuances(p);
+          const pNuances = p ? getProfileNuances(p) : [];
           if (pNuances.length) {
             nuancesBox.classList.remove("section-hidden");
-            nuancesBox.innerHTML = `<div class="nuances-title">На что обратить внимание по вашему профилю</div>` +
-              pNuances.map((n) => `<div class="nuance-item ${n.tone === "warn" ? "warn" : "info"}">${n.tone === "warn" ? "⚠️" : "ℹ️"} ${escapeHtml(n.text)}</div>`).join("");
+            nuancesBox.innerHTML = pNuances.map((n) => `<div class="nuance-item ${n.tone === "warn" ? "warn" : "info"}">${ico(n.tone === "warn" ? "alert" : "info", 16)}<div>${escapeHtml(n.text)}</div></div>`).join("");
           } else {
             nuancesBox.classList.add("section-hidden");
             nuancesBox.innerHTML = "";
@@ -2335,10 +2639,10 @@
 
       // --- Teachers, Calendar, ICS ---
       const TEACHER_CONTACTS = {
-        latin: "Сдача КР: СЭО «Фемида» (обязательно не позднее чем за 2 недели до сессии) + устный доклад и 1-й куплет «Gaudeamus» на зачёте.",
+        latin: "Сдача КР: СЭО «Фемида» (не позднее чем за 2 недели до сессии) + устный доклад и 1-й куплет «Gaudeamus» на зачёте.",
         law_enforcement: "Контрольная работа (2 задачи своего варианта). Канал сдачи уточнить на паре (лекция 03.12 / 1-й семинар 04.12).",
         ityud: "e-mail доступа на ЯндексДиск: b.a.rgup@yandex.ru | Скриншот теста: СЭО «Фемида» | Практические семинары: ауд. 504 Пк.",
-        tgp: "КР: уточнить комплект и канал сдачи 02.12. Курсовые по ТГП (всего 10 человек по списку, остальным не нужна): руководитель д.ю.н., доцент Стус Н.В.",
+        tgp: "КР: уточнить комплект и канал сдачи 02.12. Курсовые по ТГП (10 человек по списку, остальным не нужна): руководитель д.ю.н., доцент Стус Н.В.",
         history_rf: "Консультация: 26.12.2026, 13:20, ауд. 703 (сдача доклада до 12 стр. + презентации 10–15 слайдов).",
         igpr: "Консультация: 29.12.2026, 17:00, ауд. 302 (сдача доклада до 12 стр. + презентации 10–15 слайдов).",
         philosophy: "Творческая КР / реферат (5–7 стр.). Уточнить канал сдачи на лекции 02.12 или семинаре 15.12.",
@@ -2347,7 +2651,7 @@
         org: "Письменной КР в базе нет — устная подготовка к 4 темам семинаров (№ 2, 5, 11, 17).",
         rhetoric: "Лекция 10.12, семинары 21.12 и 28.12. Уточнить формат аттестации и задания с первой лекции.",
         roman_law: "1-й семинар 08.12 (+ лекции с 07.12). Уточнить форму аттестации и наличие КР.",
-        bzd: "Дифференцированный зачёт + КР (СЭО «Фемида», 17–25 стр., одинарный интервал 1,0!) + доклады на семинары 1 и 2 + конспект лекций 1–4 в тетрадь.",
+        bzd: "Дифференцированный зачёт + КР (СЭО «Фемида», 17–25 стр., одинарный интервал 1,0) + доклады на семинары + конспект лекций 1–4 в тетрадь.",
         ethics: "Лекция 10.12, семинары 22.12 и 24.12. Уточнить форму аттестации у преподавателя."
       };
 
@@ -2374,25 +2678,25 @@
           return `
             <article class="teacher-card">
               <div>
-                <div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:3px;">${escapeHtml(subj.name)}</div>
+                <div style="font-size:0.78rem;font-weight:600;color:var(--accent);margin-bottom:3px;">${escapeHtml(subj.name)}</div>
                 <div class="teacher-name">${escapeHtml(fio)}</div>
                 ${deg ? `<div class="teacher-deg">${escapeHtml(deg)}</div>` : ""}
                 <div class="work-details" style="margin-top:8px;">
                   <div><strong>Аттестация:</strong> ${escapeHtml(subj.attestation)}</div>
                   ${contact ? `<div><strong>Сдача / контакты:</strong> ${escapeHtml(contact)}</div>` : ""}
-                  <div><strong>Пар в сессии:</strong> ${pairs.length}${first ? ` (ближайшая: ${escapeHtml(first.date)} ${escapeHtml(first.startTime)}, ауд. ${escapeHtml(first.room)}, ${escapeHtml(first.type)})` : ""}</div>
+                  <div><strong>Пар в сессии:</strong> <span class="mono">${pairs.length}</span>${first ? ` (ближайшая: <span class="mono">${escapeHtml(first.date)} ${escapeHtml(first.startTime)}</span>, <span class="mono">Ауд. ${escapeHtml(first.room)}</span>, ${escapeHtml(first.type)})` : ""}</div>
                 </div>
               </div>
               <div class="teacher-actions">
-                <button type="button" class="small copy-btn" data-copy="${escapeHtml(fio)}">Копировать ФИО</button>
-                <button type="button" class="small jump-subject-btn" data-subject-short="${escapeHtml(subj.shortName)}">К работам →</button>
+                <button type="button" class="small copy-btn" data-copy="${escapeHtml(fio)}">${ico("copy", 14)} <span>Копировать ФИО</span></button>
+                <button type="button" class="small jump-subject-btn" data-subject-short="${escapeHtml(subj.shortName)}"><span>К работам</span> ${ico("arrowRight", 14)}</button>
               </div>
             </article>`;
         }).filter(Boolean);
 
         container.innerHTML = cards.length
           ? cards.join("")
-          : `<div class="empty-notice" style="grid-column:1/-1;">По запросу преподаватели не найдены.</div>`;
+          : `<div class="card" style="grid-column:1/-1;"><div class="empty-notice">${ico("info", 16)}<div>По запросу преподаватели не найдены.</div></div></div>`;
       }
 
       function renderCalendarTab() {
@@ -2417,12 +2721,11 @@
           byDateAll.get(item.isoDate).push(item);
         });
 
-        // Build session calendar grid (Mon..Sun; starts Mon 30.11.2026 before Tue 01.12.2026)
         const dows = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
         let gridHtml = dows.map((d) => `<div class="cal-head">${d}</div>`).join("");
         const calCells = [{
           iso: "2026-11-30",
-          labelHtml: `30 <small style="font-weight:500;font-size:0.68em;opacity:0.85;">ноя</small>`
+          labelHtml: `30 <small style="font-weight:400;font-size:10px;opacity:0.8;">ноя</small>`
         }];
         for (let day = 1; day <= 31; day++) {
           const dd = String(day).padStart(2, "0");
@@ -2436,8 +2739,8 @@
           const cls = `cal-day${hasCls ? " has-classes" : ""}${hasCons ? " has-consult" : ""}${isSel ? " selected" : ""}`;
           gridHtml += `
             <button type="button" class="${cls}" data-date="${cell.iso}" ${hasCls ? "" : "disabled"}>
-              <span class="cal-num">${cell.labelHtml}</span>
-              ${hasCls ? `<span class="cal-badge">${dayItems.length} ${pluralRu(dayItems.length, "пара", "пары", "пар")}</span>` : `<span style="font-size:0.68rem;opacity:0.45;">—</span>`}
+              <span class="cal-num mono">${cell.labelHtml}</span>
+              ${hasCls ? `<span class="cal-badge mono">${dayItems.length} ${pluralRu(dayItems.length, "пара", "пары", "пар")}</span>` : `<span class="mono" style="opacity:0.35;">—</span>`}
             </button>`;
         });
         gridEl.innerHTML = gridHtml;
@@ -2465,7 +2768,7 @@
 
         const sortedDates = Array.from(byDateFiltered.keys()).sort();
         if (!sortedDates.length) {
-          listEl.innerHTML = `<div class="empty-notice">По выбранным фильтрам занятий не найдено.</div>`;
+          listEl.innerHTML = `<div class="card"><div class="empty-notice">${ico("info", 16)}<div>По выбранным фильтрам занятий не найдено.</div></div></div>`;
           return;
         }
 
@@ -2485,22 +2788,22 @@
               if (mainWork) {
                 const wRes = calculateWorkResult(mainWork, state.profile);
                 if (wRes && wRes.badgeText) {
-                  variantChip = `<span class="badge ${wRes.badgeClass}" style="margin-top:4px;display:inline-block;">${escapeHtml(wRes.badgeText)}</span>`;
+                  variantChip = `<span class="badge ${wRes.badgeClass}" style="margin-top:5px;">${escapeHtml(wRes.badgeText)}</span>`;
                 }
               }
             }
             return `
               <div class="lesson-row">
                 <div>
-                  <div class="lesson-time">${escapeHtml(r.time)}</div>
-                  <span class="lesson-room">Пара № ${r.pair} • Ауд. ${escapeHtml(r.room)}</span>
+                  <div class="lesson-time mono">${escapeHtml(r.time)}</div>
+                  <span class="lesson-room mono">Пара № ${r.pair} · Ауд. ${escapeHtml(r.room)}</span>
                 </div>
                 <div>
-                  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:3px;">
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
                     <span class="lesson-type ${tCls}">${escapeHtml(r.type)}</span>
                     <span class="badge neutral">${r.isStream ? "Поток (гр. 1–5)" : "Только гр. 102"}</span>
                   </div>
-                  <div style="font-weight:700;font-size:0.93rem;">${escapeHtml(r.subjectName)}</div>
+                  <div style="font-weight:600;font-size:0.93rem;">${escapeHtml(r.subjectName)}</div>
                   <div class="work-sub">${escapeHtml(r.teacher)}</div>
                   ${variantChip}
                 </div>
@@ -2510,8 +2813,8 @@
           return `
             <div class="day-group">
               <div class="day-group-head">
-                <span>${escapeHtml(headDate)} — ${escapeHtml(headDow)}</span>
-                <span class="badge info">${rows.length} ${pluralRu(rows.length, "занятие", "занятия", "занятий")}</span>
+                <span><span class="mono" style="margin-right:6px;">${escapeHtml(headDate)}</span>${escapeHtml(headDow)}</span>
+                <span class="badge info mono">${rows.length} ${pluralRu(rows.length, "занятие", "занятия", "занятий")}</span>
               </div>
               ${rowsHtml}
             </div>`;
@@ -2610,9 +2913,7 @@
         try {
           const tbl = cfg.bookingsTable || "group_102_bookings";
           const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${tbl}?select=*`;
-          const resp = await fetch(endpoint, {
-            headers: supabaseHeaders(cfg)
-          });
+          const resp = await fetch(endpoint, { headers: supabaseHeaders(cfg) });
           if (!resp.ok) throw new Error("HTTP " + resp.status);
           const rows = await resp.json();
           const map = {};
@@ -2623,12 +2924,11 @@
               variantId: Number(r.variant_id),
               studentFio: r.student_fio,
               studentNum: r.student_num,
-              source: "supabase"
+              source: "remote"
             };
           });
           state.liveBookings = map;
-        } catch (err) {
-          console.warn("Supabase bookings fallback to localStorage:", err);
+        } catch (_) {
           loadLocalBookings();
         }
         renderSubjectsMode();
@@ -2643,10 +2943,8 @@
         const useRemote = Boolean(state.usingSupabase && cfg.url && cfg.anonKey);
 
         if (!existing && !state.profile) {
-          const msgEl = document.getElementById("profileMsg");
-          showMsg(msgEl, "Чтобы занять тему, сначала заполните и сохраните свой профиль студента выше.", "info");
-          const sec = document.getElementById("profileSection");
-          if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+          showMsg(document.getElementById("profileMsg"), "Чтобы занять тему, сначала заполните и сохраните свой профиль.", "info");
+          openProfileModal("#inputLastName");
           return;
         }
 
@@ -2655,15 +2953,11 @@
             try {
               const tbl = cfg.bookingsTable || "group_102_bookings";
               const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${tbl}?booking_key=eq.${encodeURIComponent(key)}`;
-              const resp = await fetch(endpoint, {
-                method: "DELETE",
-                headers: supabaseHeaders(cfg)
-              });
+              const resp = await fetch(endpoint, { method: "DELETE", headers: supabaseHeaders(cfg) });
               if (!resp.ok) throw new Error("HTTP " + resp.status);
               await syncBookingsFromSupabase();
               return;
-            } catch (err) {
-              console.warn("Booking delete error:", err);
+            } catch (_) {
               return;
             }
           }
@@ -2696,8 +2990,7 @@
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             await syncBookingsFromSupabase();
             return;
-          } catch (err) {
-            console.warn("Booking save error:", err);
+          } catch (_) {
             return;
           }
         }
@@ -2733,7 +3026,10 @@
             let rel = "";
             if (mins < 60) rel = `через ${mins} мин`;
             else if (mins < 24 * 60) rel = `через ${Math.floor(mins / 60)} ч ${mins % 60} мин`;
-            else rel = `через ${Math.floor(mins / (24 * 60))} дн`;
+            else {
+              const days = Math.floor(mins / (24 * 60));
+              rel = days === 1 ? "завтра" : `через ${days} ${pluralRu(days, "день", "дня", "дней")}`;
+            }
             return { mode: "upcoming", lesson: it, diffMs, label: `Ближайшая пара (${rel})` };
           }
         }
@@ -2753,11 +3049,11 @@
               <div>
                 <div class="dash-label">${escapeHtml(nextInfo.label)}</div>
                 <div class="dash-main">${escapeHtml(l.subjectName)}</div>
-                <div class="dash-sub" style="margin-top:4px;">${escapeHtml(l.date)} (${escapeHtml(l.dow)}) • ${escapeHtml(l.time)} • <strong>Ауд. ${escapeHtml(l.room)}</strong></div>
-                <div class="dash-sub">${escapeHtml(l.type)} • ${escapeHtml(l.teacher)}</div>
+                <div class="dash-sub" style="margin-top:4px;"><span class="mono">${escapeHtml(l.date)}</span> (${escapeHtml(l.dow)}) · <span class="mono">${escapeHtml(l.time)}</span> · <strong class="mono" style="color:var(--text);">Ауд. ${escapeHtml(l.room)}</strong></div>
+                <div class="dash-sub">${escapeHtml(l.type)} · ${escapeHtml(l.teacher)}</div>
               </div>
               <div style="margin-top:4px;">
-                <button type="button" class="small jump-cal-date-btn" data-date="${escapeHtml(l.isoDate)}">Открыть этот день в календаре →</button>
+                <button type="button" class="small jump-cal-date-btn" data-date="${escapeHtml(l.isoDate)}"><span>Открыть день в календаре</span> ${ico("arrowRight", 14)}</button>
               </div>
             </div>`;
         } else {
@@ -2765,8 +3061,8 @@
             <div class="dash-card">
               <div>
                 <div class="dash-label">${escapeHtml(nextInfo.label)}</div>
-                <div class="dash-main">Все 90 пар по графику 30.11–29.12 прошли</div>
-                <div class="dash-sub" style="margin-top:4px;">Даты экзаменов и зачётов после 29.12.2026 уточняйте в деканате или у старосты группы.</div>
+                <div class="dash-main">Все <span class="mono">90</span> пар по графику прошли</div>
+                <div class="dash-sub" style="margin-top:4px;">Даты экзаменов и зачётов после <span class="mono">29.12.2026</span> уточняйте в деканате или у старосты группы.</div>
               </div>
             </div>`;
         }
@@ -2788,16 +3084,16 @@
           ${leftHtml}
           <div class="dash-card">
             <div>
-              <div class="dash-label">Прогресс по работам (${allWorks.length})</div>
-              <div class="dash-main">Сдано / в Фемиде: ${doneTotal} из ${allWorks.length} (${pct}%)</div>
-              <div class="progress-bar-wrap" style="margin:6px 0;"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
-              <div class="dash-sub">Зачтено: <strong>${cPassed}</strong> • В Фемиде: <strong>${cUploaded}</strong> • В работе: <strong>${cInProg}</strong> • Осталось: <strong>${cNotStarted}</strong></div>
+              <div class="dash-label">Прогресс по работам</div>
+              <div class="dash-figure">${doneTotal}<span style="color:var(--text-subtle);"> / ${allWorks.length}</span><span class="dash-figure-pct">${pct}%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" style="transform:scaleX(${(pct / 100).toFixed(4)})"></div></div>
+              <div class="dash-sub">Зачтено: <span class="mono">${cPassed}</span> · В Фемиде: <span class="mono">${cUploaded}</span> · В работе: <span class="mono">${cInProg}</span> · Осталось: <span class="mono">${cNotStarted}</span></div>
             </div>
-            <div class="dash-sub">Консультации: 26.12 (13:20, ауд. 703 Ист. РФ) • 29.12 (17:00, ауд. 302 ИГПР)</div>
+            <div class="dash-sub">Консультации: <span class="mono">26.12</span> (<span class="mono">13:20</span>, <span class="mono">Ауд. 703</span> Ист. РФ) · <span class="mono">29.12</span> (<span class="mono">17:00</span>, <span class="mono">Ауд. 302</span> ИГПР)</div>
           </div>`;
       }
 
-      // --- Pure-JS .docx Title Page Generator (PKZIP STORE + CRC32 + OOXML) ---
+      // --- Pure-JS .docx Title Page Generator ---
       const CRC32_TABLE = (() => {
         const tbl = new Uint32Array(256);
         for (let i = 0; i < 256; i++) {
@@ -3053,7 +3349,7 @@
   <fills count="4">
     <fill><patternFill patternType="none"/></fill>
     <fill><patternFill patternType="gray125"/></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FF27272A"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF181816"/></patternFill></fill>
     <fill><patternFill patternType="solid"><fgColor rgb="FFFFF6E0"/></patternFill></fill>
   </fills>
   <borders count="2">
@@ -3122,8 +3418,8 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
         trackMetrikaGoal("download_xlsx");
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
       function populateTitleSubjectSelect() {
@@ -3206,8 +3502,8 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showMsg(document.getElementById("titleGenMsg"), "Готовый титульный лист (.docx) сформирован и скачан!", "ok");
         trackMetrikaGoal("download_docx", { subject: subj ? subj.id : "" });
+        showMsg(document.getElementById("titleGenMsg"), "Готовый титульный лист (.docx) сформирован и скачан.", "ok");
       }
 
       // --- Exam Trainer ---
@@ -3260,7 +3556,7 @@
         if (pendingEl) {
           const pending = Array.isArray(window.EXAM_PENDING_SUBJECTS) ? window.EXAM_PENDING_SUBJECTS : [];
           pendingEl.textContent = pending.length
-            ? `Пока нет выгруженных списков вопросов в локальных РПД: ${pending.join(", ")}. Появятся файлы с кафедры — добавим сюда.`
+            ? `Пока нет выгруженных перечней вопросов: ${pending.join(", ")}. Появятся файлы с кафедры — добавим сюда.`
             : "";
         }
       }
@@ -3283,14 +3579,14 @@
           const topicTag = item.topic ? `<span class="exam-q-tag">${escapeHtml(item.topic)}</span>` : "";
           const ansBlock = item.answer
             ? `<div style="margin-top:8px;">
-                 <button type="button" class="small exam-reveal-btn">👁 Показать перевод</button>
+                 <button type="button" class="small exam-reveal-btn">${ico("eye", 14)} <span>Показать перевод</span></button>
                  <div class="exam-q-answer section-hidden"><strong>Перевод / значение:</strong> ${escapeHtml(item.answer)}</div>
                </div>`
             : "";
           return `
             <div class="exam-ticket-item">
               <div class="exam-q-head">
-                <span class="exam-q-num">№ ${escapeHtml(item.num)}</span>
+                <span class="exam-q-num mono">№ ${escapeHtml(item.num)}</span>
                 ${ticketLabel}
                 ${topicTag}
               </div>
@@ -3386,7 +3682,7 @@
 
         const subj = getSelectedExamSubject();
         if (!subj) {
-          listEl.innerHTML = `<div class="empty-notice">Список вопросов пока не загружен.</div>`;
+          listEl.innerHTML = `<div class="empty-notice">${ico("info", 16)}<div>Список вопросов пока не загружен.</div></div>`;
           return;
         }
         const pool = getFilteredExamPool(subj, state.examSection);
@@ -3400,14 +3696,16 @@
         const hasAnswers = (subj.questions || []).some((item) => Boolean(item.answer));
         if (toggleAnsBtn) {
           toggleAnsBtn.classList.toggle("section-hidden", !hasAnswers);
-          toggleAnsBtn.textContent = state.examShowListAnswers ? "🙈 Скрыть переводы" : "👁 Показать переводы";
+          toggleAnsBtn.innerHTML = state.examShowListAnswers
+            ? `${ico("eyeOff", 14)} <span>Скрыть переводы</span>`
+            : `${ico("eye", 14)} <span>Показать переводы</span>`;
         }
 
         if (titleEl) titleEl.textContent = `Полный список вопросов — ${subj.shortName}`;
         if (countEl) countEl.textContent = `Показано ${filtered.length} из ${pool.length}`;
 
         if (!filtered.length) {
-          listEl.innerHTML = `<div class="empty-notice">По вашему запросу вопросы не найдены.</div>`;
+          listEl.innerHTML = `<div class="empty-notice">${ico("info", 16)}<div>По вашему запросу вопросы не найдены.</div></div>`;
           return;
         }
 
@@ -3418,7 +3716,7 @@
             : "";
           return `
             <div class="exam-q-row">
-              <span class="exam-q-num">№ ${escapeHtml(item.num)}</span>
+              <span class="exam-q-num mono">№ ${escapeHtml(item.num)}</span>
               <div class="exam-q-row-body">
                 <div>${topicHtml}${escapeHtml(item.text)}</div>
                 ${ansHtml}
@@ -3450,11 +3748,11 @@
           }
           if (pillsEl) {
             pillsEl.classList.remove("section-hidden");
-            const allBtn = `<button type="button" class="exam-pill${state.examSection === "all" ? " active" : ""}" data-exam-section="all">Все (${subj.questions.length})</button>`;
+            const allBtn = `<button type="button" class="exam-pill${state.examSection === "all" ? " active" : ""}" data-exam-section="all">Все (<span class="mono">${subj.questions.length}</span>)</button>`;
             const secBtns = sections.map((sec) => {
               const cnt = subj.questions.filter((item) => item.section === sec.id).length;
               const act = state.examSection === sec.id ? " active" : "";
-              return `<button type="button" class="exam-pill${act}" data-exam-section="${escapeHtml(sec.id)}">${escapeHtml(sec.label)} (${cnt})</button>`;
+              return `<button type="button" class="exam-pill${act}" data-exam-section="${escapeHtml(sec.id)}">${escapeHtml(sec.label)} (<span class="mono">${cnt}</span>)</button>`;
             }).join("");
             pillsEl.innerHTML = allBtn + secBtns;
           }
@@ -3470,15 +3768,15 @@
           const attBadgeCls = subj.attestation === "Экзамен" ? "warn" : "info";
           metaEl.innerHTML = `
             <span class="badge ${attBadgeCls}">${escapeHtml(subj.attestation)}</span>
-            <span><strong>${escapeHtml(subj.name)}</strong> · ${escapeHtml(subj.teacher)}</span>
+            <span><strong style="color:var(--text);">${escapeHtml(subj.name)}</strong> · ${escapeHtml(subj.teacher)}</span>
             ${subj.formatNote ? `<span style="flex-basis:100%;">${escapeHtml(subj.formatNote)}</span>` : ""}
           `;
         }
 
         if (ticketBtn) {
-          ticketBtn.textContent = subj.ticketMode === "latin_pair"
-            ? "🎫 Случайный билет (термин + грамматика)"
-            : "🎫 Случайный билет (2 вопроса)";
+          ticketBtn.innerHTML = subj.ticketMode === "latin_pair"
+            ? `${ico("layers", 16)} <span>Случайный билет (термин + грамматика)</span>`
+            : `${ico("layers", 16)} <span>Случайный билет (2 вопроса)</span>`;
         }
 
         renderExamRandomStage();
@@ -3499,7 +3797,6 @@
 
       function switchTab(tabName) {
         state.activeTab = tabName;
-        trackMetrikaGoal("tab_" + tabName);
         document.querySelectorAll(".tab-btn").forEach((b) => {
           b.classList.toggle("active", b.dataset.tab === tabName);
         });
@@ -3510,11 +3807,12 @@
         document.getElementById("tabCalendar").classList.toggle("section-hidden", tabName !== "calendar");
         document.getElementById("tabUseful").classList.toggle("section-hidden", tabName !== "useful");
         document.getElementById("tabExams").classList.toggle("section-hidden", tabName !== "exams");
+        trackMetrikaGoal("tab_" + tabName);
       }
 
       // --- Event Listeners ---
       document.getElementById("themeToggle").addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
         const nextTheme = cur === "dark" ? "light" : "dark";
         applyTheme(nextTheme, true);
         trackMetrikaGoal("theme_toggle", { theme: nextTheme });
@@ -3524,25 +3822,9 @@
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
 
-      document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          trackMetrikaGoal("quick_btn_click", { button: btn.dataset.jumpTab });
-          switchTab(btn.dataset.jumpTab);
-          const tabsEl = document.querySelector(".tabs");
-          if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      document.getElementById("exportXlsxTopBtn").addEventListener("click", () => {
-        trackMetrikaGoal("quick_btn_click", { button: "xlsx" });
-        downloadScheduleXlsx();
-      });
+      document.getElementById("exportXlsxTopBtn").addEventListener("click", downloadScheduleXlsx);
       document.getElementById("exportXlsxBtn").addEventListener("click", downloadScheduleXlsx);
       document.getElementById("exportIcsBtn").addEventListener("click", downloadScheduleIcs);
-      document.getElementById("jumpTitleGenBtn").addEventListener("click", () => {
-        trackMetrikaGoal("quick_btn_click", { button: "title_gen" });
-        openTitleGenForWork();
-      });
       document.getElementById("titleSubjectSelect").addEventListener("change", () => syncTitleGenFields());
       document.getElementById("downloadDocxBtn").addEventListener("click", downloadTitlePageDocx);
       document.getElementById("allWorksStatusFilter").addEventListener("change", renderAllWorksMode);
@@ -3564,12 +3846,13 @@
         const btn = document.getElementById("examCopyRandomBtn");
         const text = (btn && btn.dataset.examCopy) || "";
         if (!text) return;
-        trackMetrikaGoal("copy_click", { kind: "exam_question" });
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
-            const old = btn.textContent;
-            btn.textContent = "Скопировано ✓";
-            setTimeout(() => { btn.textContent = old; }, 1400);
+            trackMetrikaGoal("copy_click", { kind: "exam_question" });
+            btn.innerHTML = `${ico("check", 14)} <span>Скопировано</span>`;
+            setTimeout(() => {
+              btn.innerHTML = `${ico("copy", 14)} <span>Скопировать</span>`;
+            }, 1400);
           }).catch(() => {});
         }
       });
@@ -3596,12 +3879,22 @@
         renderCalendarTab();
       });
 
-      document.getElementById("openGroupPickBtn").addEventListener("click", () => {
-        switchTab("group");
-        document.getElementById("tabGroup").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("closeProfileModalBtn").addEventListener("click", closeProfileModal);
+      document.getElementById("profileModal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeProfileModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const modal = document.getElementById("profileModal");
+          if (modal && !modal.classList.contains("section-hidden")) closeProfileModal();
+        }
       });
 
-      // Autofill group number when matching exact student surname+name
+      document.getElementById("openGroupPickBtn").addEventListener("click", () => {
+        closeProfileModal();
+        switchTab("group");
+      });
+
       function tryAutoMatchGroupNum() {
         const ln = normalizeRuKey(document.getElementById("inputLastName").value);
         const fn = normalizeRuKey(document.getElementById("inputFirstName").value);
@@ -3649,39 +3942,28 @@
         };
         state.profile = profile;
         localStorage.setItem(STORAGE_PROFILE, JSON.stringify(profile));
-        fillProfileInputs(profile);
-        showMsg(msgEl, "Профиль сохранён! Варианты и темы пересчитаны.", "ok");
-        rerenderAll();
         trackMetrikaGoal("profile_submit");
+        fillProfileInputs(profile);
+        showMsg(msgEl, "", "");
+        closeProfileModal();
+        rerenderAll();
         if (document.activeElement && typeof document.activeElement.blur === "function") {
           document.activeElement.blur();
         }
-        setProfileFieldsCollapsed(true);
         const subjSearchEl = document.getElementById("subjectSearch");
         if (subjSearchEl && subjSearchEl.value) {
           subjSearchEl.value = "";
           renderSubjectsMode();
         }
         switchTab("subjects");
-        const tabsNav = document.querySelector(".tabs");
-        if (tabsNav && tabsNav.scrollIntoView) {
-          tabsNav.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
       });
 
       document.getElementById("resetProfileBtn").addEventListener("click", () => {
         localStorage.removeItem(STORAGE_PROFILE);
         state.profile = null;
         fillProfileInputs(null);
-        setProfileFieldsCollapsed(false);
         showMsg(document.getElementById("profileMsg"), "", "");
         rerenderAll();
-      });
-
-      document.getElementById("toggleProfileEditBtn").addEventListener("click", () => {
-        const fields = document.getElementById("profileFormFields");
-        if (!fields) return;
-        setProfileFieldsCollapsed(!fields.classList.contains("section-hidden"));
       });
 
       document.getElementById("subjectSearch").addEventListener("input", renderSubjectsMode);
@@ -3691,8 +3973,15 @@
       document.getElementById("groupSort").addEventListener("change", renderGroupTable);
       document.getElementById("syncGroupBtn").addEventListener("click", syncGroupFromSupabase);
 
-      // Delegated clicks for "Показать все варианты", "Копировать", "Это я"
+      // Delegated clicks
       document.addEventListener("click", (e) => {
+        if (e.target.closest("#openProfileModalBtn")) {
+          fillProfileInputs(state.profile);
+          showMsg(document.getElementById("profileMsg"), "", "");
+          openProfileModal("#inputLastName");
+          return;
+        }
+
         const toggleBtn = e.target.closest(".toggle-variants-btn");
         if (toggleBtn) {
           const targetId = toggleBtn.dataset.target;
@@ -3702,10 +3991,8 @@
             if (isOpen) {
               state.openPanels.add(targetId);
               trackMetrikaGoal("toggle_variants", { work_id: (targetId || "").split("__").pop() || targetId });
-            } else {
-              state.openPanels.delete(targetId);
-            }
-            toggleBtn.textContent = (isOpen ? "Скрыть список вариантов" : "Показать все варианты / темы") + ` (${toggleBtn.dataset.count})`;
+            } else state.openPanels.delete(targetId);
+            toggleBtn.innerHTML = `<span>${isOpen ? "Скрыть список вариантов" : "Показать все варианты / темы"} (<span class="mono">${escapeHtml(toggleBtn.dataset.count)}</span>)</span>`;
           }
           return;
         }
@@ -3733,7 +4020,7 @@
           state.selectedCalDate = jumpCalBtn.dataset.date;
           switchTab("calendar");
           renderCalendarTab();
-          const tabsEl = document.querySelector(".tabs");
+          const tabsEl = document.querySelector(".nav-shell");
           if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: "smooth" });
           return;
         }
@@ -3741,14 +4028,13 @@
         const copyBtn = e.target.closest(".copy-btn");
         if (copyBtn) {
           const text = copyBtn.dataset.copy || "";
-          const kind = copyBtn.closest(".teacher-card") ? "teacher" : (copyBtn.closest(".work-block") ? "work" : "gost");
-          trackMetrikaGoal("copy_click", { kind });
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(() => {
-              const old = copyBtn.textContent;
-              copyBtn.textContent = "Скопировано ✓";
-              setTimeout(() => { copyBtn.textContent = old; }, 1400);
-            });
+              trackMetrikaGoal("copy_click", { kind: "card_copy" });
+              const oldHtml = copyBtn.innerHTML;
+              copyBtn.innerHTML = `${ico("check", 14)} <span>Скопировано</span>`;
+              setTimeout(() => { copyBtn.innerHTML = oldHtml; }, 1400);
+            }).catch(() => {});
           }
           return;
         }
@@ -3759,7 +4045,7 @@
           document.getElementById("subjectSearch").value = shortName;
           renderSubjectsMode();
           switchTab("subjects");
-          const tabsEl = document.querySelector(".tabs");
+          const tabsEl = document.querySelector(".nav-shell");
           if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: "smooth" });
           return;
         }
@@ -3777,7 +4063,9 @@
           const ansEl = examRevealBtn.parentElement && examRevealBtn.parentElement.querySelector(".exam-q-answer");
           if (ansEl) {
             const isHidden = ansEl.classList.toggle("section-hidden");
-            examRevealBtn.textContent = isHidden ? "👁 Показать перевод" : "🙈 Скрыть перевод";
+            examRevealBtn.innerHTML = isHidden
+              ? `${ico("eye", 14)} <span>Показать перевод</span>`
+              : `${ico("eyeOff", 14)} <span>Скрыть перевод</span>`;
           }
           return;
         }
@@ -3794,10 +4082,9 @@
               document.getElementById("inputRecordBook").value = student.recordBook;
               document.getElementById("profileForm").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
             } else {
-              setProfileFieldsCollapsed(false);
-              showMsg(document.getElementById("profileMsg"), `Выбран студент № ${student.num}: ${student.lastName} ${student.firstName}. Осталось ввести номер вашей зачётной книжки и нажать «Сохранить».`, "info");
-              document.getElementById("profileSection").scrollIntoView({ behavior: "smooth" });
-              document.getElementById("inputRecordBook").focus();
+              document.getElementById("inputRecordBook").value = "";
+              showMsg(document.getElementById("profileMsg"), `Выбран студент № ${student.num}: ${student.lastName} ${student.firstName}. Осталось указать номер зачётной книжки и нажать «Сохранить».`, "info");
+              openProfileModal("#inputRecordBook");
             }
           }
         }
@@ -3838,15 +4125,14 @@
             });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             await syncGroupFromSupabase();
-            showMsg(msgEl, "Данные сохранены в общую базу Supabase!", "ok");
+            showMsg(msgEl, "Данные сохранены в общем списке группы.", "ok");
             return;
           } catch (err) {
-            showMsg(msgEl, "Ошибка записи в Supabase (" + err.message + "). Проверьте RLS и ключи.", "err");
+            showMsg(msgEl, "Не удалось сохранить в общий список (" + err.message + ").", "err");
             return;
           }
         }
 
-        // Fallback localStorage
         let custom = [];
         try { custom = JSON.parse(localStorage.getItem(STORAGE_GROUP_CUSTOM) || "[]"); } catch (_) {}
         const entry = { num, lastName, firstName, middleName, recordBook };
@@ -3855,7 +4141,7 @@
         localStorage.setItem(STORAGE_GROUP_CUSTOM, JSON.stringify(custom));
         loadLocalGroupList();
         renderGroupTable();
-        showMsg(msgEl, "Сохранено локально (localStorage). Чтобы список стал общим для всей группы, подключите Supabase.", "ok");
+        showMsg(msgEl, "Данные сохранены на этом устройстве.", "ok");
       });
 
       // --- Init ---
@@ -3870,10 +4156,12 @@
         toggleTopicBooking,
         drawRandomExamQuestion,
         getExamSubjects,
+        openProfileModal,
+        closeProfileModal,
         pluralRu,
         toTitleCase,
         normalizeRuKey
-      }; // exposed for automated verification
+      };
       initTheme();
       applyRandomExamplePlaceholders();
       initExamControls();
@@ -3888,7 +4176,6 @@
       loadLocalGroupList();
       loadLocalBookings();
       fillProfileInputs(state.profile);
-      if (state.profile) setProfileFieldsCollapsed(true);
       syncGroupFromSupabase();
       syncBookingsFromSupabase();
       rerenderAll();
