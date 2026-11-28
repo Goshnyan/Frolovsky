@@ -1,0 +1,6 @@
+bot/.env
+bot/subscribers.json
+bot/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
