@@ -8,6 +8,23 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(114731279, "init", {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: true
+    });
+  </script>
+  <!-- /Yandex.Metrika counter -->
   <style>
     :root {
       --bg: #f5f6f9;
@@ -827,6 +844,7 @@
   </style>
 </head>
 <body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114731279" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <div class="container">
     <header class="topbar">
       <div class="brand-wrap">
@@ -1135,6 +1153,15 @@
       const STORAGE_GROUP_CUSTOM = "rgup102_group_custom_v1";
       const STORAGE_WORK_STATUS = "rgup102_work_status_v1";
       const STORAGE_LIVE_BOOKINGS = "rgup102_live_bookings_v1";
+      const METRIKA_ID = 114731279;
+
+      function trackMetrikaGoal(goalName, params) {
+        try {
+          if (typeof window.ym === "function") {
+            window.ym(METRIKA_ID, "reachGoal", goalName, params || undefined);
+          }
+        } catch (_) {}
+      }
 
       const state = {
         profile: null,
@@ -2305,6 +2332,7 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+        trackMetrikaGoal("download_ics");
       }
 
       const WORK_STATUS_OPTIONS = [
@@ -2825,6 +2853,7 @@
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         showMsg(document.getElementById("titleGenMsg"), "Готовый титульный лист (.docx) сформирован и скачан!", "ok");
+        trackMetrikaGoal("download_docx", { subject: subj ? subj.id : "" });
       }
 
       function rerenderAll() {
@@ -2840,6 +2869,7 @@
 
       function switchTab(tabName) {
         state.activeTab = tabName;
+        trackMetrikaGoal("tab_" + tabName);
         document.querySelectorAll(".tab-btn").forEach((b) => {
           b.classList.toggle("active", b.dataset.tab === tabName);
         });
@@ -2952,6 +2982,7 @@
         fillProfileInputs(profile);
         showMsg(msgEl, "Профиль сохранён! Варианты и темы пересчитаны.", "ok");
         rerenderAll();
+        trackMetrikaGoal("profile_submit");
       });
 
       document.getElementById("resetProfileBtn").addEventListener("click", () => {
