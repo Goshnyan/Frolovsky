@@ -605,6 +605,7 @@
     .dash-label {
       font-size: 12px;
       font-weight: 500;
+      font-variant-numeric: tabular-nums;
       color: var(--text-subtle);
     }
     .dash-figure {
@@ -3111,6 +3112,16 @@
 
       function getNextScheduleLesson(nowDate) {
         const now = nowDate instanceof Date ? nowDate : new Date();
+        const pad2 = (n) => String(n).padStart(2, "0");
+        const formatShortRem = (sec) => {
+          if (sec >= 3600) {
+            return `${Math.floor(sec / 3600)} ч ${pad2(Math.floor((sec % 3600) / 60))} мин ${pad2(sec % 60)} сек`;
+          }
+          if (sec >= 60) {
+            return `${Math.floor(sec / 60)} мин ${pad2(sec % 60)} сек`;
+          }
+          return `${sec} сек`;
+        };
         const sorted = (window.SCHEDULE_DATA || []).slice().sort((a, b) => a.isoDate.localeCompare(b.isoDate) || a.startTime.localeCompare(b.startTime) || a.pair - b.pair);
         for (let i = 0; i < sorted.length; i++) {
           const it = sorted[i];
@@ -3120,28 +3131,40 @@
           const startDt = new Date(y, m - 1, d, sh, sm, 0);
           const endDt = new Date(y, m - 1, d, eh, em, 0);
           if (endDt > now) {
+            const lessonKey = `${it.isoDate}|${it.startTime}|${it.pair}`;
             if (startDt <= now) {
-              return { mode: "now", lesson: it, diffMs: 0, label: "Сейчас идёт пара" };
+              const remMs = Math.max(0, endDt.getTime() - now.getTime());
+              const remSec = Math.max(0, Math.ceil(remMs / 1000));
+              return { mode: "now", lesson: it, diffMs: remMs, lessonKey, label: `Сейчас идёт пара (осталось ${formatShortRem(remSec)})` };
             }
             const diffMs = startDt.getTime() - now.getTime();
-            const mins = Math.round(diffMs / 60000);
+            const totalSec = Math.max(0, Math.ceil(diffMs / 1000));
             let rel = "";
-            if (mins < 60) rel = `через ${mins} мин`;
-            else if (mins < 24 * 60) rel = `через ${Math.floor(mins / 60)} ч ${mins % 60} мин`;
-            else {
-              const days = Math.floor(mins / (24 * 60));
-              rel = days === 1 ? "завтра" : `через ${days} ${pluralRu(days, "день", "дня", "дней")}`;
+            if (totalSec < 86400) {
+              rel = `через ${formatShortRem(totalSec)}`;
+            } else {
+              const days = Math.floor(totalSec / 86400);
+              const hours = Math.floor((totalSec % 86400) / 3600);
+              const mins = Math.floor((totalSec % 3600) / 60);
+              rel = days === 1
+                ? `завтра (${hours} ч ${pad2(mins)} мин)`
+                : `через ${days} ${pluralRu(days, "день", "дня", "дней")} ${hours} ч ${pad2(mins)} мин`;
             }
-            return { mode: "upcoming", lesson: it, diffMs, label: `Ближайшая пара (${rel})` };
+            return { mode: "upcoming", lesson: it, diffMs, lessonKey, label: `Ближайшая пара (${rel})` };
           }
         }
-        return { mode: "finished", lesson: null, diffMs: 0, label: "Декабрьский этап завершён" };
+        return { mode: "finished", lesson: null, diffMs: 0, lessonKey: "finished", label: "Декабрьский этап завершён" };
       }
+
+      let lastNextUpStateKey = "";
+      let nextUpTimerId = null;
+      let nextUpListenersBound = false;
 
       function renderNextUpWidget() {
         const box = document.getElementById("nextUpWidget");
         if (!box) return;
         const nextInfo = getNextScheduleLesson(new Date());
+        lastNextUpStateKey = `${nextInfo.mode}|${nextInfo.lessonKey || ""}`;
         const l = nextInfo.lesson;
 
         let leftHtml = "";
@@ -3149,7 +3172,7 @@
           leftHtml = `
             <div class="dash-card">
               <div>
-                <div class="dash-label">${escapeHtml(nextInfo.label)}</div>
+                <div class="dash-label" id="nextUpLabel">${escapeHtml(nextInfo.label)}</div>
                 <div class="dash-main">${escapeHtml(l.subjectName)}</div>
                 <div class="dash-sub" style="margin-top:4px;"><span class="mono">${escapeHtml(l.date)}</span> (${escapeHtml(l.dow)}) · <span class="mono">${escapeHtml(l.time)}</span> · <strong class="mono" style="color:var(--text);">Ауд. ${escapeHtml(l.room)}</strong></div>
                 <div class="dash-sub">${escapeHtml(l.type)} · ${escapeHtml(l.teacher)}</div>
@@ -3162,7 +3185,7 @@
           leftHtml = `
             <div class="dash-card">
               <div>
-                <div class="dash-label">${escapeHtml(nextInfo.label)}</div>
+                <div class="dash-label" id="nextUpLabel">${escapeHtml(nextInfo.label)}</div>
                 <div class="dash-main">Все <span class="mono">90</span> пар по графику прошли</div>
                 <div class="dash-sub" style="margin-top:4px;">Даты экзаменов и зачётов после <span class="mono">29.12.2026</span> уточняйте в деканате или у старосты группы.</div>
               </div>
@@ -3193,6 +3216,31 @@
             </div>
             <div class="dash-sub">Консультации: <span class="mono">26.12</span> (<span class="mono">13:20</span>, <span class="mono">Ауд. 703</span> Ист. РФ) · <span class="mono">29.12</span> (<span class="mono">17:00</span>, <span class="mono">Ауд. 302</span> ИГПР)</div>
           </div>`;
+      }
+
+      function tickNextUpWidget() {
+        const nextInfo = getNextScheduleLesson(new Date());
+        const key = `${nextInfo.mode}|${nextInfo.lessonKey || ""}`;
+        if (key !== lastNextUpStateKey) {
+          renderNextUpWidget();
+          return;
+        }
+        const labelEl = document.getElementById("nextUpLabel");
+        if (labelEl && labelEl.textContent !== nextInfo.label) {
+          labelEl.textContent = nextInfo.label;
+        }
+      }
+
+      function startNextUpTicker() {
+        if (nextUpTimerId !== null) clearInterval(nextUpTimerId);
+        nextUpTimerId = setInterval(tickNextUpWidget, 1000);
+        if (!nextUpListenersBound) {
+          nextUpListenersBound = true;
+          document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) tickNextUpWidget();
+          });
+          window.addEventListener("focus", tickNextUpWidget);
+        }
       }
 
       // --- Pure-JS .docx Title Page Generator ---
@@ -4262,6 +4310,7 @@
         buildScheduleXlsxBytes,
         buildTitlePageDocxBytes,
         getNextScheduleLesson,
+        tickNextUpWidget,
         setWorkStatus,
         toggleTopicBooking,
         drawRandomExamQuestion,
@@ -4291,6 +4340,7 @@
       syncGroupFromSupabase();
       syncBookingsFromSupabase();
       rerenderAll();
+      startNextUpTicker();
       const initialTab = resolveInitialTab();
       if (initialTab && initialTab !== "subjects") {
         switchTab(initialTab);
