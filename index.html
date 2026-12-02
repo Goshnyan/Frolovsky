@@ -951,29 +951,169 @@
     }
     .work-details div + div { margin-top: 4px; }
 
-    .status-pills {
+    .work-check-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
       margin-top: 12px;
     }
-    .status-pill {
-      padding: 5px 9px;
+    .work-check-btn {
+      padding: 6px 11px;
       border-radius: var(--radius-control);
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 500;
       border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-    }
-    .status-pill:hover {
       background: var(--surface-alt);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      cursor: pointer;
+    }
+    .work-check-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
       color: var(--text);
     }
-    .status-pill.active-not_started { background: var(--surface-alt); color: var(--text); border-color: var(--border-strong); }
-    .status-pill.active-in_progress { background: var(--info-bg); color: var(--text); border-color: var(--border-strong); }
-    .status-pill.active-uploaded { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
-    .status-pill.active-passed { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .work-check-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: transparent;
+      transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+    .work-check-btn.is-done {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+    .work-check-btn.is-done .work-check-box {
+      background: var(--ok-text);
+      border-color: var(--ok-text);
+      color: var(--surface);
+    }
+
+    .modal-panel-wide {
+      max-width: 680px;
+    }
+    .progress-modal-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .progress-filter-btn {
+      padding: 4px 10px;
+      min-height: 28px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .progress-filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .progress-filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .checklist-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .checklist-row.is-done {
+      background: var(--surface);
+      border-color: var(--ok-border);
+    }
+    .checklist-toggle {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      min-height: 28px;
+      text-align: left;
+      color: var(--text);
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .checklist-toggle:hover {
+      background: transparent;
+      border-color: transparent;
+    }
+    .checklist-row.is-done .work-check-box {
+      background: var(--ok-text);
+      border-color: var(--ok-text);
+      color: var(--surface);
+    }
+    .checklist-row.is-done .checklist-line {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--border-strong);
+    }
+    .checklist-line {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.35;
+    }
+    .checklist-sep {
+      color: var(--text-subtle);
+      margin: 0 4px;
+    }
+    .checklist-var {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-badge);
+      padding: 1px 6px;
+      max-width: 170px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .checklist-jump-btn {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 560px) {
+      .checklist-line { white-space: normal; }
+      .checklist-var { display: none; }
+    }
 
     .work-footer {
       display: flex;
@@ -1418,13 +1558,10 @@
           <option value="Доклад / семинар">Доклады и семинары</option>
           <option value="manual">Требует уточнения</option>
         </select>
-        <select id="subjectStatusFilter" aria-label="Фильтр по статусу сдачи">
-          <option value="all">Все статусы сдачи</option>
-          <option value="pending">Осталось сдать</option>
-          <option value="not_started">Не начато</option>
-          <option value="in_progress">В процессе</option>
-          <option value="uploaded">В Фемиде</option>
-          <option value="passed">Зачтено</option>
+        <select id="subjectStatusFilter" aria-label="Фильтр по отметке выполнения">
+          <option value="all">Все работы</option>
+          <option value="pending">Осталось выполнить</option>
+          <option value="done">Выполнено</option>
         </select>
         <button type="button" id="toggleCollapseAllBtn" class="small">Свернуть все</button>
       </div>
@@ -1713,6 +1850,23 @@
     </div>
   </div>
 
+  <!-- Модальное окно краткого списка всех отметок -->
+  <div id="progressModal" class="modal-backdrop section-hidden" role="dialog" aria-modal="true" aria-labelledby="progressModalTitle">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="progressModalTitle">Все отметки кратко</h2>
+          <div class="modal-sub" id="progressModalSub"></div>
+        </div>
+        <button type="button" id="closeProgressModalBtn" class="icon-btn" aria-label="Закрыть окно">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="progressModalFilters" class="progress-modal-filters"></div>
+      <div id="progressModalList" class="checklist-list"></div>
+    </div>
+  </div>
+
   <script src="./data.js"></script>
   <script src="./exam_data.js"></script>
   <script>
@@ -1762,7 +1916,8 @@
         layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
         user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
         chevronDown: '<path d="m6 9 6 6 6-6"/>',
-        calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'
+        calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+        listChecks: '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>'
       };
 
       function ico(name, size = 16) {
@@ -1780,6 +1935,7 @@
         liveBookings: {},
         openPanels: new Set(),
         collapsedSubjects: new Set(),
+        progressModalFilter: "all",
         examSubjectId: "",
         examSection: "all",
         examRandomItems: [],
@@ -1964,8 +2120,12 @@
         const bb = tg && tg.BackButton;
         if (!bb) return;
         try {
-          const modal = document.getElementById("profileModal");
-          const modalOpen = modal && !modal.classList.contains("section-hidden");
+          const pModal = document.getElementById("profileModal");
+          const cModal = document.getElementById("progressModal");
+          const modalOpen = Boolean(
+            (pModal && !pModal.classList.contains("section-hidden")) ||
+            (cModal && !cModal.classList.contains("section-hidden"))
+          );
           const needBack = Boolean(modalOpen || state.activeTab !== "subjects");
           if (needBack && typeof bb.show === "function") bb.show();
           else if (!needBack && typeof bb.hide === "function") bb.hide();
@@ -2016,8 +2176,11 @@
             if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes();
             if (tg.BackButton && typeof tg.BackButton.onClick === "function") {
               tg.BackButton.onClick(() => {
-                const modal = document.getElementById("profileModal");
-                if (modal && !modal.classList.contains("section-hidden")) {
+                const cModal = document.getElementById("progressModal");
+                const pModal = document.getElementById("profileModal");
+                if (cModal && !cModal.classList.contains("section-hidden")) {
+                  closeProgressModal();
+                } else if (pModal && !pModal.classList.contains("section-hidden")) {
                   closeProfileModal();
                 } else if (state.activeTab !== "subjects") {
                   switchTab("subjects");
@@ -2058,12 +2221,22 @@
         }
       }
 
-      // --- Modal ---
+      // --- Modals ---
+      function syncBodyModalLock() {
+        const pModal = document.getElementById("profileModal");
+        const cModal = document.getElementById("progressModal");
+        const anyOpen = Boolean(
+          (pModal && !pModal.classList.contains("section-hidden")) ||
+          (cModal && !cModal.classList.contains("section-hidden"))
+        );
+        document.body.style.overflow = anyOpen ? "hidden" : "";
+      }
+
       function openProfileModal(focusSelector) {
         const modal = document.getElementById("profileModal");
         if (!modal) return;
         modal.classList.remove("section-hidden");
-        document.body.style.overflow = "hidden";
+        syncBodyModalLock();
         const target = document.querySelector(focusSelector || "#inputLastName");
         if (target && typeof target.focus === "function") {
           setTimeout(() => target.focus(), 40);
@@ -2075,7 +2248,25 @@
         const modal = document.getElementById("profileModal");
         if (!modal) return;
         modal.classList.add("section-hidden");
-        document.body.style.overflow = "";
+        syncBodyModalLock();
+        syncTgBackButton();
+      }
+
+      function openProgressModal() {
+        const modal = document.getElementById("progressModal");
+        if (!modal) return;
+        renderProgressModal();
+        modal.classList.remove("section-hidden");
+        syncBodyModalLock();
+        syncTgBackButton();
+        trackMetrikaGoal("open_progress_checklist");
+      }
+
+      function closeProgressModal() {
+        const modal = document.getElementById("progressModal");
+        if (!modal) return;
+        modal.classList.add("section-hidden");
+        syncBodyModalLock();
         syncTgBackButton();
       }
 
@@ -2572,10 +2763,13 @@
             </div>`;
         }
 
-        const currentStatus = getWorkStatus(work.id);
-        const statusPillsHtml = `
-          <div class="status-pills" aria-label="Статус работы">
-            ${WORK_STATUS_OPTIONS.map((opt) => `<button type="button" class="status-pill${currentStatus === opt.id ? " active-" + opt.id : ""}" data-status-work="${escapeHtml(work.id)}" data-status-val="${opt.id}">${escapeHtml(opt.label)}</button>`).join("")}
+        const done = isWorkDone(work.id);
+        const workCheckHtml = `
+          <div class="work-check-row">
+            <button type="button" class="work-check-btn${done ? " is-done" : ""}" data-toggle-done="${escapeHtml(work.id)}" aria-pressed="${done ? "true" : "false"}">
+              <span class="work-check-box">${done ? ico("check", 12) : ""}</span>
+              <span>${done ? "Выполнено" : "Отметить выполненной"}</span>
+            </button>
           </div>`;
 
         return `
@@ -2602,7 +2796,7 @@
               ${work.requirements ? `<div><strong>Требования:</strong> ${escapeHtml(work.requirements)}</div>` : ""}
             </div>
 
-            ${statusPillsHtml}
+            ${workCheckHtml}
 
             <div class="work-footer">
               ${hasList ? `
@@ -2631,12 +2825,8 @@
       function workMatchesFilters(w, typeFilter, statusFilter) {
         if (typeFilter === "manual" && w.ruleType !== "manual_teacher") return false;
         if (typeFilter !== "all" && typeFilter !== "manual" && w.workType !== typeFilter) return false;
-        if (statusFilter === "pending") {
-          const st = getWorkStatus(w.id);
-          if (st !== "not_started" && st !== "in_progress") return false;
-        } else if (statusFilter !== "all" && getWorkStatus(w.id) !== statusFilter) {
-          return false;
-        }
+        if (statusFilter === "done" && !isWorkDone(w.id)) return false;
+        if (statusFilter === "pending" && isWorkDone(w.id)) return false;
         return true;
       }
 
@@ -2697,8 +2887,7 @@
           const totalWorks = allSubjWorks.length;
           let doneWorks = 0;
           allSubjWorks.forEach((w) => {
-            const st = getWorkStatus(w.id);
-            if (st === "passed" || st === "uploaded") doneWorks++;
+            if (isWorkDone(w.id)) doneWorks++;
           });
 
           const progressBadge = totalWorks > 0
@@ -3171,13 +3360,6 @@
         trackMetrikaGoal("download_ics");
       }
 
-      const WORK_STATUS_OPTIONS = [
-        { id: "not_started", label: "Не начато" },
-        { id: "in_progress", label: "В процессе" },
-        { id: "uploaded", label: "В Фемиде" },
-        { id: "passed", label: "Зачтено" }
-      ];
-
       const BOOKABLE_WORK_IDS = new Set(["hr_kr", "igpr_kr", "phil_kr", "logic_kr", "bzd_rep2"]);
 
       const VERIFIED_DEPARTMENTS = {
@@ -3188,18 +3370,31 @@
         bzd: "Кафедра философии и социально-гуманитарных дисциплин"
       };
 
-      function getWorkStatus(workId) {
-        return state.workStatus[workId] || "not_started";
+      function isWorkDone(workId) {
+        const val = state.workStatus[workId];
+        return val === true || val === "done" || val === "passed" || val === "uploaded";
       }
 
-      function setWorkStatus(workId, status) {
-        const valid = WORK_STATUS_OPTIONS.some((x) => x.id === status);
-        state.workStatus[workId] = valid ? status : "not_started";
+      function setWorkDone(workId, doneBool) {
+        const done = Boolean(doneBool);
+        state.workStatus[workId] = done ? "done" : "not_started";
         localStorage.setItem(STORAGE_WORK_STATUS, JSON.stringify(state.workStatus));
         tgHaptic("select");
         trackMetrikaGoal("work_status_change", { work_id: workId, status: state.workStatus[workId] });
         renderNextUpWidget();
         renderSubjectsMode();
+        const progModal = document.getElementById("progressModal");
+        if (progModal && !progModal.classList.contains("section-hidden")) {
+          renderProgressModal();
+        }
+      }
+
+      function toggleWorkDone(workId) {
+        setWorkDone(workId, !isWorkDone(workId));
+      }
+
+      function setWorkStatus(workId, status) {
+        setWorkDone(workId, status === true || status === "done" || status === "passed" || status === "uploaded");
       }
 
       function loadLocalBookings() {
@@ -3400,15 +3595,11 @@
 
         const allWorks = [];
         (window.SUBJECTS_DATA || []).forEach((s) => (s.works || []).forEach((w) => allWorks.push(w)));
-        let cPassed = 0, cUploaded = 0, cInProg = 0, cNotStarted = 0;
+        let doneTotal = 0;
         allWorks.forEach((w) => {
-          const st = getWorkStatus(w.id);
-          if (st === "passed") cPassed++;
-          else if (st === "uploaded") cUploaded++;
-          else if (st === "in_progress") cInProg++;
-          else cNotStarted++;
+          if (isWorkDone(w.id)) doneTotal++;
         });
-        const doneTotal = cPassed + cUploaded;
+        const remTotal = Math.max(0, allWorks.length - doneTotal);
         const pct = allWorks.length ? Math.round((doneTotal / allWorks.length) * 100) : 0;
 
         box.innerHTML = `
@@ -3419,14 +3610,71 @@
               <div class="dash-figure">${doneTotal}<span style="color:var(--text-subtle);">/${allWorks.length}</span><span class="dash-figure-pct">${pct}%</span></div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" style="transform:scaleX(${(pct / 100).toFixed(4)})"></div></div>
               <div class="dash-stat-row">
-                <button type="button" class="dash-stat-btn" data-quick-status="passed">Зачтено: <span class="mono">${cPassed}</span></button>
-                <button type="button" class="dash-stat-btn" data-quick-status="uploaded">В Фемиде: <span class="mono">${cUploaded}</span></button>
-                <button type="button" class="dash-stat-btn" data-quick-status="in_progress">В работе: <span class="mono">${cInProg}</span></button>
-                <button type="button" class="dash-stat-btn" data-quick-status="not_started">Осталось: <span class="mono">${cNotStarted}</span></button>
+                <button type="button" class="dash-stat-btn" data-quick-status="done">Выполнено: <span class="mono">${doneTotal}</span></button>
+                <button type="button" class="dash-stat-btn" data-quick-status="pending">Осталось: <span class="mono">${remTotal}</span></button>
+                <button type="button" id="openProgressModalBtn" class="small">${ico("listChecks", 14)} <span>Все отметки кратко</span></button>
               </div>
             </div>
             <div class="dash-sub">Консультации: <span class="mono">26.12</span> (<span class="mono">13:20</span>, <span class="mono">Ауд. 703</span> Ист. РФ) · <span class="mono">29.12</span> (<span class="mono">17:00</span>, <span class="mono">Ауд. 302</span> ИГПР) · Зимняя сессия ч. 2: <span class="mono">09.01–25.01</span></div>
           </div>`;
+      }
+
+      function renderProgressModal() {
+        const subEl = document.getElementById("progressModalSub");
+        const filtersEl = document.getElementById("progressModalFilters");
+        const listEl = document.getElementById("progressModalList");
+        if (!subEl || !filtersEl || !listEl) return;
+
+        const items = [];
+        (window.SUBJECTS_DATA || []).forEach((subj) => {
+          (subj.works || []).forEach((w) => items.push({ subj, w }));
+        });
+        const total = items.length;
+        let doneTotal = 0;
+        items.forEach(({ w }) => { if (isWorkDone(w.id)) doneTotal++; });
+        const remTotal = Math.max(0, total - doneTotal);
+        const pct = total ? Math.round((doneTotal / total) * 100) : 0;
+
+        subEl.innerHTML = `Выполнено <span class="mono">${doneTotal}</span> из <span class="mono">${total}</span> (<span class="mono">${pct}%</span>)`;
+
+        const filterMode = state.progressModalFilter || "all";
+        filtersEl.innerHTML = [
+          { id: "all", label: `Все (${total})` },
+          { id: "pending", label: `Осталось (${remTotal})` },
+          { id: "done", label: `Выполнено (${doneTotal})` }
+        ].map((f) => `<button type="button" class="progress-filter-btn${filterMode === f.id ? " active" : ""}" data-prog-filter="${f.id}">${escapeHtml(f.label)}</button>`).join("");
+
+        const visible = items.filter(({ w }) => {
+          const done = isWorkDone(w.id);
+          if (filterMode === "done") return done;
+          if (filterMode === "pending") return !done;
+          return true;
+        });
+
+        if (!visible.length) {
+          listEl.innerHTML = `<div class="empty-notice">${ico("info", 16)}<div>${filterMode === "pending" ? "Все работы отмечены выполненными." : "Пока нет отмеченных работ."}</div></div>`;
+          return;
+        }
+
+        listEl.innerHTML = visible.map(({ subj, w }) => {
+          const done = isWorkDone(w.id);
+          let varHtml = "";
+          if (state.profile) {
+            const res = calculateWorkResult(w, state.profile);
+            if (res && (res.status === "ok" || res.status === "needs_check") && res.badgeText) {
+              varHtml = `<span class="checklist-var">${escapeHtml(res.badgeText)}</span>`;
+            }
+          }
+          return `
+            <div class="checklist-row${done ? " is-done" : ""}">
+              <button type="button" class="checklist-toggle" data-toggle-done="${escapeHtml(w.id)}" aria-pressed="${done ? "true" : "false"}">
+                <span class="work-check-box">${done ? ico("check", 12) : ""}</span>
+                <span class="checklist-line"><strong>${escapeHtml(subj.shortName)}</strong><span class="checklist-sep">·</span><span>${escapeHtml(w.title)}</span></span>
+                ${varHtml}
+              </button>
+              <button type="button" class="icon-btn checklist-jump-btn" data-checklist-subj="${escapeHtml(subj.id)}" title="Открыть предмет" aria-label="Открыть предмет">${ico("arrowRight", 14)}</button>
+            </div>`;
+        }).join("");
       }
 
       function tickNextUpWidget() {
@@ -4154,6 +4402,8 @@
         renderCalendarTab();
         syncTitleGenFields();
         renderExamTab();
+        const progModal = document.getElementById("progressModal");
+        if (progModal && !progModal.classList.contains("section-hidden")) renderProgressModal();
       }
 
       function switchTab(tabName) {
@@ -4268,10 +4518,16 @@
       document.getElementById("profileModal").addEventListener("click", (e) => {
         if (e.target === e.currentTarget) closeProfileModal();
       });
+      document.getElementById("closeProgressModalBtn").addEventListener("click", closeProgressModal);
+      document.getElementById("progressModal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeProgressModal();
+      });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          const modal = document.getElementById("profileModal");
-          if (modal && !modal.classList.contains("section-hidden")) closeProfileModal();
+          const cModal = document.getElementById("progressModal");
+          const pModal = document.getElementById("profileModal");
+          if (cModal && !cModal.classList.contains("section-hidden")) closeProgressModal();
+          else if (pModal && !pModal.classList.contains("section-hidden")) closeProfileModal();
         }
       });
 
@@ -4372,6 +4628,33 @@
           return;
         }
 
+        if (e.target.closest("#openProgressModalBtn")) {
+          openProgressModal();
+          return;
+        }
+
+        const progFilterBtn = e.target.closest(".progress-filter-btn[data-prog-filter]");
+        if (progFilterBtn) {
+          state.progressModalFilter = progFilterBtn.dataset.progFilter || "all";
+          renderProgressModal();
+          return;
+        }
+
+        const checklistJumpBtn = e.target.closest(".checklist-jump-btn[data-checklist-subj]");
+        if (checklistJumpBtn) {
+          const subjId = checklistJumpBtn.dataset.checklistSubj || "";
+          closeProgressModal();
+          document.getElementById("subjectSearch").value = "";
+          document.getElementById("subjectTypeFilter").value = "all";
+          document.getElementById("subjectStatusFilter").value = "all";
+          state.collapsedSubjects.clear();
+          renderSubjectsMode();
+          switchTab("subjects");
+          const cardEl = subjId ? document.querySelector(`#subjectsContainer .subject-card[data-subj-id="${subjId}"]`) : null;
+          if (cardEl && cardEl.scrollIntoView) cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+
         if (e.target.closest("#onboardGroupBtn")) {
           switchTab("group");
           const navEl = document.querySelector(".nav-shell");
@@ -4462,9 +4745,9 @@
           return;
         }
 
-        const statusBtn = e.target.closest(".status-pill[data-status-work]");
-        if (statusBtn) {
-          setWorkStatus(statusBtn.dataset.statusWork, statusBtn.dataset.statusVal);
+        const doneToggleBtn = e.target.closest("[data-toggle-done]");
+        if (doneToggleBtn) {
+          toggleWorkDone(doneToggleBtn.dataset.toggleDone);
           return;
         }
 
@@ -4621,7 +4904,12 @@
         buildTitlePageDocxBytes,
         getNextScheduleLesson,
         tickNextUpWidget,
+        isWorkDone,
+        setWorkDone,
+        toggleWorkDone,
         setWorkStatus,
+        openProgressModal,
+        closeProgressModal,
         toggleTopicBooking,
         drawRandomExamQuestion,
         getExamSubjects,
