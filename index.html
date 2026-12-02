@@ -639,28 +639,19 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
-      margin-top: 2px;
+      gap: 6px;
+      margin-top: 4px;
     }
     .dash-stat-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-badge);
       color: var(--text-muted);
-      padding: 2px 7px;
-      font-size: 0.77rem;
       font-weight: 500;
-      min-height: 24px;
-      line-height: 1.35;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
+    }
+    .dash-stat-btn .mono {
+      color: var(--text);
+      font-weight: 600;
     }
     .dash-stat-btn:hover {
       color: var(--text);
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
     }
 
     .onboarding-banner {
@@ -3609,13 +3600,13 @@
               <div class="dash-label">Прогресс по работам</div>
               <div class="dash-figure">${doneTotal}<span style="color:var(--text-subtle);">/${allWorks.length}</span><span class="dash-figure-pct">${pct}%</span></div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" style="transform:scaleX(${(pct / 100).toFixed(4)})"></div></div>
-              <div class="dash-stat-row">
-                <button type="button" class="dash-stat-btn" data-quick-status="done">Выполнено: <span class="mono">${doneTotal}</span></button>
-                <button type="button" class="dash-stat-btn" data-quick-status="pending">Осталось: <span class="mono">${remTotal}</span></button>
-                <button type="button" id="openProgressModalBtn" class="small">${ico("listChecks", 14)} <span>Все отметки кратко</span></button>
-              </div>
+              <div class="dash-sub" style="margin-top:6px;">Консультации: <span class="mono">26.12</span> (<span class="mono">13:20</span>, <span class="mono">Ауд. 703</span> Ист. РФ) · <span class="mono">29.12</span> (<span class="mono">17:00</span>, <span class="mono">Ауд. 302</span> ИГПР) · Сессия ч. 2: <span class="mono">09.01–25.01</span></div>
             </div>
-            <div class="dash-sub">Консультации: <span class="mono">26.12</span> (<span class="mono">13:20</span>, <span class="mono">Ауд. 703</span> Ист. РФ) · <span class="mono">29.12</span> (<span class="mono">17:00</span>, <span class="mono">Ауд. 302</span> ИГПР) · Зимняя сессия ч. 2: <span class="mono">09.01–25.01</span></div>
+            <div class="dash-stat-row">
+              <button type="button" id="openProgressModalBtn" class="small">${ico("listChecks", 14)} <span>Все отметки кратко</span></button>
+              <button type="button" class="small dash-stat-btn" data-quick-status="done"><span>Выполнено:</span> <span class="mono">${doneTotal}</span></button>
+              <button type="button" class="small dash-stat-btn" data-quick-status="pending"><span>Осталось:</span> <span class="mono">${remTotal}</span></button>
+            </div>
           </div>`;
       }
 
