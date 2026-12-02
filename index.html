@@ -635,6 +635,78 @@
       color: var(--text-muted);
       line-height: 1.45;
     }
+    .dash-stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .dash-stat-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-badge);
+      color: var(--text-muted);
+      padding: 2px 7px;
+      font-size: 0.77rem;
+      font-weight: 500;
+      min-height: 24px;
+      line-height: 1.35;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .dash-stat-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .onboarding-banner {
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      box-shadow: var(--card-inset);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .onboarding-banner-title {
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+    .onboarding-banner-sub {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .onboarding-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
 
     .progress-bar-wrap {
       height: 4px;
@@ -715,24 +787,77 @@
       overflow: hidden;
     }
     .subject-head {
-      padding: 16px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .subject-card.collapsed .subject-head {
+      border-bottom: none;
+    }
+    .subject-card.collapsed .subject-body {
+      display: none;
+    }
+    .subject-head-toggle {
+      flex: 1 1 280px;
+      min-width: 0;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-control);
+      padding: 2px 4px;
+      margin: -2px -4px;
+      color: inherit;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .subject-head-toggle:hover {
+      background: transparent;
+      border-color: transparent;
+    }
+    .subject-head-toggle:hover h2 {
+      color: var(--accent);
+    }
+    .subject-chev {
+      margin-top: 3px;
+      color: var(--text-subtle);
+      transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
+      flex-shrink: 0;
+    }
+    .subject-head-toggle:hover .subject-chev {
+      color: var(--accent);
+    }
+    .subject-card.collapsed .subject-chev {
+      transform: rotate(-90deg);
     }
     .subject-head h2 {
       margin: 0;
       font-size: 1.02rem;
       font-weight: 600;
       color: var(--text);
+      transition: color var(--dur) var(--ease);
     }
     .subject-meta {
       font-size: 0.81rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
+    .subject-head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .subject-body { padding: 4px 16px 16px; }
     @media (max-width: 600px) {
-      .subject-head { padding: 12px; }
+      .subject-head { padding: 12px; gap: 8px; }
       .subject-body { padding: 4px 12px 12px; }
     }
 
@@ -941,6 +1066,10 @@
     .cal-day.has-consult {
       background: var(--accent-soft);
       border-color: var(--accent-border);
+    }
+    .cal-day.is-today:not(.selected) {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
     }
     .cal-day.selected {
       background: var(--accent);
@@ -1242,30 +1371,26 @@
           <span>Предметы</span>
           <span class="mono tab-count">14</span>
         </button>
-        <button type="button" class="tab-btn" data-tab="allworks">
-          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
-          <span>Все работы</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="group">
-          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Группа</span>
-          <span class="mono tab-count" id="groupCountBadge">30</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="teachers">
-          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
-          <span>Преподаватели</span>
-        </button>
         <button type="button" class="tab-btn" data-tab="calendar">
           <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
           <span>Календарь</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="exams">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+          <span>Экзамены</span>
         </button>
         <button type="button" class="tab-btn" data-tab="useful">
           <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
           <span>Титульник</span>
         </button>
-        <button type="button" class="tab-btn" data-tab="exams">
-          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
-          <span>Экзамены</span>
+        <button type="button" class="tab-btn" data-tab="teachers">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+          <span>Преподаватели</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="group">
+          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Группа</span>
+          <span class="mono tab-count" id="groupCountBadge">30</span>
         </button>
         <button type="button" id="exportXlsxTopBtn" class="nav-download-link" title="Скачать расписание в Excel (.xlsx)">
           <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
@@ -1280,19 +1405,12 @@
     <!-- Персональные нюансы профиля -->
     <div id="profileNuances" class="nuances-list section-hidden"></div>
 
-    <!-- Вкладка 1: По предметам -->
+    <!-- Вкладка 1: Предметы и работы -->
     <section id="tabSubjects">
+      <div id="onboardingBanner" class="onboarding-banner section-hidden"></div>
       <div class="filters-bar">
-        <input type="search" id="subjectSearch" placeholder="Поиск предмета или преподавателя" />
-      </div>
-      <div id="subjectsContainer"></div>
-    </section>
-
-    <!-- Вкладка 2: Общий список всех работ -->
-    <section id="tabAllWorks" class="section-hidden">
-      <div class="filters-bar">
-        <input type="search" id="allWorksSearch" placeholder="Поиск работы, темы или варианта" />
-        <select id="allWorksTypeFilter">
+        <input type="search" id="subjectSearch" placeholder="Поиск предмета, работы, темы или преподавателя" />
+        <select id="subjectTypeFilter" aria-label="Фильтр по типу работы">
           <option value="all">Все типы работ</option>
           <option value="Контрольная работа">Контрольные работы</option>
           <option value="Курсовая работа">Курсовые работы</option>
@@ -1300,15 +1418,18 @@
           <option value="Доклад / семинар">Доклады и семинары</option>
           <option value="manual">Требует уточнения</option>
         </select>
-        <select id="allWorksStatusFilter">
+        <select id="subjectStatusFilter" aria-label="Фильтр по статусу сдачи">
           <option value="all">Все статусы сдачи</option>
+          <option value="pending">Осталось сдать</option>
           <option value="not_started">Не начато</option>
           <option value="in_progress">В процессе</option>
           <option value="uploaded">В Фемиде</option>
           <option value="passed">Зачтено</option>
         </select>
+        <button type="button" id="toggleCollapseAllBtn" class="small">Свернуть все</button>
       </div>
-      <div id="allWorksContainer"></div>
+      <div id="subjectsFilterSummary" class="filter-summary section-hidden"></div>
+      <div id="subjectsContainer"></div>
     </section>
 
     <!-- Вкладка 3: Список группы -->
@@ -1385,9 +1506,10 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Календарь сессии: <span class="mono">30.11 – 29.12.2026</span></h2>
-            <div class="work-sub">Все 90 пар группы 102 по официальному расписанию. Даты экзаменов и зачётов после 29.12 уточняйте в деканате или у старосты.</div>
+            <div class="work-sub">Все 90 пар группы 102 по официальному расписанию. 2-я часть зимней сессии по графику: <span class="mono">09.01 – 25.01.2027</span>.</div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" id="calTodayBtn" class="small">Сегодня</button>
             <button type="button" id="calResetDayBtn" class="small">Показать все дни</button>
             <button type="button" id="exportXlsxBtn" class="small">
               <svg class="lucide" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
@@ -1543,7 +1665,7 @@
       </div>
     </section>
 
-    <footer class="site-footer">Frolovsky — справочник <span class="mono">102</span> группы · СКФ РГУП · <span class="mono">28.11.2026</span></footer>
+    <footer class="site-footer">Frolovsky — справочник <span class="mono">102</span> группы · СКФ РГУП · <span class="mono">02.12.2026</span></footer>
   </div>
 
   <!-- Модальное окно редактирования профиля -->
@@ -1638,7 +1760,9 @@
         eyeOff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
         shuffle: '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
         layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
-        user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
+        user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+        chevronDown: '<path d="m6 9 6 6 6-6"/>',
+        calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'
       };
 
       function ico(name, size = 16) {
@@ -1655,6 +1779,7 @@
         workStatus: {},
         liveBookings: {},
         openPanels: new Set(),
+        collapsedSubjects: new Set(),
         examSubjectId: "",
         examSection: "all",
         examRandomItems: [],
@@ -1816,7 +1941,7 @@
         el.textContent = text;
       }
 
-      const VALID_TABS = new Set(["subjects", "allworks", "group", "teachers", "calendar", "useful", "exams"]);
+      const VALID_TABS = new Set(["subjects", "calendar", "exams", "useful", "teachers", "group"]);
 
       function getTgWebApp() {
         return (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
@@ -1862,6 +1987,7 @@
           } catch (_) {}
         }
         const clean = String(raw || "").trim().toLowerCase();
+        if (clean === "allworks") return "subjects";
         return VALID_TABS.has(clean) ? clean : "";
       }
 
@@ -2492,73 +2618,155 @@
           </div>`;
       }
 
-      function renderSubjectsMode() {
-        const container = document.getElementById("subjectsContainer");
-        const query = normalizeSearch(document.getElementById("subjectSearch").value);
-        const subjects = (window.SUBJECTS_DATA || []).filter((s) => {
-          if (!query) return true;
-          return normalizeSearch(`${s.name} ${s.shortName} ${s.teacher}`).includes(query);
-        });
+      function workMatchesQuery(subj, w, q) {
+        const hay = normalizeSearch([
+          subj.name, subj.shortName, subj.teacher, w.title, w.workType, w.ruleDescription, w.commonText || "",
+          ...(w.variants || []).map((v) => `${v.title} ${v.text || ""} ${v.bookedBy || ""}`),
+          ...(w.fixedEntries || []).map((f) => `${f.fio} ${f.title}`),
+          ...(w.extraRpdTopics || [])
+        ].join(" "));
+        return hay.includes(q);
+      }
 
-        if (!subjects.length) {
-          container.innerHTML = `<div class="card"><div class="empty-notice">${ico("info", 16)}<div>По запросу ничего не найдено.</div></div></div>`;
+      function workMatchesFilters(w, typeFilter, statusFilter) {
+        if (typeFilter === "manual" && w.ruleType !== "manual_teacher") return false;
+        if (typeFilter !== "all" && typeFilter !== "manual" && w.workType !== typeFilter) return false;
+        if (statusFilter === "pending") {
+          const st = getWorkStatus(w.id);
+          if (st !== "not_started" && st !== "in_progress") return false;
+        } else if (statusFilter !== "all" && getWorkStatus(w.id) !== statusFilter) {
+          return false;
+        }
+        return true;
+      }
+
+      function renderOnboardingBanner() {
+        const banner = document.getElementById("onboardingBanner");
+        if (!banner) return;
+        if (state.profile) {
+          banner.classList.add("section-hidden");
+          banner.innerHTML = "";
           return;
         }
+        banner.classList.remove("section-hidden");
+        banner.innerHTML = `
+          <div>
+            <div class="onboarding-banner-title">Покажите свои варианты и темы по всем предметам</div>
+            <div class="onboarding-banner-sub">Выберите себя в списке 102 группы или укажите ФИО и зачётку вручную — данные сохранятся в браузере.</div>
+          </div>
+          <div class="onboarding-banner-actions">
+            <button type="button" id="onboardGroupBtn" class="small primary">Выбрать из списка группы</button>
+            <button type="button" id="onboardManualBtn" class="small">Ввести вручную</button>
+          </div>`;
+      }
 
-        container.innerHTML = subjects.map((subj) => {
+      function renderSubjectsMode() {
+        renderOnboardingBanner();
+        const container = document.getElementById("subjectsContainer");
+        const summaryEl = document.getElementById("subjectsFilterSummary");
+        const collapseAllBtn = document.getElementById("toggleCollapseAllBtn");
+        const query = normalizeSearch(document.getElementById("subjectSearch")?.value || "");
+        const typeFilter = document.getElementById("subjectTypeFilter")?.value || "all";
+        const statusFilter = document.getElementById("subjectStatusFilter")?.value || "all";
+        const hasWorkFilter = typeFilter !== "all" || statusFilter !== "all";
+        const isFiltered = Boolean(query) || hasWorkFilter;
+
+        const allSubjects = window.SUBJECTS_DATA || [];
+        const examLookup = new Map((window.EXAM_QUESTIONS_DATA || []).map((ex) => [ex.subjectId, ex]));
+        const renderedCards = [];
+        const visibleSubjectIds = [];
+        let shownWorksCount = 0;
+
+        allSubjects.forEach((subj) => {
+          const allSubjWorks = subj.works || [];
+          const subjSelfMatches = !query || normalizeSearch(`${subj.name} ${subj.shortName} ${subj.teacher}`).includes(query);
+          let worksToShow = allSubjWorks.filter((w) => workMatchesFilters(w, typeFilter, statusFilter));
+          if (query) {
+            worksToShow = worksToShow.filter((w) => subjSelfMatches || workMatchesQuery(subj, w, query));
+          }
+
+          if (hasWorkFilter) {
+            if (!worksToShow.length) return;
+          } else if (query) {
+            if (!subjSelfMatches && !worksToShow.length) return;
+          }
+
+          visibleSubjectIds.push(subj.id);
+          shownWorksCount += worksToShow.length;
+
+          const totalWorks = allSubjWorks.length;
+          let doneWorks = 0;
+          allSubjWorks.forEach((w) => {
+            const st = getWorkStatus(w.id);
+            if (st === "passed" || st === "uploaded") doneWorks++;
+          });
+
+          const progressBadge = totalWorks > 0
+            ? `<span class="badge ${doneWorks === totalWorks ? "ok" : "neutral"}"><span class="mono">${doneWorks}/${totalWorks}</span> сдано</span>`
+            : "";
+          const examObj = examLookup.get(subj.id);
+          const examBtnHtml = examObj && examObj.questions && examObj.questions.length
+            ? `<button type="button" class="small ghost jump-subj-exam-btn" data-exam-subj="${escapeHtml(subj.id)}"><span>Вопросы (<span class="mono">${examObj.questions.length}</span>)</span></button>`
+            : "";
+
           let bodyHtml = "";
-          if (!subj.works || subj.works.length === 0) {
+          if (totalWorks === 0) {
             bodyHtml = `
               <div class="empty-notice" style="margin-top:8px;">
                 ${ico("info", 16)}
                 <div>${escapeHtml(subj.noControlWorkNote || "В базе данных нет информации о контрольных работах.")} Это может быть связано с тем, что работа выбиралась вручную на паре, либо тема находится в Telegram-чате.</div>
               </div>`;
           } else {
-            bodyHtml = (subj.noControlWorkNote ? `<div class="empty-notice" style="margin:10px 0 4px;">${ico("info", 16)}<div>${escapeHtml(subj.noControlWorkNote)}</div></div>` : "")
-              + subj.works.map((w) => renderWorkCard(subj, w, false)).join("");
+            bodyHtml = (!isFiltered && subj.noControlWorkNote ? `<div class="empty-notice" style="margin:10px 0 4px;">${ico("info", 16)}<div>${escapeHtml(subj.noControlWorkNote)}</div></div>` : "")
+              + worksToShow.map((w) => renderWorkCard(subj, w, false)).join("");
           }
 
-          return `
-            <article class="subject-card">
+          const isCollapsed = !isFiltered && state.collapsedSubjects.has(subj.id);
+          renderedCards.push(`
+            <article class="subject-card${isCollapsed ? " collapsed" : ""}" data-subj-id="${escapeHtml(subj.id)}">
               <div class="subject-head">
-                <h2>${escapeHtml(subj.name)}</h2>
-                <div class="subject-meta">Преподаватель: ${escapeHtml(subj.teacher)}</div>
-                <div class="subject-meta">Аттестация: ${escapeHtml(subj.attestation)} · <span class="mono">${escapeHtml(subj.firstPair)}</span></div>
+                <button type="button" class="subject-head-toggle" data-collapse-subj="${escapeHtml(subj.id)}" aria-expanded="${isCollapsed ? "false" : "true"}">
+                  <span class="subject-chev">${ico("chevronDown", 16)}</span>
+                  <div>
+                    <h2>${escapeHtml(subj.name)}</h2>
+                    <div class="subject-meta">Преподаватель: ${escapeHtml(subj.teacher)}</div>
+                    <div class="subject-meta">Аттестация: ${escapeHtml(subj.attestation)} · <span class="mono">${escapeHtml(subj.firstPair)}</span></div>
+                  </div>
+                </button>
+                <div class="subject-head-actions">
+                  ${progressBadge}
+                  <button type="button" class="small ghost jump-subj-cal-btn" data-cal-subj="${escapeHtml(subj.id)}">${ico("calendar", 14)} <span>Пары</span></button>
+                  ${examBtnHtml}
+                </div>
               </div>
               <div class="subject-body">${bodyHtml}</div>
-            </article>`;
-        }).join("");
-      }
-
-      function renderAllWorksMode() {
-        const container = document.getElementById("allWorksContainer");
-        const q = normalizeSearch(document.getElementById("allWorksSearch").value);
-        const typeFilter = document.getElementById("allWorksTypeFilter").value;
-        const statusFilter = document.getElementById("allWorksStatusFilter")?.value || "all";
-
-        const cards = [];
-        (window.SUBJECTS_DATA || []).forEach((subj) => {
-          (subj.works || []).forEach((w) => {
-            if (typeFilter === "manual" && w.ruleType !== "manual_teacher") return;
-            if (typeFilter !== "all" && typeFilter !== "manual" && w.workType !== typeFilter) return;
-            if (statusFilter !== "all" && getWorkStatus(w.id) !== statusFilter) return;
-
-            if (q) {
-              const hay = normalizeSearch([
-                subj.name, subj.teacher, w.title, w.workType, w.ruleDescription, w.commonText || "",
-                ...(w.variants || []).map((v) => `${v.title} ${v.text || ""} ${v.bookedBy || ""}`),
-                ...(w.fixedEntries || []).map((f) => `${f.fio} ${f.title}`),
-                ...(w.extraRpdTopics || [])
-              ].join(" "));
-              if (!hay.includes(q)) return;
-            }
-            cards.push(renderWorkCard(subj, w, true));
-          });
+            </article>`);
         });
 
-        container.innerHTML = cards.length
-          ? cards.map((c) => `<div class="card">${c}</div>`).join("")
-          : `<div class="card"><div class="empty-notice">${ico("info", 16)}<div>По выбранному фильтру или поисковому запросу работы не найдены.</div></div></div>`;
+        if (collapseAllBtn) {
+          const allVisibleCollapsed = !isFiltered && visibleSubjectIds.length > 0 && visibleSubjectIds.every((id) => state.collapsedSubjects.has(id));
+          collapseAllBtn.textContent = allVisibleCollapsed ? "Развернуть все" : "Свернуть все";
+          collapseAllBtn.disabled = isFiltered || visibleSubjectIds.length === 0;
+        }
+
+        if (summaryEl) {
+          if (isFiltered) {
+            summaryEl.classList.remove("section-hidden");
+            summaryEl.innerHTML = `
+              <span>Показано <span class="mono">${renderedCards.length}</span> из <span class="mono">${allSubjects.length}</span> предметов · <span class="mono">${shownWorksCount}</span> ${pluralRu(shownWorksCount, "работа", "работы", "работ")}</span>
+              <button type="button" id="resetSubjectFiltersBtn" class="small">Сбросить фильтры</button>`;
+          } else {
+            summaryEl.classList.add("section-hidden");
+            summaryEl.innerHTML = "";
+          }
+        }
+
+        if (!renderedCards.length) {
+          container.innerHTML = `<div class="card"><div class="empty-notice">${ico("info", 16)}<div>По выбранным фильтрам или запросу ничего не найдено.</div></div></div>`;
+          return;
+        }
+
+        container.innerHTML = renderedCards.join("");
       }
 
       // --- Group List & Sync ---
@@ -2829,12 +3037,15 @@
           const dd = String(day).padStart(2, "0");
           calCells.push({ iso: `2026-12-${dd}`, labelHtml: String(day) });
         }
+        const nowDt = new Date();
+        const todayIso = `${nowDt.getFullYear()}-${String(nowDt.getMonth() + 1).padStart(2, "0")}-${String(nowDt.getDate()).padStart(2, "0")}`;
         calCells.forEach((cell) => {
           const dayItems = byDateAll.get(cell.iso) || [];
           const hasCls = dayItems.length > 0;
           const hasCons = dayItems.some((x) => x.type === "Консультация");
           const isSel = state.selectedCalDate === cell.iso;
-          const cls = `cal-day${hasCls ? " has-classes" : ""}${hasCons ? " has-consult" : ""}${isSel ? " selected" : ""}`;
+          const isToday = cell.iso === todayIso;
+          const cls = `cal-day${hasCls ? " has-classes" : ""}${hasCons ? " has-consult" : ""}${isToday ? " is-today" : ""}${isSel ? " selected" : ""}`;
           gridHtml += `
             <button type="button" class="${cls}" data-date="${cell.iso}" ${hasCls ? "" : "disabled"}>
               <span class="cal-num mono">${cell.labelHtml}</span>
@@ -2989,7 +3200,6 @@
         trackMetrikaGoal("work_status_change", { work_id: workId, status: state.workStatus[workId] });
         renderNextUpWidget();
         renderSubjectsMode();
-        renderAllWorksMode();
       }
 
       function loadLocalBookings() {
@@ -3006,7 +3216,6 @@
         if (!cfg.url || !cfg.anonKey) {
           loadLocalBookings();
           renderSubjectsMode();
-          renderAllWorksMode();
           return;
         }
         try {
@@ -3031,7 +3240,6 @@
           loadLocalBookings();
         }
         renderSubjectsMode();
-        renderAllWorksMode();
       }
 
       async function toggleTopicBooking(workId, variantId) {
@@ -3064,7 +3272,6 @@
           delete state.liveBookings[key];
           localStorage.setItem(STORAGE_LIVE_BOOKINGS, JSON.stringify(state.liveBookings));
           renderSubjectsMode();
-          renderAllWorksMode();
           tgHaptic("select");
           return;
         }
@@ -3106,7 +3313,6 @@
         };
         localStorage.setItem(STORAGE_LIVE_BOOKINGS, JSON.stringify(state.liveBookings));
         renderSubjectsMode();
-        renderAllWorksMode();
         tgHaptic("select");
       }
 
@@ -3212,9 +3418,14 @@
               <div class="dash-label">Прогресс по работам</div>
               <div class="dash-figure">${doneTotal}<span style="color:var(--text-subtle);">/${allWorks.length}</span><span class="dash-figure-pct">${pct}%</span></div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" style="transform:scaleX(${(pct / 100).toFixed(4)})"></div></div>
-              <div class="dash-sub">Зачтено: <span class="mono">${cPassed}</span> · В Фемиде: <span class="mono">${cUploaded}</span> · В работе: <span class="mono">${cInProg}</span> · Осталось: <span class="mono">${cNotStarted}</span></div>
+              <div class="dash-stat-row">
+                <button type="button" class="dash-stat-btn" data-quick-status="passed">Зачтено: <span class="mono">${cPassed}</span></button>
+                <button type="button" class="dash-stat-btn" data-quick-status="uploaded">В Фемиде: <span class="mono">${cUploaded}</span></button>
+                <button type="button" class="dash-stat-btn" data-quick-status="in_progress">В работе: <span class="mono">${cInProg}</span></button>
+                <button type="button" class="dash-stat-btn" data-quick-status="not_started">Осталось: <span class="mono">${cNotStarted}</span></button>
+              </div>
             </div>
-            <div class="dash-sub">Консультации: <span class="mono">26.12</span> (<span class="mono">13:20</span>, <span class="mono">Ауд. 703</span> Ист. РФ) · <span class="mono">29.12</span> (<span class="mono">17:00</span>, <span class="mono">Ауд. 302</span> ИГПР)</div>
+            <div class="dash-sub">Консультации: <span class="mono">26.12</span> (<span class="mono">13:20</span>, <span class="mono">Ауд. 703</span> Ист. РФ) · <span class="mono">29.12</span> (<span class="mono">17:00</span>, <span class="mono">Ауд. 302</span> ИГПР) · Зимняя сессия ч. 2: <span class="mono">09.01–25.01</span></div>
           </div>`;
       }
 
@@ -3938,7 +4149,6 @@
         renderProfileSummary();
         renderNextUpWidget();
         renderSubjectsMode();
-        renderAllWorksMode();
         renderGroupTable();
         renderTeachersTab();
         renderCalendarTab();
@@ -3947,20 +4157,20 @@
       }
 
       function switchTab(tabName) {
-        state.activeTab = tabName;
+        const nextTab = VALID_TABS.has(tabName) ? tabName : "subjects";
+        state.activeTab = nextTab;
         document.querySelectorAll(".tab-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.tab === tabName);
+          b.classList.toggle("active", b.dataset.tab === nextTab);
         });
-        document.getElementById("tabSubjects").classList.toggle("section-hidden", tabName !== "subjects");
-        document.getElementById("tabAllWorks").classList.toggle("section-hidden", tabName !== "allworks");
-        document.getElementById("tabGroup").classList.toggle("section-hidden", tabName !== "group");
-        document.getElementById("tabTeachers").classList.toggle("section-hidden", tabName !== "teachers");
-        document.getElementById("tabCalendar").classList.toggle("section-hidden", tabName !== "calendar");
-        document.getElementById("tabUseful").classList.toggle("section-hidden", tabName !== "useful");
-        document.getElementById("tabExams").classList.toggle("section-hidden", tabName !== "exams");
+        document.getElementById("tabSubjects").classList.toggle("section-hidden", nextTab !== "subjects");
+        document.getElementById("tabCalendar").classList.toggle("section-hidden", nextTab !== "calendar");
+        document.getElementById("tabExams").classList.toggle("section-hidden", nextTab !== "exams");
+        document.getElementById("tabUseful").classList.toggle("section-hidden", nextTab !== "useful");
+        document.getElementById("tabTeachers").classList.toggle("section-hidden", nextTab !== "teachers");
+        document.getElementById("tabGroup").classList.toggle("section-hidden", nextTab !== "group");
         syncTgBackButton();
         tgHaptic("select");
-        trackMetrikaGoal("tab_" + tabName);
+        trackMetrikaGoal("tab_" + nextTab);
       }
 
       // --- Event Listeners ---
@@ -3980,7 +4190,17 @@
       document.getElementById("exportIcsBtn").addEventListener("click", downloadScheduleIcs);
       document.getElementById("titleSubjectSelect").addEventListener("change", () => syncTitleGenFields());
       document.getElementById("downloadDocxBtn").addEventListener("click", downloadTitlePageDocx);
-      document.getElementById("allWorksStatusFilter").addEventListener("change", renderAllWorksMode);
+
+      document.getElementById("toggleCollapseAllBtn").addEventListener("click", () => {
+        const allSubjs = window.SUBJECTS_DATA || [];
+        const allCollapsed = allSubjs.length > 0 && allSubjs.every((s) => state.collapsedSubjects.has(s.id));
+        if (allCollapsed) {
+          state.collapsedSubjects.clear();
+        } else {
+          allSubjs.forEach((s) => state.collapsedSubjects.add(s.id));
+        }
+        renderSubjectsMode();
+      });
 
       document.getElementById("examSubjectSelect").addEventListener("change", (e) => {
         state.examSubjectId = e.target.value;
@@ -4012,6 +4232,18 @@
       document.getElementById("examToggleAnswersBtn").addEventListener("click", () => {
         state.examShowListAnswers = !state.examShowListAnswers;
         renderExamQuestionsList();
+      });
+
+      document.getElementById("calTodayBtn").addEventListener("click", () => {
+        const nowDt = new Date();
+        const todayIso = `${nowDt.getFullYear()}-${String(nowDt.getMonth() + 1).padStart(2, "0")}-${String(nowDt.getDate()).padStart(2, "0")}`;
+        const sched = window.SCHEDULE_DATA || [];
+        const hasToday = sched.some((it) => it.isoDate === todayIso);
+        document.getElementById("calSubjectFilter").value = "all";
+        document.getElementById("calTypeFilter").value = "all";
+        document.getElementById("calSearch").value = "";
+        state.selectedCalDate = hasToday ? todayIso : (getNextScheduleLesson(nowDt).lesson?.isoDate || null);
+        renderCalendarTab();
       });
 
       document.getElementById("calResetDayBtn").addEventListener("click", () => {
@@ -4125,18 +4357,93 @@
       });
 
       document.getElementById("subjectSearch").addEventListener("input", renderSubjectsMode);
-      document.getElementById("allWorksSearch").addEventListener("input", renderAllWorksMode);
-      document.getElementById("allWorksTypeFilter").addEventListener("change", renderAllWorksMode);
+      document.getElementById("subjectTypeFilter").addEventListener("change", renderSubjectsMode);
+      document.getElementById("subjectStatusFilter").addEventListener("change", renderSubjectsMode);
       document.getElementById("groupSearch").addEventListener("input", renderGroupTable);
       document.getElementById("groupSort").addEventListener("change", renderGroupTable);
       document.getElementById("syncGroupBtn").addEventListener("click", syncGroupFromSupabase);
 
       // Delegated clicks
       document.addEventListener("click", (e) => {
-        if (e.target.closest("#openProfileModalBtn")) {
+        if (e.target.closest("#openProfileModalBtn") || e.target.closest("#onboardManualBtn")) {
           fillProfileInputs(state.profile);
           showMsg(document.getElementById("profileMsg"), "", "");
           openProfileModal("#inputLastName");
+          return;
+        }
+
+        if (e.target.closest("#onboardGroupBtn")) {
+          switchTab("group");
+          const navEl = document.querySelector(".nav-shell");
+          if (navEl && navEl.scrollIntoView) navEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        if (e.target.closest("#resetSubjectFiltersBtn")) {
+          document.getElementById("subjectSearch").value = "";
+          document.getElementById("subjectTypeFilter").value = "all";
+          document.getElementById("subjectStatusFilter").value = "all";
+          renderSubjectsMode();
+          return;
+        }
+
+        const quickStatBtn = e.target.closest(".dash-stat-btn[data-quick-status]");
+        if (quickStatBtn) {
+          const stVal = quickStatBtn.dataset.quickStatus || "all";
+          document.getElementById("subjectSearch").value = "";
+          document.getElementById("subjectTypeFilter").value = "all";
+          document.getElementById("subjectStatusFilter").value = stVal;
+          state.collapsedSubjects.clear();
+          renderSubjectsMode();
+          switchTab("subjects");
+          const tabEl = document.getElementById("tabSubjects");
+          if (tabEl && tabEl.scrollIntoView) tabEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        const collapseBtn = e.target.closest(".subject-head-toggle[data-collapse-subj]");
+        if (collapseBtn) {
+          const subjId = collapseBtn.dataset.collapseSubj;
+          if (state.collapsedSubjects.has(subjId)) state.collapsedSubjects.delete(subjId);
+          else state.collapsedSubjects.add(subjId);
+          renderSubjectsMode();
+          return;
+        }
+
+        const jumpSubjCalBtn = e.target.closest(".jump-subj-cal-btn[data-cal-subj]");
+        if (jumpSubjCalBtn) {
+          const subjId = jumpSubjCalBtn.dataset.calSubj || "all";
+          state.selectedCalDate = null;
+          document.getElementById("calTypeFilter").value = "all";
+          document.getElementById("calSearch").value = "";
+          switchTab("calendar");
+          renderCalendarTab();
+          const calSel = document.getElementById("calSubjectFilter");
+          if (calSel) {
+            calSel.value = subjId;
+            renderCalendarTab();
+          }
+          const tabsEl = document.querySelector(".nav-shell");
+          if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        const jumpSubjExamBtn = e.target.closest(".jump-subj-exam-btn[data-exam-subj]");
+        if (jumpSubjExamBtn) {
+          const subjId = jumpSubjExamBtn.dataset.examSubj || "";
+          if (subjId) {
+            state.examSubjectId = subjId;
+            state.examSection = "all";
+            state.examRandomItems = [];
+            state.examRandomMode = "";
+            state.examLastRandomKey = "";
+            const exSearch = document.getElementById("examQuestionSearch");
+            if (exSearch) exSearch.value = "";
+            switchTab("exams");
+            renderExamTab();
+            const tabsEl = document.querySelector(".nav-shell");
+            if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: "smooth" });
+          }
           return;
         }
 
@@ -4201,6 +4508,9 @@
         if (jumpSubjBtn) {
           const shortName = jumpSubjBtn.dataset.subjectShort || "";
           document.getElementById("subjectSearch").value = shortName;
+          document.getElementById("subjectTypeFilter").value = "all";
+          document.getElementById("subjectStatusFilter").value = "all";
+          state.collapsedSubjects.clear();
           renderSubjectsMode();
           switchTab("subjects");
           const tabsEl = document.querySelector(".nav-shell");
